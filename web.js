@@ -105,7 +105,9 @@ if ($('video')) {
 const saltos = $$('.saltos a');
 if (saltos.length) {
   const partes = saltos.map(a => $(a.getAttribute('href')));
-  const marca = () => { let n = -1; partes.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) n = i; }); saltos.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  let en = -1; const marca = () => { let n = -1; partes.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) n = i; }); saltos.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    // En el móvil la fila no cabe entera: se trae a la vista la pestaña en la que se está.
+    if (n !== en) { en = n; const c = saltos[0].parentNode, a = saltos[Math.max(0, n)].getBoundingClientRect(), r = c.getBoundingClientRect(); if (c.scrollWidth > c.clientWidth) c.scrollBy({left: a.left + a.width / 2 - r.left - r.width / 2, behavior: quieto ? 'auto' : 'smooth'}); } };
   addEventListener('scroll', marca, {passive: true}); marca();
 }
 
