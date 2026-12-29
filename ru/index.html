@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Hola — соцсеть, у которой есть конец">
-<meta property="og:description" content="Без рекламы и алгоритма. Когда вы всё посмотрели, она так и скажет.">
+<meta property="og:description" content="Фото, видео и истории людей. Без рекламы и алгоритма: когда вы всё посмотрели, Hola так и скажет.">
 <meta property="og:url" content="https://orivexy.github.io/hola/ru/">
 <meta property="og:image" content="https://orivexy.github.io/hola/img/portada.png">
 <meta property="og:image:alt" content="Логотип Hola на розовом фоне">
@@ -36,11 +36,14 @@
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="stylesheet" href="../estilo.css">
 </head>
-<body>
+<body class="p-inicio">
 <a class="salta" href="#contenido">К содержанию</a>
 <header class="barra">
-  <a href="#contenido" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
-  <nav aria-label="Разделы"><a href="#por-dentro">Внутри</a><a href="#decides">Решаете вы</a><a href="#preguntas">Вопросы</a><a href="#idiomas" class="lengua">Язык</a></nav>
+  <a href="./" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
+  <nav class="menu" aria-label="Разделы"><a href="funciones/">Возможности</a><a href="tu-decides/">Решаете вы</a><a href="por-que/">Почему</a><a href="ayuda/">Помощь</a></nav>
+  <details class="suelta lengua"><summary>Русский</summary><div class="hoja"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></div></details>
+  <a class="boton chico" href="./#prueba">Написать что-нибудь</a>
+  <details class="suelta movil"><summary>Меню</summary><nav class="hoja" aria-label="Разделы"><a href="funciones/">Возможности</a><a href="tu-decides/">Решаете вы</a><a href="por-que/">Почему</a><a href="ayuda/">Помощь</a><a href="#idiomas">Язык</a></nav></details>
 </header>
 
 <main id="contenido">
@@ -94,39 +97,13 @@
   </div>
   <div class="disco t2"><img id="pantalla" src="../img/ru/app-buscar.webp" alt="Поиск: люди и последние публикации" width="640" height="1385" loading="lazy"></div>
   <p class="hecho" id="hecho" aria-live="polite">Людей можно найти по имени или по занятию.</p>
+  <a class="sigue" href="funciones/">Все возможности</a>
 </section>
 
-<section class="decides" id="decides">
-  <h2>Вы решаете, кто что видит</h2>
-  <div class="banda" data-t="2"><p id="d1">Видят только те, на кого я подписан</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Выбираете для каждой публикации, а позже можно ограничить.</p></div>
-  <div class="banda" data-t="1"><p id="d2">Мой комментарий прочтёт один человек</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Его читает автор публикации. Остальным он не показывается.</p></div>
-  <div class="banda" data-t="3"><p id="d3">Скрыть то, что надоело</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Один раз напишите слова, и публикаций с ними не будет на главной.</p></div>
-  <div class="banda" data-t="0"><p id="d4">Спрашивать код при входе</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Кроме пароля, нужны шесть цифр из вашего приложения с кодами.</p></div>
-</section>
-
-<section class="faltan" id="faltan">
-  <div class="ficha grande t0"><h2>Чего здесь нет</h2><p>И это нарочно.</p></div>
-  <div class="ficha"><h3>Рекламы</h3><p>Ни между публикациями, ни где-то ещё.</p></div>
-  <div class="redonda"><img src="../img/pajaro.webp" alt="Синяя птица на ветке" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>Алгоритма</h3><p>За вас никто не выбирает. Важно только время.</p></div>
-  <div class="redonda"><button type="button" class="para" aria-label="Остановить видео" data-para="Остановить видео" data-sigue="Включить видео" hidden><i></i></button><video src="../img/focos.mp4" muted loop playsinline preload="metadata" poster="../img/focos.webp" aria-label="Огни концерта над публикой"></video></div>
-  <div class="ficha"><h3>Гонки за holas</h3><p>Сколько у публикации holas, знает только её автор.</p></div>
-  <div class="ficha"><h3>Слежки</h3><p>Никто не ходит за вами с сайта на сайт.</p></div>
-  <div class="ficha"><h3>Испуга</h3><p>Видео, которые включаются сами, идут без звука.</p></div>
-  <div class="redonda"><img src="../img/palomitas.webp" alt="Миска попкорна" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>Машинного</h3><p>Правила запрещают всё, что создано с помощью ИИ.</p></div>
-  <div class="redonda"><img src="../img/cactus.webp" alt="Кактус с розовыми цветами" width="800" height="1000" loading="lazy"></div>
-</section>
-
-<section class="preguntas" id="preguntas">
-  <h2>Прежде чем войти</h2>
-  <div class="cajon">
-    <details name="p" class="t1" open><summary><span>Вход</span><b>Уже можно создать аккаунт?</b></summary><p>Пока нет. Hola работает, но проходит проверку и закрыта для публики.</p></details>
-    <details name="p" class="t2"><summary><span>Конец</span><b>Что будет, когда я всё посмотрю?</b></summary><p>Она скажет об этом и остановится. Старое можно пересмотреть. Новое появится, когда кто-нибудь что-то опубликует.</p></details>
-    <details name="p" class="t3"><summary><span>Сообщения</span><b>Есть личные сообщения?</b></summary><p>Отдельного ящика нет. Самое похожее — комментарий, который читает только автор публикации. Если на него пожалуются, его увидит и тот, кто проверяет жалобы.</p></details>
-    <details name="p" class="t0"><summary><span>Возраст</span><b>Кому можно?</b></summary><p>Людям от 16 лет, по одному аккаунту на человека.</p></details>
-    <details name="p" class="t1"><summary><span>Ваше</span><b>А если я захочу уйти?</b></summary><p>Вы скачиваете свои данные файлом и сами удаляете аккаунт в приложении. Всё, что вы публиковали, удаляется сразу, а из резервных копий примерно за 7 дней.</p></details>
-  </div>
+<section class="puertas">
+  <div class="puerta alta t2"><h2>Вы решаете, кто что видит</h2><p>Выбираете для каждой публикации, а позже можно ограничить.</p><i class="gordo" aria-hidden="true"></i><a class="sigue" href="tu-decides/">Чем вы управляете</a></div>
+  <div class="puerta t0"><h2>Чего здесь нет</h2><p class="tachado"><s>Рекламы</s> <s>Алгоритма</s> <s>Слежки</s></p><img class="bola" src="../img/pajaro.webp" alt="Синяя птица на ветке" width="800" height="1000" loading="lazy"><a class="sigue" href="por-que/">Узнать почему</a></div>
+  <div class="puerta t1"><h2>Прежде чем войти</h2><ul><li><a href="ayuda/#cuenta">Уже можно создать аккаунт?</a></li><li><a href="ayuda/#mensajes">Есть личные сообщения?</a></li><li><a href="ayuda/#irse">А если я захочу уйти?</a></li></ul><img class="bola" src="../img/cactus.webp" alt="Кактус с розовыми цветами" width="800" height="1000" loading="lazy"></div>
 </section>
 
 <section class="prueba t0" id="prueba">
@@ -160,10 +137,11 @@
     <span class="t3"><svg viewBox="284 48 152 142"><path d="M410 74V170"/><circle cx="360" cy="122" r="48" class="aro"/></svg></span>
   </div>
   <div class="pie">
-    <nav aria-label="Подвал"><a href="#contenido">Наверх</a><a href="#por-dentro">Внутри</a><a href="#decides">Решаете вы</a><a href="#preguntas">Вопросы</a></nav>
-    <p>Сайт не использует cookie и не считает посещения. Он размещён на GitHub, который может записывать подключения. Люди и публикации здесь — примеры.</p>
-    <p>Фото с лицензией CC0 или в общественном достоянии. <a href="../creditos.html">Чьи это фото</a></p>
-    <p class="lenguas" id="idiomas"><a href="../?es" lang="es" hreflang="es">Español</a> <a href="../ca/" lang="ca" hreflang="ca">Català</a> <a href="../gl/" lang="gl" hreflang="gl">Galego</a> <a href="../eu/" lang="eu" hreflang="eu">Euskara</a> <a href="../en/" lang="en" hreflang="en">English</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../it/" lang="it" hreflang="it">Italiano</a> <a href="../pt/" lang="pt" hreflang="pt">Português</a> <a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a> <a href="../ar/" lang="ar" hreflang="ar">العربية</a> <a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a> <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../ja/" lang="ja" hreflang="ja">日本語</a></p>
+    <nav aria-label="Hola"><h2>Hola</h2><a href="./">Главная</a><a href="funciones/">Возможности</a><a href="por-que/">Почему</a></nav>
+    <nav aria-label="Ваш контроль"><h2>Ваш контроль</h2><a href="tu-decides/">Решаете вы</a><a href="tu-decides/#molestan">Если кто-то мешает</a><a href="tu-decides/#datos">Ваши данные</a></nav>
+    <nav aria-label="Помощь"><h2>Помощь</h2><a href="ayuda/">Вопросы</a><a href="ayuda/#estado">Что уже готово</a><a href="../creditos.html">Фото и авторы</a></nav>
+    <div id="idiomas"><h2>Язык</h2><p class="lenguas"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></p></div>
+    <p class="fina">Сайт не использует cookie и не считает посещения. Он размещён на GitHub, который может записывать подключения. Люди и публикации здесь — примеры.</p>
   </div>
 </footer>
 <script src="../web.js" defer></script>

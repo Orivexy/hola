@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Hola, un social network che finisce">
-<meta property="og:description" content="Senza pubblicità né algoritmo. Quando hai visto tutto, te lo dice.">
+<meta property="og:description" content="Foto, video e cose che racconta la gente. Senza pubblicità né algoritmo: quando hai visto tutto, Hola te lo dice.">
 <meta property="og:url" content="https://orivexy.github.io/hola/it/">
 <meta property="og:image" content="https://orivexy.github.io/hola/img/portada.png">
 <meta property="og:image:alt" content="Il logo di Hola su sfondo rosa">
@@ -36,11 +36,14 @@
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="stylesheet" href="../estilo.css">
 </head>
-<body>
+<body class="p-inicio">
 <a class="salta" href="#contenido">Vai al contenuto</a>
 <header class="barra">
-  <a href="#contenido" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
-  <nav aria-label="Sezioni"><a href="#por-dentro">Da dentro</a><a href="#decides">Decidi tu</a><a href="#preguntas">Domande</a><a href="#idiomas" class="lengua">Lingua</a></nav>
+  <a href="./" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
+  <nav class="menu" aria-label="Sezioni"><a href="funciones/">Funzioni</a><a href="tu-decides/">Decidi tu</a><a href="por-que/">Perché</a><a href="ayuda/">Aiuto</a></nav>
+  <details class="suelta lengua"><summary>Italiano</summary><div class="hoja"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it" aria-current="page">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></div></details>
+  <a class="boton chico" href="./#prueba">Scrivi qualcosa</a>
+  <details class="suelta movil"><summary>Menu</summary><nav class="hoja" aria-label="Sezioni"><a href="funciones/">Funzioni</a><a href="tu-decides/">Decidi tu</a><a href="por-que/">Perché</a><a href="ayuda/">Aiuto</a><a href="#idiomas">Lingua</a></nav></details>
 </header>
 
 <main id="contenido">
@@ -94,39 +97,13 @@
   </div>
   <div class="disco t2"><img id="pantalla" src="../img/it/app-buscar.webp" alt="Cerca, con persone e gli ultimi post" width="640" height="1385" loading="lazy"></div>
   <p class="hecho" id="hecho" aria-live="polite">Trovi le persone per nome o per quello che fanno.</p>
+  <a class="sigue" href="funciones/">Vedi tutte le funzioni</a>
 </section>
 
-<section class="decides" id="decides">
-  <h2>Decidi tu chi vede cosa</h2>
-  <div class="banda" data-t="2"><p id="d1">Che lo veda solo chi seguo</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Lo scegli per ogni post e puoi limitarlo dopo.</p></div>
-  <div class="banda" data-t="1"><p id="d2">Che il mio commento lo legga una sola persona</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Lo legge chi ha pubblicato. Agli altri non compare.</p></div>
-  <div class="banda" data-t="3"><p id="d3">Che non esca quello che mi stanca</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Scrivi le parole una volta e i post che le contengono non compaiono nella Home.</p></div>
-  <div class="banda" data-t="0"><p id="d4">Che serva un codice per entrare</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Oltre alla password, chiede sei cifre della tua app di codici.</p></div>
-</section>
-
-<section class="faltan" id="faltan">
-  <div class="ficha grande t0"><h2>Quello che qui non c’è</h2><p>Manca apposta.</p></div>
-  <div class="ficha"><h3>Pubblicità</h3><p>Né tra i post né da nessun’altra parte.</p></div>
-  <div class="redonda"><img src="../img/pajaro.webp" alt="Un uccello azzurro su un ramo" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>Algoritmo</h3><p>Nessuno sceglie per te. Conta l’ora.</p></div>
-  <div class="redonda"><button type="button" class="para" aria-label="Ferma il video" data-para="Ferma il video" data-sigue="Riproduci il video" hidden><i></i></button><video src="../img/focos.mp4" muted loop playsinline preload="metadata" poster="../img/focos.webp" aria-label="Luci di un concerto tra il pubblico"></video></div>
-  <div class="ficha"><h3>Gara di holas</h3><p>Quanti holas ha un post lo sa solo chi l’ha pubblicato.</p></div>
-  <div class="ficha"><h3>Tracciatori</h3><p>Nessuno ti segue da un sito all’altro.</p></div>
-  <div class="ficha"><h3>Spaventi</h3><p>I video che partono da soli sono senza audio.</p></div>
-  <div class="redonda"><img src="../img/palomitas.webp" alt="Una ciotola di popcorn" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>Cose da macchine</h3><p>Le regole non permettono niente di generato con l’IA.</p></div>
-  <div class="redonda"><img src="../img/cactus.webp" alt="Un cactus con fiori rosa" width="800" height="1000" loading="lazy"></div>
-</section>
-
-<section class="preguntas" id="preguntas">
-  <h2>Prima di entrare</h2>
-  <div class="cajon">
-    <details name="p" class="t1" open><summary><span>Entrare</span><b>Posso già creare un account?</b></summary><p>Non ancora. Hola funziona, ma è in prova e non è aperto al pubblico.</p></details>
-    <details name="p" class="t2"><summary><span>La fine</span><b>Che succede quando ho visto tutto?</b></summary><p>Te lo dice e si ferma. Se vuoi, puoi rivedere quello di prima. Il nuovo compare quando qualcuno pubblica.</p></details>
-    <details name="p" class="t3"><summary><span>Messaggi</span><b>Ci sono messaggi privati?</b></summary><p>Non c’è una casella a parte. La cosa più simile è un commento che legge solo chi ha pubblicato. Se qualcuno lo segnala, lo vede anche chi controlla le segnalazioni.</p></details>
-    <details name="p" class="t0"><summary><span>Età</span><b>Chi può entrare?</b></summary><p>Persone dai 16 anni in su, con un account a testa.</p></details>
-    <details name="p" class="t1"><summary><span>Le tue cose</span><b>E se voglio andarmene?</b></summary><p>Scarichi i tuoi dati in un file ed elimini tu l’account, dall’app stessa. Quello che avevi pubblicato si cancella subito, e dalle copie di sicurezza in circa 7 giorni.</p></details>
-  </div>
+<section class="puertas">
+  <div class="puerta alta t2"><h2>Decidi tu chi vede cosa</h2><p>Lo scegli per ogni post e puoi limitarlo dopo.</p><i class="gordo" aria-hidden="true"></i><a class="sigue" href="tu-decides/">Vedi cosa controlli</a></div>
+  <div class="puerta t0"><h2>Quello che qui non c’è</h2><p class="tachado"><s>Pubblicità</s> <s>Algoritmo</s> <s>Tracciatori</s></p><img class="bola" src="../img/pajaro.webp" alt="Un uccello azzurro su un ramo" width="800" height="1000" loading="lazy"><a class="sigue" href="por-que/">Vedi perché</a></div>
+  <div class="puerta t1"><h2>Prima di entrare</h2><ul><li><a href="ayuda/#cuenta">Posso già creare un account?</a></li><li><a href="ayuda/#mensajes">Ci sono messaggi privati?</a></li><li><a href="ayuda/#irse">E se voglio andarmene?</a></li></ul><img class="bola" src="../img/cactus.webp" alt="Un cactus con fiori rosa" width="800" height="1000" loading="lazy"></div>
 </section>
 
 <section class="prueba t0" id="prueba">
@@ -160,10 +137,11 @@
     <span class="t3"><svg viewBox="284 48 152 142"><path d="M410 74V170"/><circle cx="360" cy="122" r="48" class="aro"/></svg></span>
   </div>
   <div class="pie">
-    <nav aria-label="Piè di pagina"><a href="#contenido">Torna su</a><a href="#por-dentro">Da dentro</a><a href="#decides">Decidi tu</a><a href="#preguntas">Domande</a></nav>
-    <p>Questo sito non usa cookie e non misura le tue visite. È ospitato da GitHub, che può registrare la connessione. Le persone e i post che si vedono sono esempi.</p>
-    <p>Le foto sono CC0 o di pubblico dominio. <a href="../creditos.html">Vedi di chi sono</a></p>
-    <p class="lenguas" id="idiomas"><a href="../?es" lang="es" hreflang="es">Español</a> <a href="../ca/" lang="ca" hreflang="ca">Català</a> <a href="../gl/" lang="gl" hreflang="gl">Galego</a> <a href="../eu/" lang="eu" hreflang="eu">Euskara</a> <a href="../en/" lang="en" hreflang="en">English</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../it/" lang="it" hreflang="it" aria-current="page">Italiano</a> <a href="../pt/" lang="pt" hreflang="pt">Português</a> <a href="../ru/" lang="ru" hreflang="ru">Русский</a> <a href="../ar/" lang="ar" hreflang="ar">العربية</a> <a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a> <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../ja/" lang="ja" hreflang="ja">日本語</a></p>
+    <nav aria-label="Hola"><h2>Hola</h2><a href="./">Home</a><a href="funciones/">Funzioni</a><a href="por-que/">Perché</a></nav>
+    <nav aria-label="Il tuo controllo"><h2>Il tuo controllo</h2><a href="tu-decides/">Decidi tu</a><a href="tu-decides/#molestan">Se qualcuno ti dà fastidio</a><a href="tu-decides/#datos">I tuoi dati</a></nav>
+    <nav aria-label="Aiuto"><h2>Aiuto</h2><a href="ayuda/">Domande</a><a href="ayuda/#estado">A che punto è</a><a href="../creditos.html">Foto e autori</a></nav>
+    <div id="idiomas"><h2>Lingua</h2><p class="lenguas"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it" aria-current="page">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></p></div>
+    <p class="fina">Questo sito non usa cookie e non misura le tue visite. È ospitato da GitHub, che può registrare la connessione. Le persone e i post che si vedono sono esempi.</p>
   </div>
 </footer>
 <script src="../web.js" defer></script>

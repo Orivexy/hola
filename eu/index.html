@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="eu_ES">
 <meta property="og:title" content="Hola, amaitzen den sare soziala">
-<meta property="og:description" content="Iragarkirik eta algoritmorik gabe. Dena ikusi duzunean, esaten dizu.">
+<meta property="og:description" content="Argazkiak, bideoak eta jendeak kontatzen dituen gauzak. Iragarkirik eta algoritmorik gabe: dena ikusi duzunean, Holak esaten dizu.">
 <meta property="og:url" content="https://orivexy.github.io/hola/eu/">
 <meta property="og:image" content="https://orivexy.github.io/hola/img/portada.png">
 <meta property="og:image:alt" content="Holaren logoa hondo arrosaren gainean">
@@ -36,11 +36,14 @@
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="stylesheet" href="../estilo.css">
 </head>
-<body>
+<body class="p-inicio">
 <a class="salta" href="#contenido">Joan edukira</a>
 <header class="barra">
-  <a href="#contenido" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
-  <nav aria-label="Atalak"><a href="#por-dentro">Barrutik</a><a href="#decides">Zuk erabaki</a><a href="#preguntas">Galderak</a><a href="#idiomas" class="lengua">Hizkuntza</a></nav>
+  <a href="./" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
+  <nav class="menu" aria-label="Atalak"><a href="funciones/">Funtzioak</a><a href="tu-decides/">Zuk erabaki</a><a href="por-que/">Zergatik</a><a href="ayuda/">Laguntza</a></nav>
+  <details class="suelta lengua"><summary>Euskara</summary><div class="hoja"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu" aria-current="page">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></div></details>
+  <a class="boton chico" href="./#prueba">Idatzi zerbait</a>
+  <details class="suelta movil"><summary>Menua</summary><nav class="hoja" aria-label="Atalak"><a href="funciones/">Funtzioak</a><a href="tu-decides/">Zuk erabaki</a><a href="por-que/">Zergatik</a><a href="ayuda/">Laguntza</a><a href="#idiomas">Hizkuntza</a></nav></details>
 </header>
 
 <main id="contenido">
@@ -94,39 +97,13 @@
   </div>
   <div class="disco t2"><img id="pantalla" src="../img/eu/app-buscar.webp" alt="Bilatu, pertsonekin eta azken argitalpenekin" width="640" height="1385" loading="lazy"></div>
   <p class="hecho" id="hecho" aria-live="polite">Jendea izenaren edo egiten duenaren arabera aurkitzen duzu.</p>
+  <a class="sigue" href="funciones/">Ikusi funtzio guztiak</a>
 </section>
 
-<section class="decides" id="decides">
-  <h2>Zuk erabakitzen duzu nork zer ikusi</h2>
-  <div class="banda" data-t="2"><p id="d1">Jarraitzen dudan jendeak bakarrik ikustea</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Argitalpen bakoitzean aukeratzen duzu, eta gero muga dezakezu.</p></div>
-  <div class="banda" data-t="1"><p id="d2">Nire iruzkina pertsona bakar batek irakurtzea</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Argitaratu duenak irakurtzen du. Besteei ez zaie agertzen.</p></div>
-  <div class="banda" data-t="3"><p id="d3">Aspertzen nauena ez agertzea</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Hitzak behin idazten dituzu, eta dituztenak ez dira Hasieran agertzen.</p></div>
-  <div class="banda" data-t="0"><p id="d4">Sartzeko kode bat behar izatea</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Pasahitzaz gain, zure kodeen aplikazioko sei zifra eskatzen ditu.</p></div>
-</section>
-
-<section class="faltan" id="faltan">
-  <div class="ficha grande t0"><h2>Hemen ez dagoena</h2><p>Nahita falta da.</p></div>
-  <div class="ficha"><h3>Iragarkiak</h3><p>Ez argitalpenen artean, ez beste inon.</p></div>
-  <div class="redonda"><img src="../img/pajaro.webp" alt="Txori urdin bat adar baten gainean" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>Algoritmoa</h3><p>Inork ez du zure ordez aukeratzen. Orduak agintzen du.</p></div>
-  <div class="redonda"><button type="button" class="para" aria-label="Gelditu bideoa" data-para="Gelditu bideoa" data-sigue="Erreproduzitu bideoa" hidden><i></i></button><video src="../img/focos.mp4" muted loop playsinline preload="metadata" poster="../img/focos.webp" aria-label="Kontzertu bateko argiak jendearen artean"></video></div>
-  <div class="ficha"><h3>Hola-lehiaketa</h3><p>Zerbaitek zenbat hola dituen igo duenak bakarrik daki.</p></div>
-  <div class="ficha"><h3>Aztarnariak</h3><p>Inork ez zaitu web batetik bestera jarraitzen.</p></div>
-  <div class="ficha"><h3>Sustoak</h3><p>Bere kabuz hasten diren bideoak soinurik gabe doaz.</p></div>
-  <div class="redonda"><img src="../img/palomitas.webp" alt="Krispeta-ontzi bat" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>Makinen gauzak</h3><p>Arauek ez dute uzten AAz sortutako ezer igotzen.</p></div>
-  <div class="redonda"><img src="../img/cactus.webp" alt="Lore arrosadun kaktus bat" width="800" height="1000" loading="lazy"></div>
-</section>
-
-<section class="preguntas" id="preguntas">
-  <h2>Sartu aurretik</h2>
-  <div class="cajon">
-    <details name="p" class="t1" open><summary><span>Sartzea</span><b>Sor dezaket kontu bat jada?</b></summary><p>Oraindik ez. Hola badabil, baina probetan dago eta ez dago jendearentzat irekita.</p></details>
-    <details name="p" class="t2"><summary><span>Amaiera</span><b>Zer gertatzen da dena ikusi dudanean?</b></summary><p>Esan eta gelditu egiten da. Nahi baduzu, lehengoa berriz ikus dezakezu. Berria norbaitek zerbait igotzean agertzen da.</p></details>
-    <details name="p" class="t3"><summary><span>Mezuak</span><b>Badago mezu pribaturik?</b></summary><p>Ez dago aparteko postontzirik. Antzekoena argitaratu duenak bakarrik irakurtzen duen iruzkina da. Norbaitek horren berri ematen badu, abisuak berrikusten dituenak ere ikusten du.</p></details>
-    <details name="p" class="t0"><summary><span>Adina</span><b>Nor sar daiteke?</b></summary><p>16 urte edo gehiagoko pertsonak, bakoitza bere kontuarekin.</p></details>
-    <details name="p" class="t1"><summary><span>Zurea</span><b>Eta joan nahi badut?</b></summary><p>Zure datuak fitxategi batean deskargatzen dituzu eta kontua zuk zeuk ezabatzen duzu, aplikaziotik bertatik. Igotakoa berehala ezabatzen da, eta segurtasun-kopietatik 7 egun ingurura.</p></details>
-  </div>
+<section class="puertas">
+  <div class="puerta alta t2"><h2>Zuk erabakitzen duzu nork zer ikusi</h2><p>Argitalpen bakoitzean aukeratzen duzu, eta gero muga dezakezu.</p><i class="gordo" aria-hidden="true"></i><a class="sigue" href="tu-decides/">Ikusi zer kontrolatzen duzun</a></div>
+  <div class="puerta t0"><h2>Hemen ez dagoena</h2><p class="tachado"><s>Iragarkiak</s> <s>Algoritmoa</s> <s>Aztarnariak</s></p><img class="bola" src="../img/pajaro.webp" alt="Txori urdin bat adar baten gainean" width="800" height="1000" loading="lazy"><a class="sigue" href="por-que/">Ikusi zergatik</a></div>
+  <div class="puerta t1"><h2>Sartu aurretik</h2><ul><li><a href="ayuda/#cuenta">Sor dezaket kontu bat jada?</a></li><li><a href="ayuda/#mensajes">Badago mezu pribaturik?</a></li><li><a href="ayuda/#irse">Eta joan nahi badut?</a></li></ul><img class="bola" src="../img/cactus.webp" alt="Lore arrosadun kaktus bat" width="800" height="1000" loading="lazy"></div>
 </section>
 
 <section class="prueba t0" id="prueba">
@@ -160,10 +137,11 @@
     <span class="t3"><svg viewBox="284 48 152 142"><path d="M410 74V170"/><circle cx="360" cy="122" r="48" class="aro"/></svg></span>
   </div>
   <div class="pie">
-    <nav aria-label="Oina"><a href="#contenido">Itzuli gora</a><a href="#por-dentro">Barrutik</a><a href="#decides">Zuk erabaki</a><a href="#preguntas">Galderak</a></nav>
-    <p>Web honek ez du cookierik erabiltzen eta ez ditu zure bisitak neurtzen. GitHubek ostatatzen du, eta konexioa erregistra dezake. Agertzen diren pertsonak eta argitalpenak adibideak dira.</p>
-    <p>Argazkiak CC0 edo jabari publikokoak dira. <a href="../creditos.html">Ikusi norenak diren</a></p>
-    <p class="lenguas" id="idiomas"><a href="../?es" lang="es" hreflang="es">Español</a> <a href="../ca/" lang="ca" hreflang="ca">Català</a> <a href="../gl/" lang="gl" hreflang="gl">Galego</a> <a href="../eu/" lang="eu" hreflang="eu" aria-current="page">Euskara</a> <a href="../en/" lang="en" hreflang="en">English</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../it/" lang="it" hreflang="it">Italiano</a> <a href="../pt/" lang="pt" hreflang="pt">Português</a> <a href="../ru/" lang="ru" hreflang="ru">Русский</a> <a href="../ar/" lang="ar" hreflang="ar">العربية</a> <a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a> <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../ja/" lang="ja" hreflang="ja">日本語</a></p>
+    <nav aria-label="Hola"><h2>Hola</h2><a href="./">Hasiera</a><a href="funciones/">Funtzioak</a><a href="por-que/">Zergatik</a></nav>
+    <nav aria-label="Zure kontrola"><h2>Zure kontrola</h2><a href="tu-decides/">Zuk erabaki</a><a href="tu-decides/#molestan">Norbaitek gogaitzen bazaitu</a><a href="tu-decides/#datos">Zure datuak</a></nav>
+    <nav aria-label="Laguntza"><h2>Laguntza</h2><a href="ayuda/">Galderak</a><a href="ayuda/#estado">Zertan den</a><a href="../creditos.html">Argazkiak eta egileak</a></nav>
+    <div id="idiomas"><h2>Hizkuntza</h2><p class="lenguas"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu" aria-current="page">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></p></div>
+    <p class="fina">Web honek ez du cookierik erabiltzen eta ez ditu zure bisitak neurtzen. GitHubek ostatatzen du, eta konexioa erregistra dezake. Agertzen diren pertsonak eta argitalpenak adibideak dira.</p>
   </div>
 </footer>
 <script src="../web.js" defer></script>

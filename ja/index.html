@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="Hola、終わりのある SNS">
-<meta property="og:description" content="広告もアルゴリズムもなし。全部見たら教えてくれます。">
+<meta property="og:description" content="写真、動画、みんなの話。広告もアルゴリズムもなし。全部見たら、Hola が教えてくれます。">
 <meta property="og:url" content="https://orivexy.github.io/hola/ja/">
 <meta property="og:image" content="https://orivexy.github.io/hola/img/portada.png">
 <meta property="og:image:alt" content="ピンクの背景に Hola のロゴ">
@@ -36,11 +36,14 @@
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <link rel="stylesheet" href="../estilo.css">
 </head>
-<body>
+<body class="p-inicio">
 <a class="salta" href="#contenido">本文へ移動</a>
 <header class="barra">
-  <a href="#contenido" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
-  <nav aria-label="セクション"><a href="#por-dentro">なかを見る</a><a href="#decides">決めるのはあなた</a><a href="#preguntas">質問</a><a href="#idiomas" class="lengua">言語</a></nav>
+  <a href="./" class="marca"><img src="../img/hola.svg" alt="Hola" width="91" height="40"></a>
+  <nav class="menu" aria-label="セクション"><a href="funciones/">機能</a><a href="tu-decides/">決めるのはあなた</a><a href="por-que/">理由</a><a href="ayuda/">ヘルプ</a></nav>
+  <details class="suelta lengua"><summary>日本語</summary><div class="hoja"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></div></details>
+  <a class="boton chico" href="./#prueba">何か書く</a>
+  <details class="suelta movil"><summary>メニュー</summary><nav class="hoja" aria-label="セクション"><a href="funciones/">機能</a><a href="tu-decides/">決めるのはあなた</a><a href="por-que/">理由</a><a href="ayuda/">ヘルプ</a><a href="#idiomas">言語</a></nav></details>
 </header>
 
 <main id="contenido">
@@ -94,39 +97,13 @@
   </div>
   <div class="disco t2"><img id="pantalla" src="../img/ja/app-buscar.webp" alt="検索。人と最新の投稿" width="640" height="1385" loading="lazy"></div>
   <p class="hecho" id="hecho" aria-live="polite">名前や仕事で人を探せます。</p>
+  <a class="sigue" href="funciones/">すべての機能を見る</a>
 </section>
 
-<section class="decides" id="decides">
-  <h2>誰が何を見るか、決めるのはあなた</h2>
-  <div class="banda" data-t="2"><p id="d1">フォローしている人だけに見せる</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">投稿ごとに選べて、あとから絞ることもできます。</p></div>
-  <div class="banda" data-t="1"><p id="d2">コメントを一人だけに読んでもらう</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">読めるのは投稿した人だけ。ほかの人には表示されません。</p></div>
-  <div class="banda" data-t="3"><p id="d3">うんざりする話題を出さない</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">言葉を一度書けば、それを含む投稿はホームに出ません。</p></div>
-  <div class="banda" data-t="0"><p id="d4">ログインにコードを求める</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">パスワードに加えて、コードアプリの6桁の数字が必要になります。</p></div>
-</section>
-
-<section class="faltan" id="faltan">
-  <div class="ficha grande t0"><h2>ここにないもの</h2><p>わざとありません。</p></div>
-  <div class="ficha"><h3>広告</h3><p>投稿の間にも、ほかの場所にも。</p></div>
-  <div class="redonda"><img src="../img/pajaro.webp" alt="枝にとまる青い鳥" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>アルゴリズム</h3><p>誰かが選ぶことはありません。順番は時間だけ。</p></div>
-  <div class="redonda"><button type="button" class="para" aria-label="動画を止める" data-para="動画を止める" data-sigue="動画を再生" hidden><i></i></button><video src="../img/focos.mp4" muted loop playsinline preload="metadata" poster="../img/focos.webp" aria-label="観客の上に光るライブの照明"></video></div>
-  <div class="ficha"><h3>hola の数の競争</h3><p>hola の数は、投稿した本人だけが知っています。</p></div>
-  <div class="ficha"><h3>追跡</h3><p>サイトをまたいで追いかけられることはありません。</p></div>
-  <div class="ficha"><h3>突然の音</h3><p>自動で始まる動画は音が出ません。</p></div>
-  <div class="redonda"><img src="../img/palomitas.webp" alt="ボウルに入ったポップコーン" width="800" height="1000" loading="lazy"></div>
-  <div class="ficha"><h3>機械が作ったもの</h3><p>AI で生成したものの投稿は、ルールで禁止です。</p></div>
-  <div class="redonda"><img src="../img/cactus.webp" alt="ピンクの花が咲くサボテン" width="800" height="1000" loading="lazy"></div>
-</section>
-
-<section class="preguntas" id="preguntas">
-  <h2>入る前に</h2>
-  <div class="cajon">
-    <details name="p" class="t1" open><summary><span>参加</span><b>もうアカウントを作れますか？</b></summary><p>まだです。Hola は動いていますが、テスト中で一般には公開していません。</p></details>
-    <details name="p" class="t2"><summary><span>終わり</span><b>全部見たらどうなりますか？</b></summary><p>お知らせして止まります。前のものを見直すこともできます。誰かが投稿すると新しいものが出ます。</p></details>
-    <details name="p" class="t3"><summary><span>メッセージ</span><b>ダイレクトメッセージはありますか？</b></summary><p>専用の受信箱はありません。近いのは、投稿した人だけが読めるコメントです。通報された場合は、確認する担当者も見ます。</p></details>
-    <details name="p" class="t0"><summary><span>年齢</span><b>誰が入れますか？</b></summary><p>16歳以上の人。アカウントは一人ひとつです。</p></details>
-    <details name="p" class="t1"><summary><span>あなたのもの</span><b>やめたくなったら？</b></summary><p>データをファイルでダウンロードし、アプリから自分でアカウントを削除できます。投稿はすぐに消え、バックアップからは約7日で消えます。</p></details>
-  </div>
+<section class="puertas">
+  <div class="puerta alta t2"><h2>誰が何を見るか、決めるのはあなた</h2><p>投稿ごとに選べて、あとから絞ることもできます。</p><i class="gordo" aria-hidden="true"></i><a class="sigue" href="tu-decides/">自分で決められること</a></div>
+  <div class="puerta t0"><h2>ここにないもの</h2><p class="tachado"><s>広告</s> <s>アルゴリズム</s> <s>追跡</s></p><img class="bola" src="../img/pajaro.webp" alt="枝にとまる青い鳥" width="800" height="1000" loading="lazy"><a class="sigue" href="por-que/">理由を見る</a></div>
+  <div class="puerta t1"><h2>入る前に</h2><ul><li><a href="ayuda/#cuenta">もうアカウントを作れますか？</a></li><li><a href="ayuda/#mensajes">ダイレクトメッセージはありますか？</a></li><li><a href="ayuda/#irse">やめたくなったら？</a></li></ul><img class="bola" src="../img/cactus.webp" alt="ピンクの花が咲くサボテン" width="800" height="1000" loading="lazy"></div>
 </section>
 
 <section class="prueba t0" id="prueba">
@@ -160,10 +137,11 @@
     <span class="t3"><svg viewBox="284 48 152 142"><path d="M410 74V170"/><circle cx="360" cy="122" r="48" class="aro"/></svg></span>
   </div>
   <div class="pie">
-    <nav aria-label="フッター"><a href="#contenido">上に戻る</a><a href="#por-dentro">なかを見る</a><a href="#decides">決めるのはあなた</a><a href="#preguntas">質問</a></nav>
-    <p>このサイトは Cookie を使わず、訪問も計測しません。GitHub に置かれており、接続が記録されることがあります。登場する人物と投稿は見本です。</p>
-    <p>写真は CC0 またはパブリックドメインです。 <a href="../creditos.html">誰の写真か見る</a></p>
-    <p class="lenguas" id="idiomas"><a href="../?es" lang="es" hreflang="es">Español</a> <a href="../ca/" lang="ca" hreflang="ca">Català</a> <a href="../gl/" lang="gl" hreflang="gl">Galego</a> <a href="../eu/" lang="eu" hreflang="eu">Euskara</a> <a href="../en/" lang="en" hreflang="en">English</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../it/" lang="it" hreflang="it">Italiano</a> <a href="../pt/" lang="pt" hreflang="pt">Português</a> <a href="../ru/" lang="ru" hreflang="ru">Русский</a> <a href="../ar/" lang="ar" hreflang="ar">العربية</a> <a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a> <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></p>
+    <nav aria-label="Hola"><h2>Hola</h2><a href="./">ホーム</a><a href="funciones/">機能</a><a href="por-que/">理由</a></nav>
+    <nav aria-label="あなたの設定"><h2>あなたの設定</h2><a href="tu-decides/">決めるのはあなた</a><a href="tu-decides/#molestan">困った人がいたら</a><a href="tu-decides/#datos">あなたのデータ</a></nav>
+    <nav aria-label="ヘルプ"><h2>ヘルプ</h2><a href="ayuda/">質問</a><a href="ayuda/#estado">いまの状況</a><a href="../creditos.html">写真と作者</a></nav>
+    <div id="idiomas"><h2>言語</h2><p class="lenguas"><a href="../?es" lang="es" hreflang="es">Español</a><a href="../ca/" lang="ca" hreflang="ca">Català</a><a href="../gl/" lang="gl" hreflang="gl">Galego</a><a href="../eu/" lang="eu" hreflang="eu">Euskara</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></p></div>
+    <p class="fina">このサイトは Cookie を使わず、訪問も計測しません。GitHub に置かれており、接続が記録されることがあります。登場する人物と投稿は見本です。</p>
   </div>
 </footer>
 <script src="../web.js" defer></script>
