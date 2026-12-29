@@ -28,7 +28,7 @@ if ($('.pista')) {
     const t = p * (N + 1.1);
     cartas.forEach((c, i) => {
       const k = Math.min(1, Math.max(0, (t - i - .1) / .9)), d = Math.min(3, Math.max(0, i - t + .1)), lado = i % 2 ? 1 : -1;
-      c.style.transform = k > 0 ? `translate3d(${lado * k * 60}px,${-k * k * 125}vh,0) rotate(${lado * k * 14}deg)` : `translate3d(0,${d * 9}px,0) rotate(${-lado * Math.min(d, 1) * (2.5 + d)}deg) scale(${1 - d * .03})`;
+      c.style.transform = k > 0 ? `translate3d(${lado * k * 60}px,${-k * k * 125}vh,0) rotate(${lado * k * 14}deg)` : `translate3d(${-lado * d * 5}%,${d * 1.2}%,0) rotate(${-lado * d * 5 - Math.max(0, 1 - d) * 2.5}deg) scale(${1 - d * .035})`;
       c.style.visibility = k === 1 ? 'hidden' : ''; const debajo = d > .8; c.classList.toggle('debajo', debajo); c.inert = d > .5 || k > .6;
     });
     const n = cartas.filter((c, i) => t - i < .55).length;
