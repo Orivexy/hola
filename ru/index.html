@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <title>Hola — соцсеть, у которой есть конец</title>
@@ -35,6 +35,7 @@
 <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <script src="../antes.js"></script>
+<link rel="preload" href="../letra/outfit-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body class="p-inicio">
@@ -51,12 +52,10 @@
 <section class="portada">
   <div class="dice">
     <h1>Соцсеть, у которой есть конец</h1>
-    <p>Hola — чтобы смотреть фото, видео и читать, что рассказывают люди. Без рекламы и алгоритма. Когда вы всё посмотрели, она так и скажет.</p>
-    <a class="boton" href="#prueba">Написать что-нибудь</a>
-    <p class="nota">Идёт тестирование. Создать аккаунт пока нельзя.</p>
+    <div class="junto"><p>Hola — чтобы смотреть фото, видео и читать, что рассказывают люди. Без рекламы и алгоритма. Когда вы всё посмотрели, она так и скажет.</p>
+    <div><a class="boton" href="#prueba">Написать что-нибудь</a>
+    <p class="nota">Идёт тестирование. Создать аккаунт пока нельзя.</p></div></div>
   </div>
-  <div class="pista"><div class="escena">
-    <div class="punto" aria-hidden="true"></div>
     <div class="trozo" data-ui role="region" aria-label="Фрагмент главной с примерами публикаций" tabindex="0">
       <article>
         <div class="autor"><img src="../img/cara-naranja.webp" alt="" width="36" height="36"><b>abril</b><span>12 мин</span></div>
@@ -87,21 +86,19 @@
         <p>Нового больше нет.</p>
       </div>
     </div>
-    <p class="quedan" aria-hidden="true"><span>Ещё</span><b>4</b></p>
-  </div></div>
 </section>
 
-<section class="dentro t0" id="por-dentro"><div class="fija">
+<section class="dentro t2" id="por-dentro"><div class="fija">
   <div class="lista">
     <h2>Hola изнутри</h2>
     <p class="ejemplo">Люди и публикации показаны для примера.</p>
     <div role="group" aria-label="Экраны">
-      <button type="button" aria-pressed="true" data-t="0" data-dice="Сначала то, чего вы не видели, от нового к старому.">Главная</button>
-      <button type="button" aria-pressed="false" data-t="2" data-dice="Людей можно найти по имени или по занятию.">Поиск</button>
-      <button type="button" aria-pressed="false" data-t="1" data-dice="До шести фото, видео или текст на своём цвете.">Создать</button>
-      <button type="button" aria-pressed="false" data-t="3" data-dice="Кто поздоровался, ответил, упомянул вас или подписался.">Новости</button>
-      <button type="button" aria-pressed="false" data-t="0" data-dice="Чем вы занимаетесь, что ищете и что публиковали.">Профиль</button>
-      <button type="button" aria-pressed="false" data-t="2" data-dice="Вы предлагаете план с днём и временем и видите, кто идёт.">Планы</button>
+      <button type="button" aria-pressed="true" data-t="2" data-dice="Сначала то, чего вы не видели, от нового к старому.">Главная</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="Людей можно найти по имени или по занятию.">Поиск</button>
+      <button type="button" aria-pressed="false" data-t="3" data-dice="До шести фото, видео или текст на своём цвете.">Создать</button>
+      <button type="button" aria-pressed="false" data-t="0" data-dice="Кто поздоровался, ответил, упомянул вас или подписался.">Новости</button>
+      <button type="button" aria-pressed="false" data-t="2" data-dice="Чем вы занимаетесь, что ищете и что публиковали.">Профиль</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="Вы предлагаете план с днём и временем и видите, кто идёт.">Планы</button>
     </div>
   </div>
   <div class="disco">

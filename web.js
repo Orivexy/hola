@@ -13,33 +13,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') sueltos.filter(d => d
 // Las direcciones de la web anterior siguen llevando a su sitio.
 if ($('.p-inicio')) { const va = {'#decides': 'tu-decides/', '#faltan': 'por-que/#faltan', '#preguntas': 'ayuda/'}[location.hash]; if (va) location.replace(va); }
 
-// Las escenas: cuánto se ha bajado dentro de cada una, de 0 a 1. Solo si está fija en pantalla.
-const escenas = [];
-const escena = (pista, fija, pinta) => escenas.push({pista, fija, pinta});
-const avance = ({pista, fija}) => { const r = pista.getBoundingClientRect(), largo = r.height - fija.offsetHeight; return {largo, p: Math.min(1, Math.max(0, ((parseFloat(getComputedStyle(fija).top) || 0) - r.top) / largo))}; };
-const esFija = e => getComputedStyle(e).position === 'sticky';
-
-// La portada: las publicaciones se van una a una y el punto llena la pantalla.
-if ($('.pista')) {
-  const pista = $('.pista'), fija = $('.escena'), trozo = $('.trozo'), punto = $('.punto'), cartas = $$('.trozo article'), fin = $('.trozo .aldia'), quedan = $('.quedan'), num = $('b', quedan), N = cartas.length; let antes = N;
-  const suelta = () => { cartas.forEach(c => { c.style.transform = c.style.visibility = ''; c.inert = false; c.classList.remove('debajo'); }); punto.style.scale = ''; };
-  escena(pista, fija, p => {
-    if (p === null) return suelta();
-    const t = p * (N + 1.1);
-    cartas.forEach((c, i) => {
-      const k = Math.min(1, Math.max(0, (t - i - .1) / .9)), d = Math.min(3, Math.max(0, i - t + .1)), lado = i % 2 ? 1 : -1;
-      c.style.transform = k > 0 ? `translate3d(${lado * k * 60}px,${-k * k * 125}vh,0) rotate(${lado * k * 14}deg)` : `translate3d(${-lado * d * 5}%,${d * 1.2}%,0) rotate(${-lado * d * 5 - Math.max(0, 1 - d) * 2.5}deg) scale(${1 - d * .035})`;
-      c.style.visibility = k === 1 ? 'hidden' : ''; const debajo = d > .8; c.classList.toggle('debajo', debajo); c.inert = d > .5 || k > .6;
-    });
-    const n = cartas.filter((c, i) => t - i < .55).length;
-    if (n !== antes) { num.textContent = n; num.animate([{transform: `translateY(${n < antes ? 60 : -60}%)`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.23,1,.32,1)'}); antes = n; }
-    fin.classList.toggle('llega', t > N - .35); quedan.classList.toggle('fuera', t > N - .05);
-    const g = Math.min(1, Math.max(0, (t - N + .4) / 1)); punto.style.scale = 1 + g * g * (3 - 2 * g) * 3.6;
-  });
-  const modo = () => { const f = esFija(fija); f ? trozo.removeAttribute('tabindex') : trozo.tabIndex = 0; }; modo(); addEventListener('resize', modo);
-}
-
-// Las pantallas de la app: cambian al bajar o al tocar su nombre.
+// Las pantallas de la app: cambian al tocar su nombre.
 if ($('.dentro')) {
   const zona = $('.dentro'), fija = $('.fija'), fotos = $$('.disco img', fija), nombres = $$('.lista button'), hecho = $('#hecho'); let va = 0;
   const pon = n => {
@@ -48,17 +22,7 @@ if ($('.dentro')) {
     fotos.forEach((f, i) => { f.classList.toggle('va', i === n); f.classList.toggle('ido', i < n); f.toggleAttribute('aria-hidden', i !== n); if (i !== n) f.setAttribute('aria-hidden', 'true'); });
     hecho.textContent = nombres[n].dataset.dice; if (!quieto) hecho.animate([{opacity: 0, transform: 'translateY(12px)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'cubic-bezier(.23,1,.32,1)'});
   };
-  const e = {pista: zona, fija};
-  escena(zona, fija, p => { if (p !== null) pon(Math.min(nombres.length - 1, Math.floor(p * nombres.length))); });
-  nombres.forEach((b, i) => b.onclick = () => {
-    if (!esFija(fija)) return pon(i);
-    const {largo, p} = avance(e); scrollTo({top: scrollY + (((i + .5) / nombres.length) - p) * largo, behavior: 'instant'}); pon(i);
-  });
-}
-if (escenas.length) {
-  let pide = 0; const todo = () => { pide = 0; const m = escenas.map(e => esFija(e.fija) ? avance(e).p : null); escenas.forEach((e, i) => e.pinta(m[i])); };
-  const luego = () => { pide ||= requestAnimationFrame(todo); };
-  addEventListener('scroll', luego, {passive: true}); addEventListener('resize', luego); todo();
+  nombres.forEach((b, i) => b.onclick = () => pon(i));
 }
 
 // Al pasar a la página siguiente, su color crece hasta ser la cabecera.

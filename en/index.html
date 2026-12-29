@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <title>Hola, a social network that ends</title>
@@ -35,6 +35,7 @@
 <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <script src="../antes.js"></script>
+<link rel="preload" href="../letra/outfit-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body class="p-inicio">
@@ -51,12 +52,10 @@
 <section class="portada">
   <div class="dice">
     <h1>A social network that ends</h1>
-    <p>Hola is for seeing the photos, the videos and the things people have to say. No ads, no algorithm. When you’ve seen everything, it tells you.</p>
-    <a class="boton" href="#prueba">Write something</a>
-    <p class="nota">It’s being tested. You can’t create an account yet.</p>
+    <div class="junto"><p>Hola is for seeing the photos, the videos and the things people have to say. No ads, no algorithm. When you’ve seen everything, it tells you.</p>
+    <div><a class="boton" href="#prueba">Write something</a>
+    <p class="nota">It’s being tested. You can’t create an account yet.</p></div></div>
   </div>
-  <div class="pista"><div class="escena">
-    <div class="punto" aria-hidden="true"></div>
     <div class="trozo" data-ui role="region" aria-label="A piece of Home, with example posts" tabindex="0">
       <article>
         <div class="autor"><img src="../img/cara-naranja.webp" alt="" width="36" height="36"><b>abril</b><span>12 min</span></div>
@@ -87,21 +86,19 @@
         <p>You’ve seen everything new.</p>
       </div>
     </div>
-    <p class="quedan" aria-hidden="true"><span>Left</span><b>4</b></p>
-  </div></div>
 </section>
 
-<section class="dentro t0" id="por-dentro"><div class="fija">
+<section class="dentro t2" id="por-dentro"><div class="fija">
   <div class="lista">
     <h2>Hola from the inside</h2>
     <p class="ejemplo">Example people and posts.</p>
     <div role="group" aria-label="Screens">
-      <button type="button" aria-pressed="true" data-t="0" data-dice="First what you haven’t seen, from newest to oldest.">Home</button>
-      <button type="button" aria-pressed="false" data-t="2" data-dice="You find people by their name or by what they do.">Search</button>
-      <button type="button" aria-pressed="false" data-t="1" data-dice="Up to six photos, a video, or text with its own colour.">Post</button>
-      <button type="button" aria-pressed="false" data-t="3" data-dice="Who says hello, comments, mentions you or starts following you.">What’s new</button>
-      <button type="button" aria-pressed="false" data-t="0" data-dice="What you do, what you’re looking for and what you’ve posted.">Profile</button>
-      <button type="button" aria-pressed="false" data-t="2" data-dice="You suggest a plan with a day and time, and see who’s coming.">Plans</button>
+      <button type="button" aria-pressed="true" data-t="2" data-dice="First what you haven’t seen, from newest to oldest.">Home</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="You find people by their name or by what they do.">Search</button>
+      <button type="button" aria-pressed="false" data-t="3" data-dice="Up to six photos, a video, or text with its own colour.">Post</button>
+      <button type="button" aria-pressed="false" data-t="0" data-dice="Who says hello, comments, mentions you or starts following you.">What’s new</button>
+      <button type="button" aria-pressed="false" data-t="2" data-dice="What you do, what you’re looking for and what you’ve posted.">Profile</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="You suggest a plan with a day and time, and see who’s coming.">Plans</button>
     </div>
   </div>
   <div class="disco">

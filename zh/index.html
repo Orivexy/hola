@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <title>Hola，一个会看完的社交网络</title>
@@ -35,6 +35,7 @@
 <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
 <script src="../antes.js"></script>
+<link rel="preload" href="../letra/outfit-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body class="p-inicio">
@@ -51,12 +52,10 @@
 <section class="portada">
   <div class="dice">
     <h1>一个会看完的社交网络</h1>
-    <p>Hola 用来看照片、视频，还有人们想说的话。没有广告，没有算法。看完了，它会告诉你。</p>
-    <a class="boton" href="#prueba">写点什么</a>
-    <p class="nota">正在测试，还不能注册账号。</p>
+    <div class="junto"><p>Hola 用来看照片、视频，还有人们想说的话。没有广告，没有算法。看完了，它会告诉你。</p>
+    <div><a class="boton" href="#prueba">写点什么</a>
+    <p class="nota">正在测试，还不能注册账号。</p></div></div>
   </div>
-  <div class="pista"><div class="escena">
-    <div class="punto" aria-hidden="true"></div>
     <div class="trozo" data-ui role="region" aria-label="首页的一小段，内容为示例" tabindex="0">
       <article>
         <div class="autor"><img src="../img/cara-naranja.webp" alt="" width="36" height="36"><b>abril</b><span>12 分钟</span></div>
@@ -87,21 +86,19 @@
         <p>没有更多新内容了。</p>
       </div>
     </div>
-    <p class="quedan" aria-hidden="true"><span>还剩</span><b>4</b></p>
-  </div></div>
 </section>
 
-<section class="dentro t0" id="por-dentro"><div class="fija">
+<section class="dentro t2" id="por-dentro"><div class="fija">
   <div class="lista">
     <h2>Hola 里面是这样</h2>
     <p class="ejemplo">人物和内容均为示例。</p>
     <div role="group" aria-label="界面">
-      <button type="button" aria-pressed="true" data-t="0" data-dice="先看你没看过的，从新到旧。">首页</button>
-      <button type="button" aria-pressed="false" data-t="2" data-dice="可以按名字或职业找人。">搜索</button>
-      <button type="button" aria-pressed="false" data-t="1" data-dice="最多六张照片、一个视频，或一段带颜色的文字。">发布</button>
-      <button type="button" aria-pressed="false" data-t="3" data-dice="谁向你问好、评论、提到你或开始关注你。">动态</button>
-      <button type="button" aria-pressed="false" data-t="0" data-dice="你做什么、在找什么、发过什么。">主页</button>
-      <button type="button" aria-pressed="false" data-t="2" data-dice="你发起一个有日期和时间的活动，并看到谁会来。">活动</button>
+      <button type="button" aria-pressed="true" data-t="2" data-dice="先看你没看过的，从新到旧。">首页</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="可以按名字或职业找人。">搜索</button>
+      <button type="button" aria-pressed="false" data-t="3" data-dice="最多六张照片、一个视频，或一段带颜色的文字。">发布</button>
+      <button type="button" aria-pressed="false" data-t="0" data-dice="谁向你问好、评论、提到你或开始关注你。">动态</button>
+      <button type="button" aria-pressed="false" data-t="2" data-dice="你做什么、在找什么、发过什么。">主页</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="你发起一个有日期和时间的活动，并看到谁会来。">活动</button>
     </div>
   </div>
   <div class="disco">
