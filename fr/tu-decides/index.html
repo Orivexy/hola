@@ -34,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/icono-180.png">
+<script src="../../antes.js"></script>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body class="p-tu-decides">
@@ -47,13 +48,13 @@
 </header>
 
 <main id="contenido">
-<section class="tapa"><h1>Tu décides qui voit quoi</h1><p>Voilà ce que tu peux choisir dans l’appli. Ici, les interrupteurs sont des exemples.</p><img class="bola" src="../../img/gato.webp" alt="Un chat tigré près d’une fenêtre" width="800" height="1000" loading="lazy"></section>
+<section class="tapa t2"><h1>Tu décides qui voit quoi</h1><p>Voilà ce que tu peux choisir dans l’appli. Ici, les interrupteurs sont des exemples.</p><img class="bola" src="../../img/gato.webp" alt="Un chat tigré près d’une fenêtre" width="800" height="1000"></section>
 <nav class="saltos" aria-label="Sur cette page"><a href="#lo-que-se-ve">Ce qui se voit</a><a href="#molestan">Si quelqu’un t’embête</a><a href="#datos">Tes données</a></nav>
 <section class="decides" id="lo-que-se-ve"><h2 class="oculto">Ce qui se voit</h2>
-  <div class="banda" data-t="2"><p id="d1">Visible seulement par les gens que je suis</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Tu choisis à chaque publication, et tu peux la limiter ensuite.</p></div>
-  <div class="banda" data-t="1"><p id="d2">Mon commentaire lu par une seule personne</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">La personne qui a publié le lit. Il ne s’affiche pas pour les autres.</p></div>
-  <div class="banda" data-t="3"><p id="d3">Ne plus voir ce qui me fatigue</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Tu écris les mots une fois, et ce qui les contient n’apparaît pas dans l’accueil.</p></div>
-  <div class="banda" data-t="0"><p id="d4">Demander un code à la connexion</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">En plus du mot de passe, il demande six chiffres de ton appli de codes.</p></div>
+  <div class="banda" data-t="1"><p id="d1">Visible seulement par les gens que je suis</p><div aria-hidden="true" class="muestra caras"><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t1 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64"><i class="t0">T</i><i class="t3 fuera">N</i></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Tu choisis à chaque publication, et tu peux la limiter ensuite.</p></div>
+  <div class="banda" data-t="2"><p id="d2">Mon commentaire lu par une seule personne</p><div aria-hidden="true" class="muestra caras"><span class="globo"><u></u><u></u></span><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t2 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64" class="fuera"><i class="t0 fuera">T</i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">La personne qui a publié le lit. Il ne s’affiche pas pour les autres.</p></div>
+  <div class="banda" data-t="3"><p id="d3">Ne plus voir ce qui me fatigue</p><div aria-hidden="true" class="muestra fotos"><img src="../../img/gato.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/cactus.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/palomitas.webp" alt="" width="800" height="1000" loading="lazy"></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Tu écris les mots une fois, et ce qui les contient n’apparaît pas dans l’accueil.</p></div>
+  <div class="banda" data-t="0"><p id="d4">Demander un code à la connexion</p><div aria-hidden="true" class="muestra cifras"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">En plus du mot de passe, il demande six chiffres de ton appli de codes.</p></div>
 </section>
 <section class="grados" id="molestan">
   <div class="intro"><h2>Si quelqu’un t’embête</h2><p>Du plus léger au plus fort. On ne dit pas que c’est toi.</p></div>

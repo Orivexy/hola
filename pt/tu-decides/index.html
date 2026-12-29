@@ -34,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/icono-180.png">
+<script src="../../antes.js"></script>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body class="p-tu-decides">
@@ -47,13 +48,13 @@
 </header>
 
 <main id="contenido">
-<section class="tapa"><h1>Tu decides quem vê o quê</h1><p>Isto é o que podes escolher na app. Aqui os interruptores são de amostra.</p><img class="bola" src="../../img/gato.webp" alt="Um gato malhado junto a uma janela" width="800" height="1000" loading="lazy"></section>
+<section class="tapa t2"><h1>Tu decides quem vê o quê</h1><p>Isto é o que podes escolher na app. Aqui os interruptores são de amostra.</p><img class="bola" src="../../img/gato.webp" alt="Um gato malhado junto a uma janela" width="800" height="1000"></section>
 <nav class="saltos" aria-label="Nesta página"><a href="#lo-que-se-ve">O que se vê</a><a href="#molestan">Se alguém te incomodar</a><a href="#datos">Os teus dados</a></nav>
 <section class="decides" id="lo-que-se-ve"><h2 class="oculto">O que se vê</h2>
-  <div class="banda" data-t="2"><p id="d1">Que só veja quem eu sigo</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Escolhes em cada publicação e podes limitar depois.</p></div>
-  <div class="banda" data-t="1"><p id="d2">Que só uma pessoa leia o meu comentário</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Lê-o quem publicou. Aos outros não aparece.</p></div>
-  <div class="banda" data-t="3"><p id="d3">Que não apareça o que me cansa</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Escreves as palavras uma vez e o que as tiver não aparece no Início.</p></div>
-  <div class="banda" data-t="0"><p id="d4">Que seja preciso um código para entrar</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Além da palavra-passe, pede seis algarismos da tua app de códigos.</p></div>
+  <div class="banda" data-t="1"><p id="d1">Que só veja quem eu sigo</p><div aria-hidden="true" class="muestra caras"><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t1 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64"><i class="t0">T</i><i class="t3 fuera">N</i></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Escolhes em cada publicação e podes limitar depois.</p></div>
+  <div class="banda" data-t="2"><p id="d2">Que só uma pessoa leia o meu comentário</p><div aria-hidden="true" class="muestra caras"><span class="globo"><u></u><u></u></span><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t2 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64" class="fuera"><i class="t0 fuera">T</i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Lê-o quem publicou. Aos outros não aparece.</p></div>
+  <div class="banda" data-t="3"><p id="d3">Que não apareça o que me cansa</p><div aria-hidden="true" class="muestra fotos"><img src="../../img/gato.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/cactus.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/palomitas.webp" alt="" width="800" height="1000" loading="lazy"></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Escreves as palavras uma vez e o que as tiver não aparece no Início.</p></div>
+  <div class="banda" data-t="0"><p id="d4">Que seja preciso um código para entrar</p><div aria-hidden="true" class="muestra cifras"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Além da palavra-passe, pede seis algarismos da tua app de códigos.</p></div>
 </section>
 <section class="grados" id="molestan">
   <div class="intro"><h2>Se alguém te incomodar</h2><p>Do menos ao mais. Não dizemos que foste tu.</p></div>

@@ -34,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/icono-180.png">
+<script src="../../antes.js"></script>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body class="p-tu-decides">
@@ -47,13 +48,13 @@
 </header>
 
 <main id="contenido">
-<section class="tapa"><h1>Decidi tu chi vede cosa</h1><p>Ecco cosa puoi scegliere nell’app. Qui gli interruttori sono di esempio.</p><img class="bola" src="../../img/gato.webp" alt="Un gatto tigrato vicino a una finestra" width="800" height="1000" loading="lazy"></section>
+<section class="tapa t2"><h1>Decidi tu chi vede cosa</h1><p>Ecco cosa puoi scegliere nell’app. Qui gli interruttori sono di esempio.</p><img class="bola" src="../../img/gato.webp" alt="Un gatto tigrato vicino a una finestra" width="800" height="1000"></section>
 <nav class="saltos" aria-label="In questa pagina"><a href="#lo-que-se-ve">Cosa si vede</a><a href="#molestan">Se qualcuno ti dà fastidio</a><a href="#datos">I tuoi dati</a></nav>
 <section class="decides" id="lo-que-se-ve"><h2 class="oculto">Cosa si vede</h2>
-  <div class="banda" data-t="2"><p id="d1">Che lo veda solo chi seguo</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Lo scegli per ogni post e puoi limitarlo dopo.</p></div>
-  <div class="banda" data-t="1"><p id="d2">Che il mio commento lo legga una sola persona</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Lo legge chi ha pubblicato. Agli altri non compare.</p></div>
-  <div class="banda" data-t="3"><p id="d3">Che non esca quello che mi stanca</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Scrivi le parole una volta e i post che le contengono non compaiono nella Home.</p></div>
-  <div class="banda" data-t="0"><p id="d4">Che serva un codice per entrare</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Oltre alla password, chiede sei cifre della tua app di codici.</p></div>
+  <div class="banda" data-t="1"><p id="d1">Che lo veda solo chi seguo</p><div aria-hidden="true" class="muestra caras"><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t1 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64"><i class="t0">T</i><i class="t3 fuera">N</i></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Lo scegli per ogni post e puoi limitarlo dopo.</p></div>
+  <div class="banda" data-t="2"><p id="d2">Che il mio commento lo legga una sola persona</p><div aria-hidden="true" class="muestra caras"><span class="globo"><u></u><u></u></span><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t2 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64" class="fuera"><i class="t0 fuera">T</i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Lo legge chi ha pubblicato. Agli altri non compare.</p></div>
+  <div class="banda" data-t="3"><p id="d3">Che non esca quello che mi stanca</p><div aria-hidden="true" class="muestra fotos"><img src="../../img/gato.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/cactus.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/palomitas.webp" alt="" width="800" height="1000" loading="lazy"></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Scrivi le parole una volta e i post che le contengono non compaiono nella Home.</p></div>
+  <div class="banda" data-t="0"><p id="d4">Che serva un codice per entrare</p><div aria-hidden="true" class="muestra cifras"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Oltre alla password, chiede sei cifre della tua app di codici.</p></div>
 </section>
 <section class="grados" id="molestan">
   <div class="intro"><h2>Se qualcuno ti dà fastidio</h2><p>Dal meno al più. Non gli diciamo che sei stato tu.</p></div>

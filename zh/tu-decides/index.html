@@ -34,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/icono-180.png">
+<script src="../../antes.js"></script>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body class="p-tu-decides">
@@ -47,13 +48,13 @@
 </header>
 
 <main id="contenido">
-<section class="tapa"><h1>谁能看什么，由你决定</h1><p>这些是你在应用里可以选择的。这里的开关只是示例。</p><img class="bola" src="../../img/gato.webp" alt="窗边的一只虎斑猫" width="800" height="1000" loading="lazy"></section>
+<section class="tapa t2"><h1>谁能看什么，由你决定</h1><p>这些是你在应用里可以选择的。这里的开关只是示例。</p><img class="bola" src="../../img/gato.webp" alt="窗边的一只虎斑猫" width="800" height="1000"></section>
 <nav class="saltos" aria-label="本页内容"><a href="#lo-que-se-ve">别人能看到什么</a><a href="#molestan">如果有人打扰你</a><a href="#datos">你的数据</a></nav>
 <section class="decides" id="lo-que-se-ve"><h2 class="oculto">别人能看到什么</h2>
-  <div class="banda" data-t="2"><p id="d1">只给我关注的人看</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">每次发布时选择，之后也可以收窄范围。</p></div>
-  <div class="banda" data-t="1"><p id="d2">我的评论只给一个人看</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">只有发布者能读到，别人看不到。</p></div>
-  <div class="banda" data-t="3"><p id="d3">不想看的就别出现</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">词语写一次，带有它们的内容就不会出现在首页。</p></div>
-  <div class="banda" data-t="0"><p id="d4">登录时要验证码</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">除了密码，还要输入验证码应用里的六位数字。</p></div>
+  <div class="banda" data-t="1"><p id="d1">只给我关注的人看</p><div aria-hidden="true" class="muestra caras"><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t1 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64"><i class="t0">T</i><i class="t3 fuera">N</i></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">每次发布时选择，之后也可以收窄范围。</p></div>
+  <div class="banda" data-t="2"><p id="d2">我的评论只给一个人看</p><div aria-hidden="true" class="muestra caras"><span class="globo"><u></u><u></u></span><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t2 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64" class="fuera"><i class="t0 fuera">T</i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">只有发布者能读到，别人看不到。</p></div>
+  <div class="banda" data-t="3"><p id="d3">不想看的就别出现</p><div aria-hidden="true" class="muestra fotos"><img src="../../img/gato.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/cactus.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/palomitas.webp" alt="" width="800" height="1000" loading="lazy"></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">词语写一次，带有它们的内容就不会出现在首页。</p></div>
+  <div class="banda" data-t="0"><p id="d4">登录时要验证码</p><div aria-hidden="true" class="muestra cifras"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">除了密码，还要输入验证码应用里的六位数字。</p></div>
 </section>
 <section class="grados" id="molestan">
   <div class="intro"><h2>如果有人打扰你</h2><p>从轻到重。我们不会告诉对方是你。</p></div>

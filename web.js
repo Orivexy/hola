@@ -13,22 +13,77 @@ addEventListener('keydown', e => { if (e.key === 'Escape') sueltos.filter(d => d
 // Las direcciones de la web anterior siguen llevando a su sitio.
 if ($('.p-inicio')) { const va = {'#decides': 'tu-decides/', '#faltan': 'por-que/#faltan', '#preguntas': 'ayuda/'}[location.hash]; if (va) location.replace(va); }
 
-// Las pantallas de la app
-if ($('#pantalla')) {
-  const pantalla = $('#pantalla'), disco = $('.disco'), nombres = $$('.lista button'); let turno = 0;
-  nombres.forEach(b => b.onclick = async () => {
-    const n = ++turno, nueva = new Image(); nombres.forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('#hecho').textContent = b.dataset.dice; disco.className = 'disco t' + b.dataset.t;
-    nueva.src = pantalla.src.replace(/app-\w+\.webp/, `app-${b.dataset.n}.webp`); pantalla.classList.add('cambia');
-    await Promise.all([nueva.decode().catch(() => {}), new Promise(r => setTimeout(r, 150))]);
-    if (n !== turno) return; pantalla.src = nueva.src; pantalla.alt = b.dataset.alt; pantalla.classList.remove('cambia');
+// Las escenas: cuánto se ha bajado dentro de cada una, de 0 a 1. Solo si está fija en pantalla.
+const escenas = [];
+const escena = (pista, fija, pinta) => escenas.push({pista, fija, pinta});
+const avance = ({pista, fija}) => { const r = pista.getBoundingClientRect(), largo = r.height - fija.offsetHeight; return {largo, p: Math.min(1, Math.max(0, ((parseFloat(getComputedStyle(fija).top) || 0) - r.top) / largo))}; };
+const esFija = e => getComputedStyle(e).position === 'sticky';
+
+// La portada: las publicaciones se van una a una y el punto llena la pantalla.
+if ($('.pista')) {
+  const pista = $('.pista'), fija = $('.escena'), trozo = $('.trozo'), punto = $('.punto'), cartas = $$('.trozo article'), fin = $('.trozo .aldia'), quedan = $('.quedan'), num = $('b', quedan), N = cartas.length; let antes = N;
+  const suelta = () => { cartas.forEach(c => { c.style.transform = c.style.visibility = ''; c.inert = false; c.classList.remove('debajo'); }); punto.style.scale = ''; };
+  escena(pista, fija, p => {
+    if (p === null) return suelta();
+    const t = p * (N + 1.1);
+    cartas.forEach((c, i) => {
+      const k = Math.min(1, Math.max(0, (t - i - .1) / .9)), d = Math.min(3, Math.max(0, i - t + .1)), lado = i % 2 ? 1 : -1;
+      c.style.transform = k > 0 ? `translate3d(${lado * k * 60}px,${-k * k * 125}vh,0) rotate(${lado * k * 14}deg)` : `translate3d(0,${d * 9}px,0) rotate(${-lado * Math.min(d, 1) * (2.5 + d)}deg) scale(${1 - d * .03})`;
+      c.style.visibility = k === 1 ? 'hidden' : ''; const debajo = d > .8; c.classList.toggle('debajo', debajo); c.inert = d > .5 || k > .6;
+    });
+    const n = cartas.filter((c, i) => t - i < .55).length;
+    if (n !== antes) { num.textContent = n; num.animate([{transform: `translateY(${n < antes ? 60 : -60}%)`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.23,1,.32,1)'}); antes = n; }
+    fin.classList.toggle('llega', t > N - .35); quedan.classList.toggle('fuera', t > N - .05);
+    const g = Math.min(1, Math.max(0, (t - N + .4) / 1)); punto.style.scale = 1 + g * g * (3 - 2 * g) * 3.6;
   });
+  const modo = () => { const f = esFija(fija); f ? trozo.removeAttribute('tabindex') : trozo.tabIndex = 0; }; modo(); addEventListener('resize', modo);
+}
+
+// Las pantallas de la app: cambian al bajar o al tocar su nombre.
+if ($('.dentro')) {
+  const zona = $('.dentro'), fija = $('.fija'), fotos = $$('.disco img', fija), nombres = $$('.lista button'), hecho = $('#hecho'); let va = 0;
+  const pon = n => {
+    if (n === va) return; va = n; zona.className = 'dentro t' + nombres[n].dataset.t;
+    nombres.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    fotos.forEach((f, i) => { f.classList.toggle('va', i === n); f.classList.toggle('ido', i < n); f.toggleAttribute('aria-hidden', i !== n); if (i !== n) f.setAttribute('aria-hidden', 'true'); });
+    hecho.textContent = nombres[n].dataset.dice; if (!quieto) hecho.animate([{opacity: 0, transform: 'translateY(12px)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'cubic-bezier(.23,1,.32,1)'});
+  };
+  const e = {pista: zona, fija};
+  escena(zona, fija, p => { if (p !== null) pon(Math.min(nombres.length - 1, Math.floor(p * nombres.length))); });
+  nombres.forEach((b, i) => b.onclick = () => {
+    if (!esFija(fija)) return pon(i);
+    const {largo, p} = avance(e); scrollTo({top: scrollY + (((i + .5) / nombres.length) - p) * largo, behavior: 'instant'}); pon(i);
+  });
+}
+if (escenas.length) {
+  let pide = 0; const todo = () => { pide = 0; const m = escenas.map(e => esFija(e.fija) ? avance(e).p : null); escenas.forEach((e, i) => e.pinta(m[i])); };
+  const luego = () => { pide ||= requestAnimationFrame(todo); };
+  addEventListener('scroll', luego, {passive: true}); addEventListener('resize', luego); todo();
+}
+
+// Al pasar a la página siguiente, su color crece hasta ser la cabecera.
+const sig = $('.siguiente');
+if (sig) { sig.addEventListener('click', () => { const t = $('.tapa'); if (t) t.style.viewTransitionName = 'none'; sig.style.viewTransitionName = 'tapa'; }); addEventListener('pageshow', () => { sig.style.viewTransitionName = ''; const t = $('.tapa'); if (t) t.style.viewTransitionName = ''; }); }
+
+// El hola a mano se escribe solo al verse; al tocar el papel, empieza el tuyo.
+if ($('.papel')) {
+  const papel = $('.papel'), s = $('svg', papel), borra = $('[data-b]', papel), otra = $('[data-v]', papel); let mio = false, dedo = null, raya = [], linea = null;
+  const trazos = () => $$('path', s), punto = e => { const r = s.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 320, (e.clientY - r.top) / r.height * 160].map(x => +x.toFixed(1)); };
+  const forma = r => { let d = 'M' + r[0]; for (let i = 1; i < r.length - 1; i++) d += `Q${r[i]} ${(r[i][0] + r[i + 1][0]) / 2},${(r[i][1] + r[i + 1][1]) / 2}`; const u = r.at(-1); return d + 'L' + (r.length > 1 ? u : [u[0] + .1, u[1]]); };
+  const escribe = () => { const ps = trazos(), largos = ps.map(p => p.getTotalLength() + 20), todo = largos.reduce((a, b) => a + b, 0), dura = Math.min(2000, 500 + todo * 1.6); let va = 0;
+    ps.forEach((p, i) => { const l = largos[i] / todo * dura, n = largos[i]; p.getAnimations().forEach(a => a.cancel()); p.style.strokeDasharray = n + ' ' + n * 2; p.animate([{strokeDashoffset: n, opacity: 0}, {opacity: 1, offset: .01}, {strokeDashoffset: 0, opacity: 1}], {duration: l, delay: va, fill: 'backwards'}).onfinish = () => p.style.strokeDasharray = ''; va += l; }); };
+  const listo = () => { borra.hidden = otra.hidden = !trazos().length; };
+  s.onpointerdown = e => { if (dedo !== null || e.button) return; if (!mio) { mio = true; s.replaceChildren(); } dedo = e.pointerId; s.setPointerCapture(dedo); raya = [punto(e)]; linea = document.createElementNS('http://www.w3.org/2000/svg', 'path'); linea.setAttribute('d', forma(raya)); s.append(linea); listo(); };
+  s.onpointermove = e => { if (dedo !== e.pointerId) return; const q = punto(e), u = raya.at(-1); if (Math.hypot(q[0] - u[0], q[1] - u[1]) < 2) return; raya.push(q); linea.setAttribute('d', forma(raya)); };
+  s.onpointerup = s.onpointercancel = e => { if (dedo === e.pointerId) dedo = null; };
+  borra.onclick = () => { mio = true; s.replaceChildren(); listo(); }; otra.onclick = escribe; listo();
+  if (!quieto) { const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); if (!mio) escribe(); } }, {threshold: .5}); o.observe(s); }
 }
 
 // Escribir una publicación. No sale de la página.
 if ($('.caja')) {
   const f = $('.caja'), lienzo = $('.lienzo'), campo = $('textarea', f), sale = $('.sale'), publica = $('.boton', f), titulo = $('h3', f); let tono = 1;
-  $$('.colores button').forEach(b => b.onclick = () => { tono = b.dataset.t; lienzo.className = 'lienzo t' + tono; $$('.colores button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $$('.colores button').forEach(b => b.onclick = () => { tono = b.dataset.t; $('.prueba').className = 'prueba t' + tono; lienzo.className = 'lienzo t' + tono; $$('.colores button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   const ver = si => { lienzo.hidden = publica.hidden = titulo.hidden = si; sale.hidden = !si; };
   f.onsubmit = e => {
     e.preventDefault(); const t = campo.value.trim(); if (!t) return campo.focus();
@@ -69,8 +124,17 @@ if (dudas.length) {
 }
 
 if (!quieto && 'IntersectionObserver' in window) {
-  const grupos = ['.lista h2,.lista button,.disco,.hecho,.dentro .sigue', '.puerta', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', 'footer>h2,footer>p,.letras span'];
+  const grupos = ['.puerta', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', '.mano .dice>*,.papel', 'footer>h2,footer>p,.letras span', '.baraja'];
   const o = new IntersectionObserver(v => v.filter(x => x.isIntersecting).forEach((x, i) => { x.target.style.setProperty('--d', Math.min(i, 6) * .07 + 's'); x.target.classList.add('ya'); o.unobserve(x.target); setTimeout(() => x.target.classList.remove('entra', 'ya'), 1500); }), {rootMargin: '0px'});
-  document.documentElement.classList.add('mueve');
   for (const g of grupos) $$(g).forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('entra'); o.observe(e); } });
+
+  // Cosas que cuentan algo una sola vez, cuando se ven enteras.
+  const u = new IntersectionObserver(v => v.filter(x => x.isIntersecting).forEach(x => { u.unobserve(x.target); x.target.classList.add('visto'); if (x.target.matches('.baraja')) ordena(x.target); }), {threshold: .6});
+  $$('.gordo,.tachado,.duerme,.letras span,.baraja').forEach(e => u.observe(e));
+
+  // Cuatro publicaciones desordenadas se colocan por hora.
+  const caja = $('.baraja'), piezas = caja ? [...caja.children] : [];
+  const salto = i => piezas[[2, 0, 3, 1][i]].offsetLeft - piezas[i].offsetLeft;
+  piezas.forEach((d, i) => d.style.transform = `translateX(${salto(i)}px)`);
+  const ordena = () => piezas.forEach((d, i) => { const de = d.style.transform; d.style.transform = ''; d.animate([{transform: de}, {transform: 'none'}], {duration: 1100, delay: 450 + i * 80, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'backwards'}); });
 }

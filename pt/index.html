@@ -34,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/icono-180.png">
+<script src="../antes.js"></script>
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body class="p-inicio">
@@ -54,7 +55,7 @@
     <a class="boton" href="#prueba">Escrever algo</a>
     <p class="nota">Está em testes. Ainda não se podem criar contas.</p>
   </div>
-  <div class="escena">
+  <div class="pista"><div class="escena">
     <div class="punto" aria-hidden="true"></div>
     <div class="trozo" data-ui role="region" aria-label="Um pedaço do Início, com publicações de exemplo" tabindex="0">
       <article>
@@ -74,30 +75,51 @@
         <div class="botones"><button type="button" class="hola" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 13.6a4.7 4.7 0 0 1 9.4 0V20"/><circle cx="19.6" cy="18.2" r="2.2"/></svg>Hola</button></div>
         <p>Chama-se Pipa, tem dez semanas e esse brinquedo já não existe.</p>
       </article>
+      <article>
+        <div class="autor"><i class="t2">M</i><b>marta</b><span>3 h</span></div>
+        <img class="foto" src="../img/palomitas.webp" alt="Uma taça de pipocas" width="800" height="1000" loading="lazy">
+        <div class="botones"><button type="button" class="hola" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 13.6a4.7 4.7 0 0 1 9.4 0V20"/><circle cx="19.6" cy="18.2" r="2.2"/></svg>Hola</button></div>
+        <p>Conselho desta noite: se o filme tiver mais de duas horas, faz o dobro.</p>
+      </article>
       <div class="aldia">
         <svg viewBox="16 0 184 130" aria-hidden="true"><circle cx="142" cy="48" r="36" class="mancha"/><path d="M34 62h132a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14zM58 84q9 10 18 0M100 84q9 10 18 0"/><circle cx="156" cy="88" r="7" class="ojo"/></svg>
         <b>Estás em dia</b>
         <p>Já viste tudo o que há de novo.</p>
       </div>
     </div>
-  </div>
+    <p class="quedan" aria-hidden="true"><span>Faltam</span><b>4</b></p>
+  </div></div>
 </section>
 
-<section class="dentro" id="por-dentro">
+<section class="dentro t0" id="por-dentro"><div class="fija">
   <div class="lista">
     <h2>A Hola por dentro</h2>
     <p class="ejemplo">Pessoas e publicações de exemplo.</p>
     <div role="group" aria-label="Ecrãs">
-      <button type="button" aria-pressed="false" data-n="inicio" data-t="0" data-alt="Início, com a foto de um gato e os seus botões" data-dice="Primeiro o que ainda não viste, do mais novo ao mais antigo.">Início</button>
-      <button type="button" aria-pressed="true" data-n="buscar" data-t="2" data-alt="Procurar, com pessoas e as últimas publicações" data-dice="Encontras as pessoas pelo nome ou pelo que fazem.">Procurar</button>
-      <button type="button" aria-pressed="false" data-n="subir" data-t="1" data-alt="Nova publicação, com um texto sobre fundo verde" data-dice="Até seis fotos, um vídeo ou um texto com a sua cor.">Publicar</button>
-      <button type="button" aria-pressed="false" data-n="novedades" data-t="3" data-alt="Novidades, com cumprimentos, comentários e pessoas que te seguem" data-dice="Quem te cumprimenta, comenta, menciona ou começa a seguir-te.">Novidades</button>
-      <button type="button" aria-pressed="false" data-n="perfil" data-t="0" data-alt="O perfil de uma pessoa, com o seu ofício e as suas fotos" data-dice="O que fazes, o que procuras e o que publicaste.">Perfil</button>
+      <button type="button" aria-pressed="true" data-t="0" data-dice="Primeiro o que ainda não viste, do mais novo ao mais antigo.">Início</button>
+      <button type="button" aria-pressed="false" data-t="2" data-dice="Encontras as pessoas pelo nome ou pelo que fazem.">Procurar</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="Até seis fotos, um vídeo ou um texto com a sua cor.">Publicar</button>
+      <button type="button" aria-pressed="false" data-t="3" data-dice="Quem te cumprimenta, comenta, menciona ou começa a seguir-te.">Novidades</button>
+      <button type="button" aria-pressed="false" data-t="0" data-dice="O que fazes, o que procuras e o que publicaste.">Perfil</button>
     </div>
   </div>
-  <div class="disco t2"><img id="pantalla" src="../img/pt/app-buscar.webp" alt="Procurar, com pessoas e as últimas publicações" width="640" height="1385" loading="lazy"></div>
-  <p class="hecho" id="hecho" aria-live="polite">Encontras as pessoas pelo nome ou pelo que fazem.</p>
+  <div class="disco">
+      <img class="va" src="../img/pt/app-inicio.webp" alt="Início, com a foto de um gato e os seus botões" width="640" height="1385" loading="lazy">
+      <img src="../img/pt/app-buscar.webp" alt="Procurar, com pessoas e as últimas publicações" width="640" height="1385" loading="lazy" aria-hidden="true">
+      <img src="../img/pt/app-subir.webp" alt="Nova publicação, com um texto sobre fundo verde" width="640" height="1385" loading="lazy" aria-hidden="true">
+      <img src="../img/pt/app-novedades.webp" alt="Novidades, com cumprimentos, comentários e pessoas que te seguem" width="640" height="1385" loading="lazy" aria-hidden="true">
+      <img src="../img/pt/app-perfil.webp" alt="O perfil de uma pessoa, com o seu ofício e as suas fotos" width="640" height="1385" loading="lazy" aria-hidden="true">
+  </div>
+  <p class="hecho" id="hecho" aria-live="polite">Primeiro o que ainda não viste, do mais novo ao mais antigo.</p>
   <a class="sigue" href="funciones/">Ver todas as funções</a>
+</div></section>
+
+<section class="mano">
+  <div class="dice"><h2>Um hola escrito à mão</h2><p>Em vez de um coração, escreves hola com o dedo. Só vê quem publicou.</p></div>
+  <div class="papel t3" data-ui>
+    <svg viewBox="0 0 320 160" role="img" aria-label="Escreve hola aqui"><path d="M76.7,31Q70,76.5 66.5,102L62.9,127.6"/><path d="M66.1,103Q67.5,100 68.5,96.9Q69.5,93.8 70.5,91.1Q71.5,88.4 72.7,86.5Q73.9,84.5 75.5,83.3Q77.1,82.1 79.3,81.3Q81.4,80.4 84,79.7Q86.5,79 89,78.5Q91.5,78 93.6,78.1Q95.7,78.2 97.3,79.3Q98.8,80.5 99.9,82.5Q101,84.5 101.9,87Q102.8,89.4 103.7,91.8Q104.6,94.2 105.3,96.5Q106.1,98.7 106.3,101Q106.6,103.2 105.8,115.1L104.9,127"/><path d="M151.7,85.4Q158.2,88.5 160.3,90.8Q162.5,93.1 163.3,96.2Q164,99.3 163.4,103.2Q162.9,107 161.4,111Q159.9,115.1 157.8,118.5Q155.6,122 153,124.3Q150.4,126.6 147.4,127.5Q144.3,128.4 140.8,128.2Q137.3,127.9 133.8,127Q130.2,126 127.1,124.3Q124,122.7 122,120.2Q119.9,117.6 119.3,114.2Q118.7,110.7 119.5,106.6Q120.3,102.5 122.3,98.5Q124.2,94.6 126.8,91.5Q129.3,88.5 132.2,86.8Q135,85 138.1,84.4Q141.2,83.8 144.4,84.2Q147.7,84.5 150.9,85.5L154.2,86.5"/><path d="M193.5,33Q185.8,86.5 185.4,107L184.9,127.6"/><path d="M242.2,92.2Q239.4,87.8 237.2,85.9Q235,84.1 232.2,83.2Q229.3,82.2 226.1,82.4Q222.8,82.6 219.8,83.8Q216.8,85 214.3,86.8Q211.8,88.6 209.9,90.5Q208.1,92.4 206.8,94.5Q205.4,96.5 204.4,98.9Q203.3,101.3 202.6,104.3Q201.9,107.2 201.7,110.5Q201.5,113.7 202.2,116.7Q202.8,119.7 204.5,121.9Q206.2,124.1 208.7,125.3Q211.2,126.6 214.1,127.2Q216.9,127.7 219.8,127.8Q222.6,128 225.1,127.9Q227.6,127.8 229.8,127.1Q232.1,126.4 234.3,124.8Q236.4,123.1 238.4,120.5Q240.5,117.9 244.4,100.7Q248.3,83.5 246.8,99.3Q245.2,115 247.5,121.8L249.8,128.5"/></svg>
+    <div class="abajo"><p>Experimenta: o que escreveres fica nesta página.</p><button type="button" data-v hidden>Ver outra vez</button><button type="button" data-b hidden>Apagar</button></div>
+  </div>
 </section>
 
 <section class="puertas">
@@ -106,7 +128,7 @@
   <div class="puerta t1"><h2>Antes de entrar</h2><ul><li><a href="ayuda/#cuenta">Já posso criar uma conta?</a></li><li><a href="ayuda/#mensajes">Há mensagens privadas?</a></li><li><a href="ayuda/#irse">E se eu quiser sair?</a></li></ul><img class="bola" src="../img/cactus.webp" alt="Um cato com flores cor-de-rosa" width="800" height="1000" loading="lazy"></div>
 </section>
 
-<section class="prueba t0" id="prueba">
+<section class="prueba t1" id="prueba">
   <div class="dice"><h2>Conta tu alguma coisa</h2><p>Experimenta aqui. O que escreveres fica nesta página: não é enviado nem guardado.</p><noscript><p>Para experimentar é preciso JavaScript.</p></noscript></div>
   <form class="caja" data-ui>
     <h3>Nova publicação</h3>

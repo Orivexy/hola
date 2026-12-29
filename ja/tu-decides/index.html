@@ -34,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/icono-180.png">
+<script src="../../antes.js"></script>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body class="p-tu-decides">
@@ -47,13 +48,13 @@
 </header>
 
 <main id="contenido">
-<section class="tapa"><h1>誰が何を見るか、決めるのはあなた</h1><p>アプリで選べることです。ここのスイッチは見本です。</p><img class="bola" src="../../img/gato.webp" alt="窓辺のトラ猫" width="800" height="1000" loading="lazy"></section>
+<section class="tapa t2"><h1>誰が何を見るか、決めるのはあなた</h1><p>アプリで選べることです。ここのスイッチは見本です。</p><img class="bola" src="../../img/gato.webp" alt="窓辺のトラ猫" width="800" height="1000"></section>
 <nav class="saltos" aria-label="このページの内容"><a href="#lo-que-se-ve">見える範囲</a><a href="#molestan">困った人がいたら</a><a href="#datos">あなたのデータ</a></nav>
 <section class="decides" id="lo-que-se-ve"><h2 class="oculto">見える範囲</h2>
-  <div class="banda" data-t="2"><p id="d1">フォローしている人だけに見せる</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">投稿ごとに選べて、あとから絞ることもできます。</p></div>
-  <div class="banda" data-t="1"><p id="d2">コメントを一人だけに読んでもらう</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">読めるのは投稿した人だけ。ほかの人には表示されません。</p></div>
-  <div class="banda" data-t="3"><p id="d3">うんざりする話題を出さない</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">言葉を一度書けば、それを含む投稿はホームに出ません。</p></div>
-  <div class="banda" data-t="0"><p id="d4">ログインにコードを求める</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">パスワードに加えて、コードアプリの6桁の数字が必要になります。</p></div>
+  <div class="banda" data-t="1"><p id="d1">フォローしている人だけに見せる</p><div aria-hidden="true" class="muestra caras"><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t1 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64"><i class="t0">T</i><i class="t3 fuera">N</i></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">投稿ごとに選べて、あとから絞ることもできます。</p></div>
+  <div class="banda" data-t="2"><p id="d2">コメントを一人だけに読んでもらう</p><div aria-hidden="true" class="muestra caras"><span class="globo"><u></u><u></u></span><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t2 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64" class="fuera"><i class="t0 fuera">T</i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">読めるのは投稿した人だけ。ほかの人には表示されません。</p></div>
+  <div class="banda" data-t="3"><p id="d3">うんざりする話題を出さない</p><div aria-hidden="true" class="muestra fotos"><img src="../../img/gato.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/cactus.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/palomitas.webp" alt="" width="800" height="1000" loading="lazy"></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">言葉を一度書けば、それを含む投稿はホームに出ません。</p></div>
+  <div class="banda" data-t="0"><p id="d4">ログインにコードを求める</p><div aria-hidden="true" class="muestra cifras"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">パスワードに加えて、コードアプリの6桁の数字が必要になります。</p></div>
 </section>
 <section class="grados" id="molestan">
   <div class="intro"><h2>困った人がいたら</h2><p>軽いものから順に。あなたがしたことは伝えません。</p></div>

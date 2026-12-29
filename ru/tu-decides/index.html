@@ -34,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/icono-180.png">
+<script src="../../antes.js"></script>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body class="p-tu-decides">
@@ -47,13 +48,13 @@
 </header>
 
 <main id="contenido">
-<section class="tapa"><h1>Вы решаете, кто что видит</h1><p>Вот что можно выбрать в приложении. Здесь переключатели только для примера.</p><img class="bola" src="../../img/gato.webp" alt="Полосатый кот у окна" width="800" height="1000" loading="lazy"></section>
+<section class="tapa t2"><h1>Вы решаете, кто что видит</h1><p>Вот что можно выбрать в приложении. Здесь переключатели только для примера.</p><img class="bola" src="../../img/gato.webp" alt="Полосатый кот у окна" width="800" height="1000"></section>
 <nav class="saltos" aria-label="На этой странице"><a href="#lo-que-se-ve">Что видно другим</a><a href="#molestan">Если кто-то мешает</a><a href="#datos">Ваши данные</a></nav>
 <section class="decides" id="lo-que-se-ve"><h2 class="oculto">Что видно другим</h2>
-  <div class="banda" data-t="2"><p id="d1">Видят только те, на кого я подписан</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Выбираете для каждой публикации, а позже можно ограничить.</p></div>
-  <div class="banda" data-t="1"><p id="d2">Мой комментарий прочтёт один человек</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Его читает автор публикации. Остальным он не показывается.</p></div>
-  <div class="banda" data-t="3"><p id="d3">Скрыть то, что надоело</p><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Один раз напишите слова, и публикаций с ними не будет на главной.</p></div>
-  <div class="banda" data-t="0"><p id="d4">Спрашивать код при входе</p><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Кроме пароля, нужны шесть цифр из вашего приложения с кодами.</p></div>
+  <div class="banda" data-t="1"><p id="d1">Видят только те, на кого я подписан</p><div aria-hidden="true" class="muestra caras"><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t1 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64"><i class="t0">T</i><i class="t3 fuera">N</i></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d1" data-ui><i></i></button><p class="efecto">Выбираете для каждой публикации, а позже можно ограничить.</p></div>
+  <div class="banda" data-t="2"><p id="d2">Мой комментарий прочтёт один человек</p><div aria-hidden="true" class="muestra caras"><span class="globo"><u></u><u></u></span><img src="../../img/cara-naranja.webp" alt="" width="64" height="64"><i class="t2 fuera">M</i><img src="../../img/cara-labrador.webp" alt="" width="64" height="64" class="fuera"><i class="t0 fuera">T</i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d2" data-ui><i></i></button><p class="efecto">Его читает автор публикации. Остальным он не показывается.</p></div>
+  <div class="banda" data-t="3"><p id="d3">Скрыть то, что надоело</p><div aria-hidden="true" class="muestra fotos"><img src="../../img/gato.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/cactus.webp" alt="" width="800" height="1000" loading="lazy"><img src="../../img/palomitas.webp" alt="" width="800" height="1000" loading="lazy"></div><button type="button" role="switch" aria-checked="true" aria-labelledby="d3" data-ui><i></i></button><p class="efecto">Один раз напишите слова, и публикаций с ними не будет на главной.</p></div>
+  <div class="banda" data-t="0"><p id="d4">Спрашивать код при входе</p><div aria-hidden="true" class="muestra cifras"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" role="switch" aria-checked="false" aria-labelledby="d4" data-ui><i></i></button><p class="efecto">Кроме пароля, нужны шесть цифр из вашего приложения с кодами.</p></div>
 </section>
 <section class="grados" id="molestan">
   <div class="intro"><h2>Если кто-то мешает</h2><p>От мягкого к строгому. Мы не говорим, что это были вы.</p></div>
