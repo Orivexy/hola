@@ -64,8 +64,8 @@
         <p>Gli ho comprato una cuccia. Preferisce la finestra.</p>
       </article>
       <article>
-        <div class="autor"><i class="t0">T</i><b>teo</b><span>41 min</span></div>
-        <p class="dicho t3">Oggi un signore mi ha salutato per strada. Gli ho detto ciao. Non ci conoscevamo. Bravi tutti e due.</p>
+        <div class="autor"><i class="t1">T</i><b>teo</b><span>41 min</span></div>
+        <p class="dicho t1">Oggi un signore mi ha salutato per strada. Gli ho detto ciao. Non ci conoscevamo. Bravi tutti e due.</p>
         <div class="botones"><button type="button" class="hola" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 13.6a4.7 4.7 0 0 1 9.4 0V20"/><circle cx="19.6" cy="18.2" r="2.2"/></svg>Hola</button></div>
       </article>
       <article>
@@ -75,7 +75,7 @@
         <p>Si chiama Pipa, ha dieci settimane e quel giocattolo non esiste più.</p>
       </article>
       <article>
-        <div class="autor"><i class="t2">M</i><b>marta</b><span>3 h</span></div>
+        <div class="autor"><i class="t1">M</i><b>marta</b><span>3 h</span></div>
         <img class="foto" src="../img/palomitas.webp" alt="Una ciotola di popcorn" width="800" height="1000" loading="lazy">
         <div class="botones"><button type="button" class="hola" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M5 13.6a4.7 4.7 0 0 1 9.4 0V20"/><circle cx="19.6" cy="18.2" r="2.2"/></svg>Hola</button></div>
         <p>Consiglio della serata: se il film dura più di due ore, fanne il doppio.</p>
@@ -88,26 +88,28 @@
     </div>
 </section>
 
-<section class="dentro t2" id="por-dentro"><div class="fija">
+<section class="dentro t1" id="por-dentro"><div class="fija">
   <div class="lista">
     <h2>Hola da dentro</h2>
     <p class="ejemplo">Persone e post di esempio.</p>
     <div role="group" aria-label="Schermate">
-      <button type="button" aria-pressed="true" data-t="2" data-dice="Prima quello che non hai visto, dal più nuovo al più vecchio.">Home</button>
+      <button type="button" aria-pressed="true" data-t="1" data-dice="Prima quello che non hai visto, dal più nuovo al più vecchio.">Home</button>
       <button type="button" aria-pressed="false" data-t="1" data-dice="Trovi le persone per nome o per quello che fanno.">Cerca</button>
-      <button type="button" aria-pressed="false" data-t="3" data-dice="Fino a sei foto, un video o un testo con il suo colore.">Pubblica</button>
-      <button type="button" aria-pressed="false" data-t="0" data-dice="Chi ti saluta, ti commenta, ti nomina o inizia a seguirti.">Novità</button>
-      <button type="button" aria-pressed="false" data-t="2" data-dice="Che cosa fai, che cosa cerchi e quello che hai pubblicato.">Profilo</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="Fino a sei foto, un video o un testo.">Pubblica</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="Chi ti saluta, ti commenta, ti nomina o inizia a seguirti.">Novità</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="Che cosa fai, che cosa cerchi e quello che hai pubblicato.">Profilo</button>
       <button type="button" aria-pressed="false" data-t="1" data-dice="Proponi un piano con giorno e ora, e vedi chi viene.">Piani</button>
+      <button type="button" aria-pressed="false" data-t="1" data-dice="Persone con lo stesso interesse, in un solo posto.">Gruppi</button>
     </div>
   </div>
   <div class="disco">
       <img class="va" src="../img/it/app-inicio.webp" alt="Home, con la foto di un gatto e i suoi pulsanti" width="640" height="1385" loading="lazy">
-      <img src="../img/it/app-buscar.webp" alt="Cerca, con persone e gli ultimi post" width="640" height="1385" loading="lazy" aria-hidden="true">
-      <img src="../img/it/app-subir.webp" alt="Nuovo post, con un testo su sfondo verde" width="640" height="1385" loading="lazy" aria-hidden="true">
+      <img src="../img/it/app-buscar.webp" alt="Cerca, con gruppi, persone e gli ultimi post" width="640" height="1385" loading="lazy" aria-hidden="true">
+      <img src="../img/it/app-subir.webp" alt="Nuovo post, con un testo su sfondo rosa" width="640" height="1385" loading="lazy" aria-hidden="true">
       <img src="../img/it/app-novedades.webp" alt="Novità, con saluti, commenti e persone che ti seguono" width="640" height="1385" loading="lazy" aria-hidden="true">
       <img src="../img/it/app-perfil.webp" alt="Il profilo di una persona, con il suo mestiere e le sue foto" width="640" height="1385" loading="lazy" aria-hidden="true">
       <img src="../img/it/app-planes.webp" alt="Un piano per un giro in bici, con il pulsante Ci vengo" width="640" height="1385" loading="lazy" aria-hidden="true">
+      <img src="../img/it/app-grupo.webp" alt="Un gruppo di bici, con qualcuno che chiede aiuto" width="640" height="1385" loading="lazy" aria-hidden="true">
   </div>
   <p class="hecho" id="hecho" aria-live="polite">Prima quello che non hai visto, dal più nuovo al più vecchio.</p>
   <a class="sigue" href="funciones/">Vedi tutte le funzioni</a>
@@ -115,14 +117,27 @@
 
 <section class="mano">
   <div class="dice"><h2>Un hola scritto a mano</h2><p>Invece di un cuore, scrivi hola con il dito. Lo vede solo chi ha pubblicato.</p></div>
-  <div class="papel t3" data-ui>
+  <div class="papel t0" data-ui>
     <svg viewBox="0 0 320 160" role="img" aria-label="Scrivi hola qui"><path d="M76.7,31Q70,76.5 66.5,102L62.9,127.6"/><path d="M66.1,103Q67.5,100 68.5,96.9Q69.5,93.8 70.5,91.1Q71.5,88.4 72.7,86.5Q73.9,84.5 75.5,83.3Q77.1,82.1 79.3,81.3Q81.4,80.4 84,79.7Q86.5,79 89,78.5Q91.5,78 93.6,78.1Q95.7,78.2 97.3,79.3Q98.8,80.5 99.9,82.5Q101,84.5 101.9,87Q102.8,89.4 103.7,91.8Q104.6,94.2 105.3,96.5Q106.1,98.7 106.3,101Q106.6,103.2 105.8,115.1L104.9,127"/><path d="M151.7,85.4Q158.2,88.5 160.3,90.8Q162.5,93.1 163.3,96.2Q164,99.3 163.4,103.2Q162.9,107 161.4,111Q159.9,115.1 157.8,118.5Q155.6,122 153,124.3Q150.4,126.6 147.4,127.5Q144.3,128.4 140.8,128.2Q137.3,127.9 133.8,127Q130.2,126 127.1,124.3Q124,122.7 122,120.2Q119.9,117.6 119.3,114.2Q118.7,110.7 119.5,106.6Q120.3,102.5 122.3,98.5Q124.2,94.6 126.8,91.5Q129.3,88.5 132.2,86.8Q135,85 138.1,84.4Q141.2,83.8 144.4,84.2Q147.7,84.5 150.9,85.5L154.2,86.5"/><path d="M193.5,33Q185.8,86.5 185.4,107L184.9,127.6"/><path d="M242.2,92.2Q239.4,87.8 237.2,85.9Q235,84.1 232.2,83.2Q229.3,82.2 226.1,82.4Q222.8,82.6 219.8,83.8Q216.8,85 214.3,86.8Q211.8,88.6 209.9,90.5Q208.1,92.4 206.8,94.5Q205.4,96.5 204.4,98.9Q203.3,101.3 202.6,104.3Q201.9,107.2 201.7,110.5Q201.5,113.7 202.2,116.7Q202.8,119.7 204.5,121.9Q206.2,124.1 208.7,125.3Q211.2,126.6 214.1,127.2Q216.9,127.7 219.8,127.8Q222.6,128 225.1,127.9Q227.6,127.8 229.8,127.1Q232.1,126.4 234.3,124.8Q236.4,123.1 238.4,120.5Q240.5,117.9 244.4,100.7Q248.3,83.5 246.8,99.3Q245.2,115 247.5,121.8L249.8,128.5"/></svg>
     <div class="abajo"><p>Provalo: quello che scrivi resta in questa pagina.</p><button type="button" data-v hidden>Rivedilo</button><button type="button" data-b hidden>Cancella</button></div>
   </div>
 </section>
 
+<section class="sabe t1" id="grupos">
+  <div class="dice"><h2>Chiedi a chi sa</h2><p>Entri in un gruppo, chiedi e segni quello che ti è servito.</p><a class="sigue" href="funciones/#grupos">Vedi i gruppi</a></div>
+  <div class="duda" data-ui>
+    <div class="autor"><i class="t1">T</i><b>teo</b><span>Bici del quartiere</span></div>
+    <span class="marca-ayuda" data-dice="Risolta" role="status">Chiede aiuto</span>
+    <p class="pregunta">Mi hanno regalato una bici con i freni lenti. La sistemo da solo?</p>
+    <ul>
+      <li><i class="t1">M</i><b>marta</b><p>Sì. Gira il registro della leva di mezzo giro e prova.</p><button type="button" aria-pressed="false">Mi è servito</button></li>
+      <li><img src="../img/cara-labrador.webp" alt="" width="36" height="36" loading="lazy"><b>bruno</b><p>Passa martedì e ci diamo un’occhiata.</p><button type="button" aria-pressed="false">Mi è servito</button></li>
+    </ul>
+  </div>
+</section>
+
 <section class="puertas">
-  <div class="puerta alta t2"><h2>Decidi tu chi vede cosa</h2><p>Lo scegli per ogni post e puoi limitarlo dopo.</p><i class="gordo" aria-hidden="true"></i><a class="sigue" href="tu-decides/">Vedi cosa controlli</a></div>
+  <div class="puerta alta t1"><h2>Decidi tu chi vede cosa</h2><p>Lo scegli per ogni post e puoi limitarlo dopo.</p><i class="gordo" aria-hidden="true"></i><a class="sigue" href="tu-decides/">Vedi cosa controlli</a></div>
   <div class="puerta t0"><h2>Quello che qui non c’è</h2><p class="tachado"><s>Pubblicità</s> <s>Algoritmo</s> <s>Tracciatori</s></p><img class="bola" src="../img/pajaro.webp" alt="Un uccello azzurro su un ramo" width="800" height="1000" loading="lazy"><a class="sigue" href="por-que/">Vedi perché</a></div>
   <div class="puerta t1"><h2>Prima di entrare</h2><ul><li><a href="ayuda/#cuenta">Posso già creare un account?</a></li><li><a href="ayuda/#mensajes">Ci sono messaggi privati?</a></li><li><a href="ayuda/#irse">E se voglio andarmene?</a></li></ul><img class="bola" src="../img/cactus.webp" alt="Un cactus con fiori rosa" width="800" height="1000" loading="lazy"></div>
 </section>
@@ -134,12 +149,12 @@
     <div class="lienzo t1">
       <textarea maxlength="160" aria-label="Testo del post" rows="4">Oggi ho piantato la menta. Domani ce ne sarà troppa.</textarea>
       <div class="colores" role="group" aria-label="Colore">
-        <button type="button" class="t0" aria-label="Rosa" aria-pressed="false" data-t="0"></button><button type="button" class="t1" aria-label="Giallo" aria-pressed="true" data-t="1"></button><button type="button" class="t2" aria-label="Azzurro" aria-pressed="false" data-t="2"></button><button type="button" class="t3" aria-label="Verde" aria-pressed="false" data-t="3"></button>
+        <button type="button" class="t1" aria-label="Grigio" aria-pressed="true" data-t="1"></button><button type="button" class="t0" aria-label="Rosa" aria-pressed="false" data-t="0"></button>
       </div>
     </div>
     <button class="boton">Pubblica qui</button>
     <div class="sale" hidden>
-      <div class="autor"><i class="t2">T</i><b>tu</b><span>adesso</span></div>
+      <div class="autor"><i class="t1">T</i><b>tu</b><span>adesso</span></div>
       <div class="dicho" tabindex="-1"></div>
       <p role="status">Ecco come si vede in Hola.</p>
       <button type="button" class="boton otra">Scrivi un’altra cosa</button>
@@ -152,10 +167,10 @@
   <h2>Sei in pari</h2>
   <p>Non c’è altra pagina. Era tutto qui.</p>
   <div class="letras" role="img" aria-label="Hola">
-    <span class="t1"><svg viewBox="-8 6 136 184"><path d="M20 20V170M20 119a40 40 0 0 1 80 0V170"/></svg></span>
-    <span class="t0"><svg viewBox="112 48 148 142"><circle cx="186" cy="122" r="62"/></svg></span>
-    <span class="t2"><svg viewBox="238 6 68 184"><path d="M272 20V170"/></svg></span>
-    <span class="t3"><svg viewBox="284 48 152 142"><path d="M410 74V170"/><circle cx="360" cy="122" r="48" class="aro"/></svg></span>
+    <span class="t1"><svg viewBox="-8 6 136 184"><path d="M18 20V170M18 120a43 43 0 0 1 86 0V170"/></svg></span>
+    <span class="t0"><svg viewBox="112 48 148 142"><circle cx="186" cy="124" r="60.5"/></svg></span>
+    <span class="t1"><svg viewBox="238 6 68 184"><path d="M272 20V170"/></svg></span>
+    <span class="t1"><svg viewBox="284 48 152 142"><path d="M409 77V170"/><circle cx="362" cy="124" r="47" class="aro"/></svg></span>
   </div>
   <div class="pie">
     <nav aria-label="Hola"><h2>Hola</h2><a href="./">Home</a><a href="funciones/">Funzioni</a><a href="por-que/">Perché</a></nav>

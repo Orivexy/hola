@@ -56,6 +56,12 @@ if ($('.caja')) {
   $('.otra').onclick = () => { ver(false); campo.focus(); campo.select(); };
 }
 
+// Una duda: al marcar la respuesta que ha servido, queda resuelta.
+if ($('.duda')) {
+  const bs = $$('.duda li button'), e = $('.marca-ayuda'), pide = e.textContent;
+  bs.forEach(b => b.onclick = () => { const si = b.getAttribute('aria-pressed') !== 'true'; bs.forEach(x => x.setAttribute('aria-pressed', x === b && si)); e.textContent = si ? e.dataset.dice : pide; });
+}
+
 // El vídeo solo se mueve cuando se ve, y se puede parar.
 if ($('video')) {
   const video = $('video'), para = $('.para'); let parado = quieto;
@@ -90,7 +96,7 @@ if (dudas.length) {
 }
 
 if (!quieto && 'IntersectionObserver' in window) {
-  const grupos = ['.puerta', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', '.mano .dice>*,.papel', 'footer>h2,footer>p,.letras span', '.baraja'];
+  const grupos = ['.puerta', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', '.mano .dice>*,.papel', '.sabe .dice>*,.duda', 'footer>h2,footer>p,.letras span', '.baraja'];
   const o = new IntersectionObserver(v => v.filter(x => x.isIntersecting).forEach((x, i) => { x.target.style.setProperty('--d', Math.min(i, 6) * .07 + 's'); x.target.classList.add('ya'); o.unobserve(x.target); setTimeout(() => x.target.classList.remove('entra', 'ya'), 1500); }), {rootMargin: '0px'});
   for (const g of grupos) $$(g).forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('entra'); o.observe(e); } });
 
