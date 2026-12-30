@@ -33,6 +33,49 @@ const curva = (cx, cy, rx, ry, a, b, n = 14) => Array.from({length: n + 1}, (_, 
 const PALABRA = [[[48, 44], [46, 90], [45, 142]], [[46, 116], ...curva(66, 118, 20, 26, 190, 360), [87, 142]], curva(122, 120, 22, 23, -70, 300, 20), [[165, 46], [163, 100], [167, 142]], [...curva(204, 120, 22, 23, -40, -330, 20), [226, 98], [226, 130], [232, 143]]];
 const mano = (rayas, k, gx = 0) => rayas.map((r, i) => r.map(([x, y], j) => [x + gx * (y - 100) / 100 + k * Math.sin(i * 2.3 + j * .9), y + k * Math.cos(i * 1.7 + j)].map((v, m) => Math.round(Math.max(4, Math.min(m ? 196 : 316, v)))).join()).join(' ')).join('|');
 const MANO = mano(PALABRA, 2.5, -14);
+const revisar = (() => {
+const claro = t => new TextDecoder().decode(Uint8Array.from(atob(t), c => c.charCodeAt(0)));
+// Lo que no se puede escribir en Hola: palabrotas, insultos, amenazas, odio y venta de drogas o armas.
+// Mira palabras enteras en los 14 idiomas, sea cual sea el de la app. Ante la duda deja pasar: para lo demás están los avisos.
+const MALAS = claro('CnB1dFthb11zP3xwdXRhZGFzP3xwdXRvbig/OmVzfGFzPyk/fHB1dGVyW29hXXM/fGhpaltvYV1zPyg/OmRlKT9wdXRhcz98aGlqdWVwdXRhcz98am9wdXRhcz98bWllcmRhcz98bWllcmRvc1tvYV1zP3xqb2Rlcnxqb2RldGV8am9kZW9zfGpvZGlkW29hXXM/fGpvZGFzfGpvZGFufGpvZGV8am9kaWVuZG98Y2/DsW9zP3xjYWJyb24oPzplc3xhcz98YXpvcz8pP3xnaWxpcG9sbCg/OmFzP3xlc3xleil8cG9sbGFzP3xwb2xsb258Y29qb24oPzplc3x1ZG9zP3x1ZGEpP3xtYXJpY28oPzpufG5lc3xuYXxuYXN8bmF6b3xuYWRhcz8pfG1hcmljYXM/fGZvbGxhcig/OnRlfG1lfHNlfGxhfGxvKT98Zm9sbGFkW2FvXXI/cz98Zm9sbGFuZG98cGVuZGVqW29hXXM/fGN1bGVyW29hXXM/fGNoaW5nKD86YXxhcnxhZFthb11zP3xhdGV8dWVuKXxtYW1haHVldm9zP3xtYW1hZ3VldltvYV1zP3xtYWxwYXJpZFtvYV1zP3xtYWxwYXJpdHM/fGd1YXJyYXM/fHN1Ym5vcm1hbCg/OmVzKT98bW9uZ29sKD86b3xvc3xpdG9zPyl8bmVncmF0YXM/fHN1ZGFjYXM/fGJvbGxlcmFzP3x0cmF2ZWxvcz98bGFtZWN1bG9zfGNodXBhcG9sbGFzfGNvbWVtaWVyZGFzP3xtYW1vbig/OmVzfGFzP3xhem8pP3x2ZXJnYXM/fGltYmVjaWwoPzplcyk/fHRvbnRvcG9sbGFzfHBlbG90dWRbb2Fdcz98Y29uY2h1ZFtvYV1zPwp8Y29sbG9uc3xjb255fGNhcmFsbG98Y29uYXxrYWJyb2koPzphayk/fHB1dGFrdW1lYT9rPwp8KD86bW90aGVyPyk/ZnVja1thLXpdKnxmY2t8c2hpdCg/OnN8dHl8aGVhZHM/fGhvbGVzPyk/fGJ1bGxzaGl0fGJpdGNoKD86ZXN8eSk/fGN1bnRzP3woPzphc3N8YXJzZSlob2xlcz98d2hvcmVzP3xzbHV0cz98c2x1dHR5fGJhc3RhcmQoPzpzfFtvYWVpXXM/KT98d2Fua2Vycz98dHdhdHM/fGRpY2toZWFkcz98Y29ja3N1Y2tlcnM/fHB1c3MoPzp5fGllcyl8Y3Vtc2hvdHM/fGJsb3dqb2JzP3xmYWdnb3RzP3xuaWdnKD86ZXJ8YSlzP3xyZXRhcmRlZHxqaXp6fHN0ZnV8Z3Rmbwp8bWVyZCg/OmF8YXN8ZXxlc3xpcXVlKXxwdXRhaW5zP3xwdXRlcz98c2Fsb3Blcz98c2FsYXVkcz98Y29ubmFyZCg/OnN8ZXM/KT98Y29ubmFzc2VzP3xlbmN1bFthLXpdK3xiYXRhcmRzP3xjb3VpbGxlcz98bmlxdWVyP3xib3Vnbm91bGVzP3xnb3VpbmVzP3x0YWZpb2xlcz98ZmRwfG50bXxicmFubGV1cnM/fHBvdWZpYXNzZXM/fHBldGFzc2VzPwp8c2NoZWlzc1thLXpdKnxhcnNjaCg/OmxvY2h8bG9jaGVyKT98Zmljayg/OmVufGVyfHR8ZGljaCk/fGdlZmlja3R8dmVyZmlja3RbYS16XSp8Zm90emVuP3xodXJlbj98aHVyZW5zb2huZT98d2ljaHNlcnM/fHdpY2hzZW58c2NobGFtcGVuP3xtaXNzZ2VidXJ0KD86ZW4pP3xzcGFzdGk/cz98c2Nod3VjaHRlbG4/fGthbmFrZW4/fG5lZ2VyfG51dHRlbj98bWlzdHN0dWNrfHZlcnBpc3NbYS16XSoKfGNhenpbb2ldfGNhenphdFthZV18aW5jYXp6YXRbb2FpZV18KD86dmFmKT9mYW5jdWxvfHN0cm9ueltvYWllXXxzdHJvbnphdFthZV18cHV0dGFuW2FlXXxwdXR0YW5hdFthZV18Y29nbGlvbltlaV18bWluY2hpYXxmcm9jaVtvXT98cmljY2hpb25bZWldfGluY3VsYXRbb2FpZV18aW5jdWxhcmV8cm9tcGljb2dsaW9uaXxwb21waW5bb2ldfGltYmVjaWxsW2VpXQp8Y2FyYWxob3M/fGZvZGEoPzpzZXxvfHMpP3xmb2Rlcnxmb2RpZFtvYV1zP3xmb2RlbmRvfGJ1Y2V0YXM/fGN1emFvfHZpYWRvcz98dmFkaWFzP3xwaXJvY2FzP3xwdW5oZXRhcz98cHFwCnwoPzrQv9C+fNC90LB80L580LTQvnzQvdC4fNC30LApP9GF0YNb0LjQtdGP0Y5dW9CwLdGPXSp8W9CwLdGPXSrQv9C40LfQtFvQsC3Rj10qfNC10LEoPzrQsNGC0Yx80LDQvVvQsC3Rj10qfNCw0Ltb0LAt0Y9dKnzRg9GCfNC10YJ80YN80LvQsNC9W9CwLdGPXSp80L3Rg9GCW9CwLdGPXSopfCg/OtC30LB80L3QsHzQstGLfNGDfNC+0YLRinzRgdGKfNC/0L7QtNGKfNC00L7Qu9Cx0L4p0LXQsVvQsC3Rj10qfNCx0LvRj3zQsdC70Y/RgtGMfNCx0LvRj9C0W9CwLdGPXSp80YHRg9C6W9Cw0LhdfNC80YPQtNCwW9C60YddW9CwLdGPXSp80LPQsNC90LTQvtC9W9CwLdGPXSp80L/QuNC0W9C+0LBd0YBb0LAt0Y9dKnzQv9C10LTQuNC60Lg/fNGI0LvRjtGFW9CwLdGPXSp80LPQvtCy0L1b0LAt0Y9dKnzQtNC10YDRjNC8W9CwLdGPXSp80LfQsNC70YPQv1vQsC3Rj10qCnwoPzrZiHzZgSk/KD862KfZhCk/KD862LTYsdmF2YjYt9mHP3zYtNix2KfZhdmK2Ld82YLYrdio2Yd82YLYrdin2Kh82LnYp9mH2LHZh3zZhdi52LHYtXzZhdmG2YrZiNmDfNmF2KrZhtin2YN82YPYs9mF2YN82YPYs9iu2KrZg3zZg9izfNi32YrYsnzYt9mK2LLZinzYstio2Yp82YrZhtmK2YN82KfZhtmK2YMpCnzgpK7gpL7gpKbgpLDgpJrgpYvgpKZ84KSs4KS54KSo4KSa4KWL4KSmfOCkreClh+CkqOCkmuCli+CkpnzgpJrgpYLgpKTgpL/gpK/gpL584KSa4KWC4KSk4KS/4KSv4KWHfOCkmuClgeCkpOCkv+Ckr+CkvnzgpK3gpYvgpLjgpKHgpLzgpYB84KSt4KWL4KS44KSh4KS84KWA4KSV4KWHfOCksOCkguCkoeClgHzgpJfgpL7gpILgpKHgpYJ84KSX4KS+4KSC4KShfOCksuCljOCkoeCkvOCkvnzgpLLgpILgpKF84KS54KSw4KS+4KSu4KWAfOCkueCksOCkvuCkruCknOCkvOCkvuCkpuCkvnzgpLngpLDgpL7gpK7gpJzgpL7gpKbgpL584KSV4KWB4KSk4KS/4KSv4KS+fG1hZGFyY2hvZHxiW2VoXStlP25jaG9kfGNodXRpeVthZV18Ymhvc2Rpa2U/fGdhbmR1Cnxwb3JufHBvcm5vcz98cG9ybmh1Ynx4dmlkZW9zfHhueHh8eGhhbXN0ZXJ8cmVkdHViZXx5b3Vwb3JufG9ubHlmYW5zfGhlbnRhaQ==');
+const FRASES = claro('Cig/OmVyZXN8c29pcykgKD86dW4gfHVuYSB8dW5vcyB8dW5hcyApPyg/OmlkaW90YXM/fHJldHJhc2FkW29hXXM/fHpvcnJhcz98cGVycmFzP3xjZXJkW29hXXM/fGJhc3VyYXxlc2NvcmlhfGNhcHVsbFtvYV1zP3xwYXlhc1tvYV1zP3xpbnV0aWwoPzplcyk/fGdlbnR1emF8YXNxdWVyb3Nbb2Fdcz8pfCg/OnBlZGF6b3xjYWNobykgZGUgKD86aWRpb3RhfGJhc3VyYXxlc2NvcmlhKXxtZSBjYWdvIGVuICg/OnR1fHR1c3x2dWVzdHJbb2Fdcz8pfGV0cyAoPzp1biB8dW5hICk/KD86aWRpb3RhfGludXRpbHxwb3JjfHRydWphfGZhc3RpZ29zW29hXT8pCnx5b3UgPyg/OmFyZXxyZSkgKD86YSB8YW4gfHN1Y2ggYSB8c3VjaCBhbiB8c28gKT8oPzppZGlvdHM/fG1vcm9ucz98cmV0YXJkcz98cGlncz98dHJhc2h8Z2FyYmFnZXxsb3NlcnM/fHBhdGhldGljfGRpc2d1c3Rpbmd8c3R1cGlkfHVnbHkpCnwoPzp0IGVzfHR1IGVzfHZvdXMgZXRlcykgKD86dW4gfHVuZSApPyg/OmlkaW90ZT98Y3JldGlufGRlYmlsZXxkZWNoZXR8bW9jaGUpfHRhIGd1ZXVsZXxuaXF1ZSB0YXxkdSBiaXN0ICg/OmVpbiB8ZWluZSB8c28gKT8oPzppZGlvdHxkZXBwfG9wZmVyfGFic2NoYXVtfGhhc3NsaWNofGR1bW0pfGhhbHQgZGllIGZyZXNzZQp8c2VpICg/OnVuIHx1bmEgfHVubyApPyg/OmlkaW90YXxjcmV0aW5bb2FdfHNjZW1bb2FdfHNjaGlmb3Nbb2FdfHRyb2lhfHBvcmNvKXwoPzp2b2NlIGV8dmMgZXx0dSBlcykgKD86dW0gfHVtYSApPyg/OmlkaW90YXxidXJyW29hXXxsaXhvfG5vamVudFtvYV18cmV0YXJkYWRbb2FdKQp8aGVpbCBoaXRsZXJ8c2llZyBoZWlsfHZpdmEgaGl0bGVyfGFycmliYSBoaXRsZXJ8d2hpdGUgcG93ZXJ8Z2FzIHRoZSBqZXdzfG11ZXJ0ZSBhICg/Omxvc3xsYXMpICg/Omp1ZGlbb2Fdc3xtb3Jbb2Fdc3xnYXlzfG5lZ3Jbb2Fdc3xnaXRhbltvYV1zfG11c3VsbWFuKD86ZXN8YXMpfGlubWlncmFudGVzKXwoPzptYWxkaXRvc3xmdWVyYSkgKD86bW9yb3N8bmVncm9zfGdpdGFub3N8anVkaW9zKQp82YrYpyDYp9io2YYg2KfZhNmD2YTYqHzZitinINin2KjZhiDYp9mE2YPZhNin2Kg=');
+const AMENAZAS = claro('Cig/OnRlfG9zKSAoPzp2b3l8dmFtb3N8dmFuKSBhICg/Om1hdGFyfHZpb2xhcnxyYWphcnxkZWdvbGxhcnxhcHXDsWFsYXJ8cGFydGlyIGxhIGNhcmF8cGVnYXIgdW4gdGlybyl8KD86dm95fHZhbW9zKSBhICg/Om1hdGFyfHZpb2xhcnxyYWphcnxkZWdvbGxhcnxhcHXDsWFsYXIpKD86dGV8b3MpfG1hdGF0ZXxtYXRhb3N8c3VpY2lkYXRlfGFob3JjYXRlfG11ZXJldGUoPyEgZGUgKD86ZW52aWRpYXxyaXNhfGFtb3IpKXxwZWdhdGUgdW4gdGlyb3xvamFsYSB0ZSAoPzptdWVyYXN8bWF0ZW58dmlvbGVuKQp8KD86ZXR8dXMpICg/Om1hdGFyZXx2aW9sYXJlfHJhamFyZSl8c3VpY2lkYSB0fHZvdXRlIG1hdGFyfG1hdGFyZWl0ZXxoaWxrbyB6YWl0dXR8enVyZSBidXJ1YSBoaWwKfCg/OmkgbGx8aSB3aWxsfGkgbSBnb2luZyB0b3xpbSBnb2luZyB0b3xpIG0gZ29ubmF8aW0gZ29ubmF8d2UgbGx8d2Ugd2lsbCkgKD86a2lsbHxyYXBlfG11cmRlcnxzdGFiKSAoPzp5b3V8dXx5b3VyKXxraWxsICg/OnlvdXJzZWxmfHVyc2VsZil8a3lzfGdvIGhhbmcgeW91cnNlbGZ8KD86aSApP2hvcGUgeW91IGRpZQp8KD86amUgdmFpc3xvbiB2YXxqIHZhaXMpICg/OnRlfHZvdXMpICg/OnR1ZXJ8dmlvbGVyfGVnb3JnZXJ8Y3JldmVyfGJ1dGVyKXxzdWljaWRlIHRvaXx2YSAoPzpjcmV2ZXJ8bW91cmlyKXxwZW5kcyB0b2l8dHVlIHRvaQp8aWNoICg/OmJyaW5nZT98d2VyZGUpIGRpY2ggKD86dW18dW1icmluZ2VufHRvdGVufGFic3RlY2hlbnx2ZXJnZXdhbHRpZ2VuKXxicmluZyBkaWNoIHVtfGVyaGFuZyBkaWNoCnwoPzp0aXx2aSkgKD86YW1tYXp6b3x1Y2NpZG98c3R1cHJvfHNnb3p6byl8YW1tYXp6YXRpfHVjY2lkaXRpfHN1aWNpZGF0aXx2b3UgdGUgKD86bWF0YXJ8ZXN0dXByYXJ8dmlvbGFyfGVzZmFxdWVhcil8dm91ICg/Om1hdGFyfGVzdHVwcmFyKSB2b2NlfHZhaSBzZSBtYXRhcgp8KD860YPQsdGM0Y580LfQsNGA0LXQttGDfNC40LfQvdCw0YHQuNC70YPRjnzQv9GA0LjRgNC10LbRgykgKD860YLQtdCx0Y980LLQsNGBfNGC0Y8pfCg/OtGC0LXQsdGPfNCy0LDRgSkgKD860YPQsdGM0Y580LfQsNGA0LXQttGDfNC40LfQvdCw0YHQuNC70YPRjil80YPQsdC10LjRgdGPfNGD0LHQtdC4INGB0LXQsdGPfNGB0LTQvtGF0L3QuHzRgdC00L7RhdC90LjRgtC1fNC/0L7QstC10YHRjNGB0Y8KfCg/Otiz2Kd82LHYp9itINinfNmHfNioKdmC2KrZhNmDfNiz2KfYutiq2LXYqNmDfNin2YLYqtmEINmG2YHYs9mDfOCkpOClgeCkneClhyDgpK7gpL7gpLAgKD864KSh4KS+4KSy4KWC4KSC4KSX4KS+fOCkpuClguCkguCkl+Ckvil84KSc4KS+4KSoIOCkuOClhyDgpK7gpL7gpLAgKD864KSh4KS+4KSy4KWC4KSC4KSX4KS+fOCkpuClguCkguCkl+Ckvil84KSu4KSwIOCknOCkvg==');
+const VENTAS = claro('Cig/OnZlbmRvfHZlbmRlbW9zfHNlIHZlbmRlfGNvbXByb3x2ZW5jfHZlbmRzfHZlcmthdWZlfHNlbGxpbmd8aSBzZWxsfHdlIHNlbGx80L/RgNC+0LTQsNC8fNC60YPQv9C70Y4pICg/OlxTKyApezAsM30/KD86Y29jYWluYXxjb2Nhw69uYXxtYXJpaHVhbmF8bWFyaWp1YW5hfGhhY2hpc3xtZG1hfGV4dGFzaXN8aGVyb2luYXxlcm9pbmF8bWV0YW5mZXRhbWluYXxrZXRhbWluYXxtYWNvbmhhfGFybWFzfGFybWl8Y29jYWluZXxoZXJvaW5lP3xiZXVofGNhbm5hYmlzfGFybWVzfGtva2Fpbnx3YWZmZW58d2VlZHxtZXRofGtldGFtaW5lfGVjc3Rhc3l8Z3Vuc3zQutC+0LrQsNC40L180LPQtdGA0L7QuNC9fNC80LXRhNC10LTRgNC+0L180LPQsNGI0LjRiHzQvNCw0YDQuNGF0YPQsNC90YN80L7RgNGD0LbQuNC1KQ==');
+// Chino y japonés no separan las palabras: se busca dentro.
+const JUNTAS = claro('5YK76YC8fOWCu+WxhHzmk43kvaAoPzrlpoh85aq9fOWkp+eItyl86I2J5rOl6amsfOiCj3woPzrku5Z85L2gKSg/OuWmiHzlqr0pKD8655qEfOmAvCl85amK5a2QfOi0seS6unzos6Tkurp86bih5be0fOmbnuW3tHzni5flqJjlhbt8546L5YWr6JuLfOa3t+ibi3zjgY/jgZ3ph47pg45844Kv44K96YeO6YOOfOOCr+OCveOBjHzns57ph47pg45844GN44Gh44GM44GEfOOCreODgeOCrOOCpHzjgb7jgpPjgZN844Oe44Oz44KzfCg/PCHjg5Ep44OB44Oz44KzfOODgeODs+ODnXzjgaHjgpPjgb1844OV44Kh44OD44KvKD8h44K5KXzjg6Tjg6rjg57jg7N844KE44KK44G+44KTfOWjsuWls3zmt6vlo7I=');
+const JUNTAS_AMENAZA = claro('KD865p2A5LqGfOauuuS6hnzmnYDmrbt85q665q27fOW8hOatu3znoI3mrbt85by65aW4fOW8t+WnpinkvaB8KD88Iei/h3zpgY4p5Y675q27KD865ZCnfOWVinxbIe+8geOAgl18JCl86Ieq5p2A5ZCnfOauuuOBmeOBnnzmrrrjgZfjgabjgoTjgot844G244Gj5q66fOatu+OBrSg/PSR8WyHvvIHjgILjgojjgoTjg7xcc10pfOOBj+OBn+OBsOOCjHzoh6rmrrrjgZfjgo1854qv44GZ44Ge');
+// En un nombre las palabras van pegadas: aquí solo las que no aparecen dentro de otras.
+const EN_NOMBRES = claro('Z2lsaXBvbGx8aGlqb18/ZGVfP3B1dHxoaWpvcHV0fG1hcmljb258bWllcmRhfGNodXBhcG9sbHxmdWNrfG5pZ2dlcnxmYWdnb3R8cG9ybmh1YnxoaXRsZXJ8Y2Ficm9uKD8hY2hvKQ==');
+
+const una = t => new RegExp('^(?:' + t.replace(/\n/g, '') + ')$', 'u'), suelta = t => new RegExp('(?<= )(?:' + t.replace(/\n/g, '') + ')(?= )', 'u');
+const MALA = una(MALAS), FRASE = suelta(FRASES), AMENAZA = suelta(AMENAZAS), VENTA = suelta(VENTAS), JUNTA = new RegExp(JUNTAS, 'u'), JUNTA_AMENAZA = new RegExp(JUNTAS_AMENAZA, 'u'), EN_NOMBRE = new RegExp(EN_NOMBRES, 'u');
+const CIFRAS = {0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i'}, GEMELAS = {а: 'a', е: 'e', о: 'o', р: 'p', с: 'c', у: 'y', х: 'x', і: 'i'};
+// Sin acentos ni adornos, con las cifras y los signos que se usan para disimular puestos como letras.
+function plana(p) {
+  p = p.normalize('NFKC').toLowerCase().normalize('NFD').replace(/(?<!n)\u0303|[\u0300-\u0302\u0304-\u036f\u064b-\u0655\u0670\u0640]/g, '').normalize('NFC').replace(/ß/g, 'ss').replace(/ة/g, 'ه').replace(/^[@$!*]+(?=[@!*])|[@!*]+$/g, '');
+  if (/\p{L}/u.test(p)) p = p.replace(/[013457@$!]/g, c => CIFRAS[c]);
+  return /[a-z]/.test(p) ? p.replace(/[аеорсухі]/g, c => GEMELAS[c]) : p;
+}
+const TAPA = [...'aeiouyctkhrns'];
+function mala(p) {
+  if (!p) return false;
+  if (p.includes('*')) return p.length > 3 && p.split('*').length < 4 && TAPA.some(l => mala(p.replace('*', l)));
+  return MALA.test(p) || (/(.)\1\1/u.test(p) && [1, 2].some(n => MALA.test(p.replace(/(.)\1\1+/gu, (_, c) => c.repeat(n)))));
+}
+// Devuelve qué falla, o null: {tipo: 'palabra', palabra} | {tipo: 'amenaza'} | {tipo: 'venta'}.
+function revisar(texto) {
+  const t = texto.replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, ''), trozos = t.match(/[\p{L}\p{M}\p{N}@$!*]+/gu) || [], planas = trozos.map(plana), seguido = ' ' + planas.filter(Boolean).join(' ') + ' ';
+  if (AMENAZA.test(seguido) || JUNTA_AMENAZA.test(t)) return {tipo: 'amenaza'};
+  if (VENTA.test(seguido)) return {tipo: 'venta'};
+  const i = planas.findIndex(mala); if (i >= 0) return {tipo: 'palabra', palabra: trozos[i].replace(/^@|[!*]+$/g, '')};
+  const m = JUNTA.exec(t) || FRASE.exec(seguido); if (m) return {tipo: 'palabra', palabra: m[0].trim()};
+  // Letra a letra: «m i e r d a», «m.i.e.r.d.a».
+  for (const [letras] of seguido.matchAll(/(?<= )(?:\p{L} ){4,}/gu)) { const j = letras.replace(/ /g, ''); if (mala(j)) return {tipo: 'palabra', palabra: j}; }
+  return null;
+}
+const nombreMalo = n => { const p = plana(n.replace(/[._]/g, ' ').trim()); return p.split(' ').some(mala) || EN_NOMBRE.test(p.replace(/ /g, '')); };
+return revisar;
+})();
 
 const G = {
   vera: ['Jardinera', 'cara-planta.jpg', 3], nico_r: ['Mecánico de bicis', 'cara-zapatos.jpg', 3], abril: ['', 'cara-naranja.jpg', 0], teo: ['', null, 0],
@@ -64,6 +107,7 @@ const texto = (v, max, falta) => {
   v = String(v ?? '').replace(/\r\n/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\n{3,}/g, '\n\n').trim();
   if (falta && !v) F(400, falta); if ([...v].length > max) F(400, `Como máximo ${max} caracteres.`); return v;
 };
+const limpio = t => { const r = revisar(t); if (!r) return t; F(400, r.tipo === 'amenaza' ? 'Esto parece una amenaza o le desea daño a alguien. En Hola no se puede publicar.' : r.tipo === 'venta' ? 'En Hola no se pueden comprar ni vender drogas o armas.' : `No se puede publicar con «${r.palabra}». Quítalo y vuelve a probar.`); }, dicho = (v, max, falta) => limpio(texto(v, max, falta));
 const linea = (v, n) => texto(v, n).replace(/\s+/g, ' ');
 
 /* Lo guardado */
@@ -145,7 +189,7 @@ const sinVer = () => new Set(novs().filter(n => !n.vista).map(n => n.tipo === 'h
 const ficha = () => ({nombre: st.nombre, foto: st.foto, frase: st.frase, oficio: st.oficio, encontrar: st.encontrar, busca: st.busca, enlace: st.enlace, admin: false, codigo: true, doble: false, calma: st.calma, urgentes: 0, novedades: sinVer(), ...(!st.presentado && {primera: true})});
 const saca = (l, x) => { const i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }, anade = (l, x) => { if (!l.includes(x)) l.push(x); };
 const borra = async p => { st.pubs.splice(st.pubs.indexOf(p), 1); st.coms = st.coms.filter(c => c.p !== p.id); st.nov = st.nov.filter(n => n.publicacion !== p.id); delete st.guardadas[p.id]; if (st.fijada === p.id) st.fijada = null; for (const a of [p.archivo, ...p.otras]) if (a && !p.ej) await quita(a); };
-const datosG = (d, id) => { const nombre = linea(texto(d.nombre, 40, 'Ponle un nombre al grupo.'), 40), t = texto(d.texto, 200, 'Escribe de qué va el grupo.'); if (llana(nombre).trim().length < 3) F(400, 'El nombre necesita al menos 3 letras.'); if (st.grupos.some(g => g.id !== id && llana(nombreG(g)) === llana(nombre))) F(409, 'Ya hay un grupo con ese nombre.'); return {nombre, texto: t}; };
+const datosG = (d, id) => { const nombre = linea(dicho(d.nombre, 40, 'Ponle un nombre al grupo.'), 40), t = dicho(d.texto, 200, 'Escribe de qué va el grupo.'); if (llana(nombre).trim().length < 3) F(400, 'El nombre necesita al menos 3 letras.'); if (st.grupos.some(g => g.id !== id && llana(nombreG(g)) === llana(nombre))) F(409, 'Ya hay un grupo con ese nombre.'); return {nombre, texto: t}; };
 const grupoMio = id => { const g = grupoDe(id) || F(404, 'Ese grupo ya no está.'); return g.de ? F(403, 'Solo puede hacerlo quien lleva el grupo.') : g; };
 
 const R = {
@@ -154,8 +198,8 @@ const R = {
   'PUT foto': async ({b}) => { const a = await mete(b); if (st.foto) await quita(st.foto); st.foto = a; return {foto: a}; },
   'DELETE foto': async () => { if (st.foto) await quita(st.foto); st.foto = null; },
   'PUT calma': ({d}) => ({calma: st.calma = d.calma ? 1 : 0}),
-  'PUT frase': ({d}) => ({frase: st.frase = linea(d.frase, 100)}),
-  'PUT ficha': ({d}) => { const f = {frase: linea(d.frase, 100), oficio: linea(d.oficio, 60), encontrar: d.encontrar === true, busca: Number(d.busca) || 0, enlace: pagina(d.enlace)}; Object.assign(st, f); return f; },
+  'PUT frase': ({d}) => ({frase: st.frase = limpio(linea(d.frase, 100))}),
+  'PUT ficha': ({d}) => { const f = {frase: limpio(linea(d.frase, 100)), oficio: limpio(linea(d.oficio, 60)), encontrar: d.encontrar === true, busca: Number(d.busca) || 0, enlace: pagina(d.enlace)}; Object.assign(st, f); return f; },
   'GET sugerencias': () => ({personas: Object.keys(G).filter(n => !fuera(n) && !st.sigo.includes(n) && !st.silencio.includes(n)).map(gente)}),
   'GET palabras': () => ({palabras: [...st.palabras].sort()}),
   'POST palabras': ({d}) => { const p = linea(texto(d.palabra, 40, 'Escribe una palabra.'), 40), l = llana(p); if (!l.trim()) F(400, 'Escribe una palabra.'); if (/^ [a-zñ0-9] $/.test(l)) F(400, 'Una sola letra taparía demasiado. Escribe algo más.'); if (st.palabras.some(x => llana(x) === l)) F(409, 'Ya está en la lista.'); st.palabras.push(p); return {palabra: p}; },
@@ -172,7 +216,7 @@ const R = {
     if (q.get('orden') === 'nuevos') l.sort((a, b) => (a.ej ? a.min : 0) - (b.ej ? b.min : 0)); else l.sort((a, b) => pesa(b) - pesa(a) || b.id - a.id);
     return {dia, hoy: dia === hoy(), mio: st.pubs.find(p => !p.de && p.dia === dia)?.id ?? null, ayer: de(dia - 1).length > 0, publicaciones: l.slice(desde, desde + 20).map(fila), mas: l.length > desde + 20};
   },
-  'POST dia': ({d}) => { const t = texto(d.texto, 280, 'Escribe algo.'), id = st.n++; if (st.pubs.some(p => !p.de && p.dia === hoy())) F(409, 'Hoy ya has dicho el tuyo. Mañana puedes decir otro.'); st.pubs.push({id, de: 0, tipo: 'texto', texto: t, archivo: null, otras: [], desc: [''], creada: Date.now(), editada: 0, caduca: null, cita: null, duda: 0, grupo: null, solo: 0, comentan: 0, tono: 1, pregunta: null, dia: hoy(), sube: 0, opciones: null, votos: null}); return {id, dia: hoy()}; },
+  'POST dia': ({d}) => { const t = dicho(d.texto, 280, 'Escribe algo.'), id = st.n++; if (st.pubs.some(p => !p.de && p.dia === hoy())) F(409, 'Hoy ya has dicho el tuyo. Mañana puedes decir otro.'); st.pubs.push({id, de: 0, tipo: 'texto', texto: t, archivo: null, otras: [], desc: [''], creada: Date.now(), editada: 0, caduca: null, cita: null, duda: 0, grupo: null, solo: 0, comentan: 0, tono: 1, pregunta: null, dia: hoy(), sube: 0, opciones: null, votos: null}); return {id, dia: hoy()}; },
   'PUT flecha': ({id, d}) => { const p = delDia(pub(id)); if (d.v !== 1 && d.v !== -1) F(400, MAL); (st.flecha ||= {})[p.id + ':' + hoy()] = d.v; return flechasDe(p); },
   'DELETE flecha': ({id}) => { const p = delDia(pub(id)); if (st.flecha) delete st.flecha[p.id + ':' + hoy()]; return flechasDe(p); },
   'GET pregunta': ({id, q}) => ({...lista({antes: Number(q.get('antes')), pregunta: Number(id)}), hoy: Number(id) === hoy()}),
@@ -189,10 +233,10 @@ const R = {
   'PUT sirve': ({id}) => { const c = st.coms.find(c => c.id === Number(id)); if (!c || !c.de || !mia(c.p).duda) F(400, MAL); c.sirve = 1; },
   'DELETE sirve': ({id}) => { const c = st.coms.find(c => c.id === Number(id)); if (c) { mia(c.p); c.sirve = 0; } },
   'GET publicacion': ({id}) => fila(pub(id)),
-  'PUT publicacion': ({id, d}) => { const p = mia(id), t = texto(d.texto, p.dia == null ? 500 : 280, p.cita !== null ? 'Escribe qué plan es y dónde.' : p.tipo === 'texto' && 'Escribe algo.'); if (t !== p.texto) { p.texto = t; p.editada = 1; } return {texto: t, editada: p.editada}; },
+  'PUT publicacion': ({id, d}) => { const p = mia(id), t = dicho(d.texto, p.dia == null ? 500 : 280, p.cita !== null ? 'Escribe qué plan es y dónde.' : p.tipo === 'texto' && 'Escribe algo.'); if (t !== p.texto) { p.texto = t; p.editada = 1; } return {texto: t, editada: p.editada}; },
   'DELETE publicacion': async ({id}) => borra(mia(id)),
   'PUT quien': ({id, d}) => { const p = mia(id); if (d.solo && p.grupo) F(400, 'Está en un grupo: lo ve cualquiera que lo abra.'); p.solo = d.solo ? 1 : 0; p.comentan = Number(d.comentan) || 0; return {solo: p.solo, comentan: p.comentan}; },
-  'PUT describir': ({id, d}) => { const p = mia(id); if (!Array.isArray(d.descripciones) || d.descripciones.length !== 1 + p.otras.length) F(400, MAL); p.desc = d.descripciones.map(x => linea(x, 300)); return {descripciones: JSON.stringify(p.desc)}; },
+  'PUT describir': ({id, d}) => { const p = mia(id); if (!Array.isArray(d.descripciones) || d.descripciones.length !== 1 + p.otras.length) F(400, MAL); p.desc = d.descripciones.map(x => limpio(linea(x, 300))); return {descripciones: JSON.stringify(p.desc)}; },
   'GET persona': ({id, q}) => {
     if (id.toLowerCase() === st.nombre.toLowerCase()) return {...quien(0), busca: st.busca, enlace: st.enlace, ayudado: 0, sigo: false, bloqueada: false, silenciada: false, avisame: false, fijada: orden().filter(p => !p.de && p.id === st.fijada).map(fila)[0] || null, ...lista({antes: Number(q.get('antes')), persona: 0})};
     const n = alguien(id), no = fuera(n), u = gente(n); return {...u, ...(no && {foto: null, oficio: ''}), busca: no ? 0 : G[n][2], enlace: '', ayudado: 0, sigo: st.sigo.includes(n), bloqueada: no, silenciada: st.silencio.includes(n), avisame: st.avisame.includes(n), fijada: null, ...lista({antes: Number(q.get('antes')), persona: n})};
@@ -220,19 +264,20 @@ const R = {
   'GET planes': () => ({planes: orden().filter(p => p.cita > Date.now() - 36e5 && (!p.de || st.voy.includes(p.id))).sort((a, b) => a.cita - b.cita).map(fila)}),
   'GET comentarios': ({id}) => { const p = pub(id); return {comentarios: comsDe(p.id).map(c => ({id: c.id, texto: dice(c), creado: c.creado, sirve: c.sirve, nombre: quien(c.de).nombre, foto: quien(c.de).foto, mio: c.de ? 0 : 1, borrable: !c.de || !p.de ? 1 : 0, para: c.para, a: c.a})).sort((a, b) => b.sirve - a.sirve || a.id - b.id)}; },
   'POST comentarios': ({id, d}) => {
-    const p = pub(id), t = texto(d.texto, 300, 'Escribe un comentario.'), o = d.a == null ? null : st.coms.find(c => c.id === Number(d.a)) || F(404, 'Ese comentario ya no está.');
+    const p = pub(id), t = dicho(d.texto, 300, 'Escribe un comentario.'), o = d.a == null ? null : st.coms.find(c => c.id === Number(d.a)) || F(404, 'Ese comentario ya no está.');
     if (d.privado && !p.de && !o?.de) F(400, MAL); const c = {id: st.n++, p: p.id, de: 0, texto: t, creado: Date.now(), para: d.privado ? p.de || o.de : null, a: o ? quien(o.de).nombre : null, sirve: 0}; st.coms.push(c); return {id: c.id};
   },
   'DELETE comentario': ({id}) => { const c = st.coms.find(c => c.id === Number(id)); if (!c || (c.de && pub(c.p).de)) F(404, 'Ese comentario ya no está.'); saca(st.coms, c); },
   'GET silencios': () => ({personas: st.silencio}), 'PUT silencio': ({id}) => { const n = alguien(id); anade(st.silencio, n); saca(st.avisame, n); }, 'DELETE silencio': ({id}) => saca(st.silencio, alguien(id)),
   'GET bloqueos': () => ({personas: st.bloqueo}), 'PUT bloqueo': ({id}) => { const n = alguien(id); anade(st.bloqueo, n); for (const l of [st.sigo, st.avisame]) saca(l, n); }, 'DELETE bloqueo': ({id}) => saca(st.bloqueo, alguien(id)),
+  'POST revisar': ({d}) => { dicho(d.texto, 500); },
   'POST publicar': async ({b, cab}) => {
-    const tipo = cab['x-tipo'], t = texto(decodeURIComponent(cab['x-texto'] || ''), 500, tipo === 'texto' && 'Escribe algo o elige una foto o un vídeo.'), num = k => cab[k] === undefined ? null : Number(cab[k]);
+    const tipo = cab['x-tipo'], t = dicho(decodeURIComponent(cab['x-texto'] || ''), 500, tipo === 'texto' && 'Escribe algo o elige una foto o un vídeo.'), num = k => cab[k] === undefined ? null : Number(cab[k]);
     const cita = num('x-cita'), pregunta = num('x-pregunta'), grupo = num('x-grupo'), duda = num('x-duda') || 0, dura = num('x-dura') || 0;
     if (duda && !t) F(400, 'Escribe qué necesitas.'); if (cita !== null && !t) F(400, 'Escribe qué plan es y dónde.'); if (cita !== null && !Number.isSafeInteger(cita)) F(400, MAL);
     if (cita !== null && cita < Date.now()) F(400, 'Ese momento ya ha pasado. Elige otro.'); if (cita !== null && cita > Date.now() + 366 * DIA) F(400, 'Elige un momento de aquí a un año.');
     if (grupo !== null && !st.dentro.includes(grupo)) F(403, 'Entra en el grupo para publicar en él.');
-    const ops = cab['x-opciones'] === undefined ? null : JSON.parse(decodeURIComponent(cab['x-opciones'])).map(o => linea(texto(o, 40, 'Rellena todas las respuestas o quita la que sobre.'), 40));
+    const ops = cab['x-opciones'] === undefined ? null : JSON.parse(decodeURIComponent(cab['x-opciones'])).map(o => linea(dicho(o, 40, 'Rellena todas las respuestas o quita la que sobre.'), 40));
     if (ops && (ops.length < 2 || ops.length > 4 || cita !== null || pregunta !== null || duda)) F(400, MAL); if (ops && new Set(ops.map(o => o.toLowerCase())).size < ops.length) F(400, 'Hay dos respuestas iguales.'); if (ops && !t) F(400, 'Escribe qué quieres preguntar.');
     const archivos = []; let desde = 0;
     if (tipo === 'video') archivos.push(await mete(b)); else if (tipo === 'foto') for (const l of cab['x-partes']?.split(',').map(Number) || [b.size]) { archivos.push(await mete(b.slice(desde, desde + l, 'image/jpeg'))); desde += l; }
@@ -349,6 +394,40 @@ function rico(t) {
   }
   return [...r, t.slice(desde)].filter(Boolean);
 }
+/* Traducir */
+// Lo hace el propio navegador, si sabe: el texto no sale de este aparato.
+const SABE = 'Translator' in self && 'LanguageDetector' in self, traductores = {}, traducidos = new Map(); let detector;
+const tocado = new Promise(r => { for (const x of ['pointerup', 'keyup']) addEventListener(x, r, {once: true, capture: true}); });
+async function idiomaDe(t) {
+  detector ||= (async () => { const a = await LanguageDetector.availability(); if (a === 'unavailable') throw 0; if (a !== 'available') await tocado; return LanguageDetector.create(); })();
+  const [r] = await (await detector).detect(t); return r && r.confidence >= .6 && r.detectedLanguage !== 'und' ? r.detectedLanguage.split('-')[0] : null;
+}
+async function alMio(t, de) {
+  const k = de + t; if (traducidos.has(k)) return traducidos.get(k);
+  const crea = traductores[de] ||= Translator.create({sourceLanguage: de, targetLanguage: IDIOMA}); crea.catch(() => delete traductores[de]);
+  const x = await crea, r = (await Promise.all(t.split('\n').map(l => l.trim() ? x.translate(l) : l))).join('\n'); traducidos.set(k, r); return r;
+}
+// Si el idioma ya está en el aparato se traduce solo; si hay que bajarlo, se pide con un toque.
+function traducible(nodo, t, mio, botonEn = nodo) {
+  const limpia = t.replace(/https?:\S+|www\.\S+|@[\w.]+/g, ' ').trim(); if (!SABE || mio || (limpia.match(/\p{L}/gu) || []).length < 5) return nodo;
+  (async () => {
+    const de = await idiomaDe(limpia); if (!de || de === IDIOMA) return; nodo.lang = de;
+    const hay = await Translator.availability({sourceLanguage: de, targetLanguage: IDIOMA}); if (hay === 'unavailable') return;
+    const suyo = [...nodo.childNodes]; let puesta = false;
+    const b = boton(_('Traducir'), e => { e.stopPropagation(); if (puesta) quita(); else pon(true); }, 'traducir');
+    const quita = () => { puesta = false; nodo.lang = de; nodo.replaceChildren(...suyo); b.textContent = _('Traducir'); };
+    const pon = async pedida => {
+      if (puesta || b.disabled) return; b.disabled = true; b.textContent = _('Traduciendo…');
+      try {
+        const r = await alMio(t, de); puesta = true; nodo.lang = IDIOMA; nodo.replaceChildren(...rico(r));
+        b.textContent = _('Traducido: {0}. Ver original', PROPIAS ? IDIOMAS[de] || de : new Intl.DisplayNames(IDIOMA, {type: 'language'}).of(de));
+        if (pedida) document.querySelectorAll('.traducir').forEach(x => x !== b && x.de === de && x.pon());
+      } catch { b.textContent = _('Traducir'); if (pedida) nota(_('No se ha podido traducir. Prueba otra vez.')); } finally { b.disabled = false; }
+    };
+    b.de = de; b.pon = () => pon(false); botonEn.after(b); if (hay === 'available') pon(false);
+  })().catch(() => {});
+  return nodo;
+}
 const fueraDe = (href, ...hijos) => el('a', {href, target: '_blank', rel: 'noopener noreferrer nofollow', onclick: e => e.stopPropagation()}, ...hijos);
 // Va en la capa de arriba del todo, para que se lea también con una ventana abierta.
 function nota(t) {
@@ -369,19 +448,28 @@ async function api(metodo, ruta, datos) {
 const subeA = y => scrollTo({top: y, behavior: 'instant'});
 const intenta = f => async (...a) => { try { await f(...a); } catch (e) { nota(e.message); } };
 
+// Hay navegadores que no saben escribir las fechas en gallego ni en euskera y las ponen en inglés.
+const PROPIAS = Intl.DateTimeFormat.supportedLocalesOf(IDIOMA).length ? null : {
+  gl: {dia: ['Hoxe', 'Mañá'], s: 'domingo luns martes mércores xoves venres sábado', m: 'xaneiro febreiro marzo abril maio xuño xullo agosto setembro outubro novembro decembro', pon: (s, d, m, a) => `${s ? s + ', ' : ''}${d} de ${m}${a ? ' de ' + a : ''}`},
+  eu: {dia: ['Gaur', 'Bihar'], s: 'igandea astelehena asteartea asteazkena osteguna ostirala larunbata', m: 'urtarrilak otsailak martxoak apirilak maiatzak ekainak uztailak abuztuak irailak urriak azaroak abenduak', pon: (s, d, m, a) => `${a ? a + 'ko ' : ''}${m} ${d}${s ? ', ' + s : ''}`}
+}[IDIOMA];
+const fecha = (d, o) => {
+  if (!PROPIAS) return d.toLocaleDateString(IDIOMA, o); const u = o.timeZone ? 'UTC' : '';
+  return PROPIAS.pon(o.weekday && PROPIAS.s.split(' ')[d[`get${u}Day`]()], d[`get${u}Date`](), PROPIAS.m.split(' ')[d[`get${u}Month`]()], o.year && d[`get${u}FullYear`]());
+};
 function hace(t) {
   const m = Math.floor((Date.now() - t) / 6e4);
   if (m < 1) return _('ahora');
   if (m < 60) return _('{0} min', m);
   if (m < 1440) return _('{0} h', Math.floor(m / 60));
   if (m < 10080) return _('{0} d', Math.floor(m / 1440));
-  return new Date(t).toLocaleDateString(IDIOMA, {day: 'numeric', month: 'short', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
+  return fecha(new Date(t), {day: 'numeric', month: 'short', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
 }
 
 // Hoy, mañana o el día, y la hora de quien lo mira.
 function cuando(t) {
-  const d = new Date(t), dia = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()), n = Math.round((dia(d) - dia(new Date())) / 864e5), hora = d.toLocaleTimeString(IDIOMA, {hour: 'numeric', minute: '2-digit'});
-  const s = n === 0 || n === 1 ? new Intl.RelativeTimeFormat(IDIOMA, {numeric: 'auto'}).format(n, 'day') : d.toLocaleDateString(IDIOMA, {weekday: 'short', day: 'numeric', month: 'short'});
+  const d = new Date(t), dia = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()), n = Math.round((dia(d) - dia(new Date())) / 864e5), hora = d.toLocaleTimeString(PROPIAS ? 'es' : IDIOMA, {hour: 'numeric', minute: '2-digit'});
+  const s = n === 0 || n === 1 ? PROPIAS ? PROPIAS.dia[n] : new Intl.RelativeTimeFormat(IDIOMA, {numeric: 'auto'}).format(n, 'day') : fecha(d, {weekday: 'short', day: 'numeric', month: 'short'});
   return s[0].toLocaleUpperCase(IDIOMA) + s.slice(1) + ', ' + hora;
 }
 const falta = t => { const m = Math.max(1, Math.ceil((t - Date.now()) / 6e4)); return m < 60 ? _('{0} min', m) : m < 2880 ? _('{0} h', Math.round(m / 60)) : _('{0} d', Math.round(m / 1440)); };
@@ -598,7 +686,7 @@ function imagenes(p, alt = p.texto || _('Foto de {0}', p.nombre)) {
   const bordes = () => { antes.hidden = !cual(); sigue.hidden = cual() === n - 1; }; tira.addEventListener('scroll', bordes, {passive: true}); pinta(); bordes(); return [tira, cuenta, antes, sigue];
 }
 function publicacion(p) {
-  const edit = el('span', {}, p.editada ? _('Editada') : ''), para = el('span', {}), marca = el('p', {clase: 'ayuda', hidden: !p.duda}), leyenda = el('p', {clase: 'leyenda', hidden: !p.texto}, ...rico(p.texto));
+  const edit = el('span', {}, p.editada ? _('Editada') : ''), para = el('span', {}), marca = el('p', {clase: 'ayuda', hidden: !p.duda}), leyenda = el('p', {clase: 'leyenda', hidden: !p.texto}, traducible(el('span', {}, ...rico(p.texto)), p.texto, p.mia));
   const n = [...p.texto].length, src = motor.medio(p.archivo);
   const saludo = boton('', null, 'saludo'), com = boton('', () => { const c = a.parentNode?.querySelector(':scope > .conversa'); if (c) { const i = $('form input', c); if (i) i.focus(); else c.scrollIntoView({block: 'nearest', behavior: suave()}); } else comentarios(p, () => { pinta(); igualar(p); }); }, 'comentar');
   const cinta = botonIcono('guardar', _('Guardar'), intenta(async () => { if (guardando) return; guardando = true; const s = p.guardada ? 0 : 1; try { await api(s ? 'PUT' : 'DELETE', 'guardar/' + p.id); p.guardada = s; pinta(); igualar(p); nota(p.guardada ? _('Guardada. Está en Tú, Cuenta') : _('Quitada de guardadas')); } finally { guardando = false; } }), 'cinta'); let guardando = false;
@@ -651,7 +739,7 @@ function publicacion(p) {
     delDia && vista !== 'dia' && boton(_('El hola del día'), () => ir('dia', String(p.dia)), 'pregunta'),
     p.pregunta != null && !(vista === 'pregunta' && persona === String(p.pregunta)) && boton(preguntaDe(p.pregunta), () => ir('pregunta', String(p.pregunta)), 'pregunta'),
     !!p.grupo && !(vista === 'grupo' && persona === String(p.grupo)) && el('button', {type: 'button', clase: 'pregunta en-grupo', onclick: () => ir('grupo', String(p.grupo))}, icono('gente'), p.grupo_nombre), marca, !!p.porque && boton(razon(p), () => porQue(p), 'pregunta porque'),
-    p.tipo === 'texto' ? el('div', {clase: `dicho t${tonoDe(p)}` + (n > 280 ? ' largo' : n > 90 ? ' medio-largo' : ''), onclick: dos}, el('p', {}, ...rico(p.texto)))
+    p.tipo === 'texto' ? el('div', {clase: `dicho t${tonoDe(p)}` + (n > 280 ? ' largo' : n > 90 ? ' medio-largo' : ''), onclick: dos}, traducible(el('p', {}, ...rico(p.texto)), p.texto, p.mia))
       : el('div', {clase: `medio t${tonoDe(p)}`, onclick: p.tipo === 'foto' ? dos : null}, ...(p.tipo === 'foto' ? imagenes(p) : video(src, descripcionesDe(p)[0]))),
     votar?.caja, plan,
     el('div', {clase: 'pie'},
@@ -696,7 +784,7 @@ async function cargarDia(dia, orden = 'votados') {
   const pide = async () => {
     const r = await traer(`dia/${n}?orden=${orden}&desde=${van}`); if (!sigue()) return; const lista = r.publicaciones.filter(p => !vistos.has(p.id));
     if (!van) {
-      arriba.replaceChildren(el('p', {clase: 'texto'}, hoyEs ? _('Uno por persona. El que más gusta sale el primero, y mañana se empieza de cero.') + ' ' + _('Quedan {0}.', falta((n + 1) * 864e5)) : new Date(n * 864e5).toLocaleDateString(IDIOMA, {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'})),
+      arriba.replaceChildren(el('p', {clase: 'texto'}, hoyEs ? _('Uno por persona. El que más gusta sale el primero, y mañana se empieza de cero.') + ' ' + _('Quedan {0}.', falta((n + 1) * 864e5)) : fecha(new Date(n * 864e5), {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'})),
         ...(hoyEs && r.mio == null ? [boton(r.publicaciones.length ? _('Escribir el mío') : _('Decir el primero'), escribirDia, 'lleno')] : []), ...(r.publicaciones.length > 1 ? [el('div', {clase: 'orden'}, elige('votados', _('Los que más gustan')), elige('nuevos', _('Los últimos')))] : []));
       caja.className = 'respuestas lista-dia ' + orden; caja.replaceChildren(...(r.publicaciones.length ? [] : [el('p', {clase: 'texto'}, hoyEs ? _('Hoy todavía no lo ha dicho nadie.') : _('Ese día no escribió nadie.'))]));
     }
@@ -883,7 +971,7 @@ async function cargarGrupo(id) {
     document.title = g.nombre;
     const entra = boton(_('Entrar en el grupo'), intenta(async () => { entra.disabled = true; try { await api('PUT', 'miembro/' + id); vaciar(); if (sigue()) cargarGrupo(id); } finally { entra.disabled = false; } }), 'lleno');
     const salir = () => { const hacer = async () => { await api('DELETE', 'miembro/' + id); vaciar(); if (g.mio) ir('buscar'); else if (sigue()) cargarGrupo(id); nota(_('Has salido del grupo')); }; confirmar(g.mio ? g.gente > 1 ? _('¿Salir? Lo llevará quien más tiempo lleva dentro.') : _('¿Salir? Como no hay nadie más, el grupo se borra.') : _('¿Salir del grupo?'), _('Salir del grupo'), hacer); };
-    cab.className = 'tapa t4'; cab.replaceChildren(atras, el('div', {clase: 'quien-es' + (g.nombre.length > 12 ? ' largo' : '')}, sello(g), el('div', {}, el('h1', {}, g.nombre), el('p', {}, personasDe(g.gente)))), el('p', {}, ...rico(g.texto)),
+    cab.className = 'tapa t4'; cab.replaceChildren(atras, el('div', {clase: 'quien-es' + (g.nombre.length > 12 ? ' largo' : '')}, sello(g), el('div', {}, el('h1', {}, g.nombre), el('p', {}, personasDe(g.gente)))), traducible(el('p', {}, ...rico(g.texto)), g.texto, g.mio),
       el('div', {clase: 'botones'}, g.dentro ? boton(_('Publicar aquí'), () => { enGrupo = g.id; ir('subir'); $('#fsubir textarea').focus(); }, 'lleno') : g.echado ? el('p', {clase: 'texto'}, _('Quien lleva el grupo no te deja entrar.')) : entra, boton(_('Más'), () => abrir(
         !!g.dentro && boton(_('Quién está'), () => quienHay(g)), !!g.mio && boton(_('Editar el grupo'), () => fichaGrupo(g)), 
         !g.mio && boton(_('Avisar de un problema'), () => motivos(async t => { await api('POST', 'avisar-grupo/' + id, {motivo: t}); hoja.close(); vaciar(); ir('buscar'); nota(_('Gracias. Te diremos qué decidimos')); })),
@@ -910,7 +998,7 @@ async function cargarPerfil(nombre) {
   const pinta = () => { seguir.textContent = r.sigo ? _('Siguiendo') : _('Seguir'); seguir.className = r.sigo ? 'borde' : 'lleno'; seguir.setAttribute('aria-pressed', r.sigo); }; pinta();
   const desbloquear = boton(_('Desbloquear'), intenta(async () => { await api('DELETE', 'bloqueo/' + encodeURIComponent(r.nombre)); vaciar(); await cargarPerfil(nombre); }), 'lleno');
   const web = r.enlace && URL.canParse?.(r.enlace) !== false && new URL(r.enlace);
-  const caja = el('div'); perfil.replaceChildren(caja); caja.append(el('header', {clase: 'tapa t0'}, el('div', {clase: 'quien-es' + (r.nombre.length > 9 ? ' largo' : '')}, cara(r.nombre, r.foto, 'grande'), el('div', {}, el('h1', {}, r.nombre), r.oficio && el('p', {}, r.oficio))), r.frase && el('p', {}, ...rico(r.frase)),
+  const caja = el('div'); perfil.replaceChildren(caja); caja.append(el('header', {clase: 'tapa t0'}, el('div', {clase: 'quien-es' + (r.nombre.length > 9 ? ' largo' : '')}, cara(r.nombre, r.foto, 'grande'), el('div', {}, el('h1', {}, r.nombre), r.oficio && el('p', {}, r.oficio))), r.frase && traducible(el('p', {}, ...rico(r.frase)), r.frase, mio),
     !!r.ayudado && el('p', {clase: 'ayuda hecha'}, icono('ayuda'), r.ayudado === 1 ? _('Ha ayudado a 1 persona') : _('Ha ayudado a {0} personas', r.ayudado)),
     !!(r.busca || web) && el('p', {clase: 'datos'}, !!r.busca && el('span', {}, BUSCA[r.busca]), web && fueraDe(web.href, icono('enlace'), (web.host.replace(/^www\./, '') + web.pathname).replace(/\/$/, ''))),
     el('div', {clase: 'botones'}, ...(mio ? [boton(_('Editar'), editar, 'borde'), boton(_('Cuenta'), () => ir('ajustes'))] : r.bloqueada ? [desbloquear] : [seguir, boton(_('Más'), () => abrir(
@@ -1130,7 +1218,7 @@ const hilar = async (p, pinta, zona) => {
   const uno = c => {
     const sirve = !!p.duda && !!p.mia && !c.mio && !c.para && boton('', intenta(async () => { sirve.disabled = true; try { await api(c.sirve ? 'DELETE' : 'PUT', 'sirve/' + c.id); c.sirve = c.sirve ? 0 : 1; p.resuelta = r.comentarios.some(x => x.sirve) ? 1 : 0; pintaSirve(); pinta(); } finally { sirve.disabled = false; } }), 'sirve'), util = el('small', {clase: 'util'}, icono('ayuda'), _('Ha servido'));
     const pintaSirve = () => { util.hidden = !c.sirve || !!sirve; if (sirve) { sirve.textContent = c.sirve ? _('Me ha servido') + ' ✓' : _('Me ha servido'); sirve.setAttribute('aria-pressed', !!c.sirve); } }; pintaSirve();
-    const d = el('div', {clase: 'com'}, el('button', {type: 'button', clase: 'quien', onclick: () => ir('perfil', c.nombre)}, cara(c.nombre, c.foto), c.nombre), el('p', {}, ...rico(c.texto), c.a && !c.para && el('small', {}, _('En respuesta a {0}', c.a)), c.para && el('small', {}, c.para === yo.nombre ? _('Solo para ti') : _('Solo para {0}', c.para)), util),
+    const d = el('div', {clase: 'com'}, el('button', {type: 'button', clase: 'quien', onclick: () => ir('perfil', c.nombre)}, cara(c.nombre, c.foto), c.nombre), el('p', {}, traducible(el('span', {}, ...rico(c.texto)), c.texto, c.mio), c.a && !c.para && el('small', {}, _('En respuesta a {0}', c.a)), c.para && el('small', {}, c.para === yo.nombre ? _('Solo para ti') : _('Solo para {0}', c.para)), util),
       sirve, !c.mio && !!p.puedo && boton(_('Responder'), () => {
         // Lo escrito para una sola persona no puede acabar a la vista de todos.
         if (!c.para && campo.value.trim() && (a ? a.para : solo.checked)) return nota(_('Lo que has escrito es privado. Envíalo o bórralo antes.'));
@@ -1399,7 +1487,7 @@ addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classLi
 addEventListener('drop', e => { document.body.classList.remove('suelta'); if (![...(e.dataTransfer?.types || [])].includes('Files')) return; e.preventDefault(); if (!traeArchivos(e)) return; const lista = [...e.dataTransfer.files]; if (vista !== 'subir') ir('subir'); meter(lista); });
 $('#fsubir').addEventListener('paste', e => { const lista = [...(e.clipboardData?.files || [])]; if (lista.length) { e.preventDefault(); meter(lista); } });
 $('#fsubir').texto.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !$('#fsubir .lleno').disabled) { e.preventDefault(); $('#fsubir').requestSubmit(); } });
-$('#fsubir').onsubmit = e => {
+$('#fsubir').onsubmit = async e => {
   e.preventDefault();
   const f = e.target, b = $('.lleno', f), err = $('.error', f), texto = f.texto.value.trim();
   if (!texto && !elegido) return void (err.textContent = _('Escribe algo o elige una foto o un vídeo.'));
@@ -1407,6 +1495,9 @@ $('#fsubir').onsubmit = e => {
   if (respuestas && !texto) return void (err.textContent = _('Escribe qué quieres preguntar.')); if (respuestas?.some(r => !r)) return void (err.textContent = _('Rellena todas las respuestas o quita la que sobre.'));
   const quien = yo.nombre, fotos = elegido?.fotos, mini = [...document.querySelectorAll('#previa button, #quien select, #quien input, #quien button, #encuesta input, #encuesta button')], dice = (fotos || (elegido ? [elegido] : [])).map(f => f.dice || '');
   err.textContent = ''; b.disabled = $('#elegir').disabled = true; mini.forEach(m => m.disabled = true); b.textContent = _('Subiendo');
+  // El texto se mira antes: así no se sube una foto para nada.
+  if (elegido && texto) try { await api('POST', 'revisar', {texto}); } catch (e) { b.disabled = $('#elegir').disabled = false; mini.forEach(m => m.disabled = false); b.textContent = _('Publicar'); if (yo?.nombre === quien) err.textContent = e.message; return; }
+  if (yo?.nombre !== quien) return;
   const x = new motor.Envio();
   x.open('POST', '/api/publicar'); x.setRequestHeader('X-App', '1'); x.setRequestHeader('X-Tipo', elegido?.tipo || 'texto'); x.setRequestHeader('X-Texto', encodeURIComponent(texto));
   if (!elegido) x.setRequestHeader('X-Tono', color); if (fotos?.length > 1) x.setRequestHeader('X-Partes', fotos.map(f => f.datos.size).join());

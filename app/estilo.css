@@ -366,3 +366,9 @@ nav button,#arriba button,#nuevo,#fsubir>.fila button{scroll-margin:-90px 0}
 [dir=rtl] .pasa.sigue::before{transform:translateX(2px) rotate(-135deg)}[dir=rtl] .pasa.antes::before{transform:translateX(-2px) rotate(45deg)}}
 @media(min-width:1000px){dialog{max-width:560px}}
 .saluda~p{margin-bottom:16px}
+
+/* Traducir: una línea discreta bajo el texto. */
+.traducir{display:block;min-height:44px;margin:0;padding:0;background:none;color:inherit;opacity:.72;font-size:13px;font-weight:500;text-align:start}
+.dicho:has(>.traducir){flex-wrap:wrap;align-content:center}.dicho>.traducir{position:relative;flex-basis:100%;margin-top:6px;letter-spacing:0;font-family:system-ui,sans-serif}.com .traducir{min-height:32px}
+@media (hover:hover) and (pointer:fine){.traducir:hover{opacity:1;background:none;text-decoration:underline}}
+@media(prefers-color-scheme:dark){.nov{--suave:#bcb2b7}}
