@@ -29,20 +29,9 @@ if ($('.dentro')) {
 const sig = $('.siguiente');
 if (sig) { sig.addEventListener('click', () => { const t = $('.tapa'); if (t) t.style.viewTransitionName = 'none'; sig.style.viewTransitionName = 'tapa'; }); addEventListener('pageshow', () => { sig.style.viewTransitionName = ''; const t = $('.tapa'); if (t) t.style.viewTransitionName = ''; }); }
 
-// El hola a mano se escribe solo al verse; al tocar el papel, empieza el tuyo.
-if ($('.papel')) {
-  const papel = $('.papel'), s = $('svg', papel), borra = $('[data-b]', papel), otra = $('[data-v]', papel); let mio = false, dedo = null, raya = [], linea = null;
-  const trazos = () => $$('path', s), punto = e => { const r = s.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 320, (e.clientY - r.top) / r.height * 160].map(x => +x.toFixed(1)); };
-  const forma = r => { let d = 'M' + r[0]; for (let i = 1; i < r.length - 1; i++) d += `Q${r[i]} ${(r[i][0] + r[i + 1][0]) / 2},${(r[i][1] + r[i + 1][1]) / 2}`; const u = r.at(-1); return d + 'L' + (r.length > 1 ? u : [u[0] + .1, u[1]]); };
-  const escribe = () => { const ps = trazos(), largos = ps.map(p => p.getTotalLength() + 20), todo = largos.reduce((a, b) => a + b, 0), dura = Math.min(2000, 500 + todo * 1.6); let va = 0;
-    ps.forEach((p, i) => { const l = largos[i] / todo * dura, n = largos[i]; p.getAnimations().forEach(a => a.cancel()); p.style.strokeDasharray = n + ' ' + n * 2; p.animate([{strokeDashoffset: n, opacity: 0}, {opacity: 1, offset: .01}, {strokeDashoffset: 0, opacity: 1}], {duration: l, delay: va, fill: 'backwards'}).onfinish = () => p.style.strokeDasharray = ''; va += l; }); };
-  const listo = () => { borra.hidden = otra.hidden = !trazos().length; };
-  s.onpointerdown = e => { if (dedo !== null || e.button) return; if (!mio) { mio = true; s.replaceChildren(); } dedo = e.pointerId; s.setPointerCapture(dedo); raya = [punto(e)]; linea = document.createElementNS('http://www.w3.org/2000/svg', 'path'); linea.setAttribute('d', forma(raya)); s.append(linea); listo(); };
-  s.onpointermove = e => { if (dedo !== e.pointerId) return; const q = punto(e), u = raya.at(-1); if (Math.hypot(q[0] - u[0], q[1] - u[1]) < 2) return; raya.push(q); linea.setAttribute('d', forma(raya)); };
-  s.onpointerup = s.onpointercancel = e => { if (dedo === e.pointerId) dedo = null; };
-  borra.onclick = () => { mio = true; s.replaceChildren(); listo(); }; otra.onclick = escribe; listo();
-  if (!quieto) { const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); if (!mio) escribe(); } }, {threshold: .5}); o.observe(s); }
-}
+// Gente nueva: «Menos así» pasa a la siguiente. Avisos de tiempo: el reloj se llena según lo que elijas.
+$$('.nueva').forEach(d => { const cs = $$('figure', d); let n = 0; $('button', d).onclick = () => { cs[n].classList.remove('va'); n = (n + 1) % cs.length; cs[n].classList.add('va'); }; });
+$$('.rato').forEach(d => { const bs = $$('button', d), r = $('.reloj', d); bs.forEach(b => b.onclick = () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); r.className = 'reloj m' + b.textContent; $('b', r).textContent = b.textContent; }); });
 
 // Escribir una publicación. No sale de la página.
 if ($('.caja')) {
@@ -100,7 +89,7 @@ if (dudas.length) {
 }
 
 if (!quieto && 'IntersectionObserver' in window) {
-  const grupos = ['.puerta', '.da h2,.escena', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', '.mano .dice>*,.papel', '.sabe .dice>*,.duda', 'footer>h2,footer>p,.letras span', '.baraja'];
+  const grupos = ['.puerta', '.da h2,.escena', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', '.sabe .dice>*,.duda', 'footer>h2,footer>p,.letras span', '.baraja'];
   const o = new IntersectionObserver(v => v.filter(x => x.isIntersecting).forEach((x, i) => { x.target.style.setProperty('--d', Math.min(i, 6) * .07 + 's'); x.target.classList.add('ya'); o.unobserve(x.target); setTimeout(() => x.target.classList.remove('entra', 'ya'), 1500); }), {rootMargin: '0px'});
   for (const g of grupos) $$(g).forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('entra'); o.observe(e); } });
 
