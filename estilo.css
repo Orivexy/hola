@@ -322,8 +322,6 @@ footer>h2{font-size:var(--titulo)}footer>p{font-size:var(--media);font-family:va
 @media(max-width:350px){.algo{padding:24px 20px}.algo h2{font-size:24px}:is(:lang(de),:lang(eu),:lang(ru),:lang(gl),:lang(it)) .algo h2{font-size:21px}}
 .portada .boton.claro{background:#fff;color:#000}
 @media(max-width:350px){.portada .boton{padding:0 26px;font-size:18px}}
-/* Arriba, un solo botón negro: el de la portada */
-.barra .chico{background:var(--capa);color:var(--tinta)}
 /* Pie: enlaces grandes, idiomas en fichas y un botón para entrar */
 .pie{grid-template-columns:repeat(3,auto) minmax(0,38%);justify-content:space-between;gap:56px clamp(28px,3.4vw,72px)}.pie h2{margin-bottom:10px}
 .pie nav a{font:700 clamp(19px,1.45vw,26px)/1.2 var(--letra);letter-spacing:-.015em;min-height:48px}
@@ -331,4 +329,11 @@ footer>h2{font-size:var(--titulo)}footer>p{font-size:var(--media);font-family:va
 .cola{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:8px}.cola .fina{color:#d6ccd1;text-wrap:pretty}.pie .cola .boton{flex:none;min-height:64px;padding:0 36px;border-radius:32px;font-size:20px;background:var(--rosa);color:var(--tinta)}
 @media(max-width:1000px){.pie{grid-template-columns:repeat(3,auto)}}
 @media(max-width:760px){.pie{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.pie nav a{font-size:20px;overflow-wrap:anywhere}.cola{flex-direction:column-reverse;align-items:stretch}}
-@media(hover:hover) and (pointer:fine){.barra .chico:hover{background:var(--gris)}.pie .lenguas a:hover{text-decoration:none}.lenguas a:not([aria-current]):hover{background:#463c41}.pie .cola .boton:hover{text-decoration:none;background:#ffb3d0}}
+@media(hover:hover) and (pointer:fine){.pie .lenguas a:hover{text-decoration:none}.lenguas a:not([aria-current]):hover{background:#463c41}.pie .cola .boton:hover{text-decoration:none;background:#ffb3d0}}
+/* En ordenador el título va de borde a borde: --a es lo que cabe en cada idioma (medido en dos líneas) */
+@media(min-width:761px){
+.portada{--a:15.5;--cara:min(calc(var(--a)*1vw),33svh);padding-top:clamp(20px,2.6vw,48px)}
+:lang(eu) .portada{--a:15.7}:is(:lang(ca),:lang(gl),:lang(en)) .portada{--a:13.1}:is(:lang(fr),:lang(pt)) .portada{--a:13.5}:lang(it) .portada{--a:12.2}:lang(hi) .portada{--a:11.6}:lang(ru) .portada{--a:10.7}:lang(de) .portada{--a:10}
+:lang(ar) .portada{--a:19}:lang(zh) .portada{--a:17.8}:lang(ja) .portada{--a:20.4}:is(:lang(ar),:lang(hi),:lang(zh),:lang(ja)) .portada{--cara:min(calc(var(--a)*1vw),23svh)}
+.junto{align-items:center;margin-top:calc(var(--cara)*.23)}.junto>p{max-width:44ch}
+.portada .junto>div:has(.nota) .boton{min-height:clamp(64px,4.4vw,84px);padding:0 clamp(36px,2.8vw,56px);border-radius:42px;font-size:clamp(20px,1.4vw,27px)}.portada .nota{font-size:clamp(16px,1vw,19px)}}
