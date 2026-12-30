@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131113">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Hola</title>
+<meta name="description" content="Fotos, vídeos y cosas que cuenta la gente.">
+<meta name="apple-mobile-web-app-title" content="Hola">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="hola.webmanifest">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="acceso" hidden>
+  <div id="cartel" aria-hidden="true"><img src="hola.svg" alt=""></div>
+  <section id="bienvenida">
+    <h1><img src="hola.svg" alt="Hola"></h1>
+    <div>
+      <p>Fotos, vídeos y cosas que cuenta la gente.</p>
+      <p class="distinta">Primero, la gente que sigues. Después, si quieres, gente nueva que te puede gustar.</p>
+      <button type="button" class="lleno" id="crear">Crear cuenta</button>
+      <button type="button" id="tengo">Ya tengo cuenta</button>
+      <button type="button" id="icono" hidden>Poner Hola en la pantalla de inicio</button>
+      <button type="button" class="texto" id="idioma" aria-label="Idioma"></button>
+    </div>
+  </section>
+  <section id="alta" hidden></section>
+  <form id="facceso" hidden>
+    <h1>Entrar</h1>
+    <label>Nombre<input name="nombre" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" required></label>
+    <label id="lcodigo" hidden>Código de recuperación<input name="codigo" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="60"></label>
+    <label><span id="tclave">Contraseña</span><input name="clave" type="password" autocomplete="current-password" maxlength="200" required></label>
+    <label id="ldoble" hidden>Código de tu app de códigos<input name="doble" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+    <p class="error" role="alert"></p>
+    <button class="lleno">Entrar</button>
+    <button type="button" class="texto" id="olvido">He olvidado la contraseña</button>
+    <button type="button" class="texto" id="cambio">Volver</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <nav aria-label="Secciones">
+    <img class="logo" src="hola.svg" alt="">
+    <button data-ir="inicio" aria-label="Inicio" title="Inicio"><span>Inicio</span></button>
+    <button data-ir="buscar" id="buscar" aria-label="Buscar" title="Buscar"><span>Buscar</span></button>
+    <button data-ir="subir" aria-label="Subir" title="Subir"><span>Subir</span></button>
+    <button data-ir="novedades" id="novedades" aria-label="Novedades" title="Novedades"><span>Novedades</span></button>
+    <button data-ir="perfil" aria-label="Tú" title="Tú"></button>
+  </nav>
+  <main id="inicio">
+    <div id="arriba"><img class="logo" src="hola.svg" alt=""><button data-de="todos">Todos</button><button data-de="seguidos">Siguiendo</button></div>
+    <button type="button" id="cerca" hidden></button>
+    <button type="button" id="nuevo" hidden>Ver lo nuevo</button>
+    <div id="lista" tabindex="-1" aria-label="Publicaciones" role="region"></div>
+    <aside id="lado" aria-label="Personas"></aside>
+  </main>
+  <main id="subir" hidden>
+    <form id="fsubir">
+      <h1>Nueva publicación</h1>
+      <div id="contesto" hidden></div>
+      <div class="lienzo">
+      <textarea name="texto" maxlength="500" placeholder="Escribe algo" aria-label="Texto"></textarea>
+      <div id="previa"></div>
+      <div id="colores" role="group" aria-label="Color"></div>
+      </div>
+      <div id="quien"></div>
+      <input id="archivo" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple class="oculto" tabindex="-1" aria-label="Fotos o vídeo">
+      <p class="error" role="alert"></p>
+      <div class="fila"><button type="button" id="elegir">Foto o vídeo</button><button class="lleno">Publicar</button></div>
+    </form>
+  </main>
+  <main id="v-buscar" hidden></main>
+  <main id="v-novedades" hidden></main>
+  <main id="perfil" hidden></main>
+  <main id="v-ajustes" hidden></main>
+</div>
+<dialog id="hoja"></dialog>
+<p id="suelta" aria-hidden="true">Suelta aquí la foto o el vídeo</p>
+<p id="nota" role="status" popover="manual"></p>
+<script src="idioma.js"></script>
+</body>
+</html>

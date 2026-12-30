@@ -320,3 +320,5 @@ footer>h2{font-size:var(--titulo)}footer>p{font-size:var(--media);font-family:va
 @media(max-width:1000px){:lang(it) .tramos button{padding:0 7px;font-size:15px}}@media(max-width:350px){:lang(it) .tramos button{padding:0 3px;font-size:13px}}
 @media(min-width:761px) and (max-width:1000px){:lang(ru) .cuenta h2{font-size:46px}}
 @media(max-width:350px){.algo{padding:24px 20px}.algo h2{font-size:24px}:is(:lang(de),:lang(eu),:lang(ru),:lang(gl),:lang(it)) .algo h2{font-size:21px}}
+.portada .boton.claro{background:#fff;color:#000}
+@media(max-width:350px){.portada .boton{padding:0 26px;font-size:18px}}
