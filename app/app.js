@@ -51,6 +51,7 @@ const SUBIDO = [
   ['teo', 41, 'Hoy me ha saludado un señor por la calle. Le he dicho hola. No nos conocíamos. Muy bien los dos.', null, []],
   ['teo', 33, 'Me han regalado una bici con los frenos flojos. ¿La arreglo yo?', null, [['nico_r', 'Sí. Gira el tensor de la maneta media vuelta y prueba.'], ['bruno', 'Pásate el martes y lo miramos.']], {duda: 1, grupo: 1}],
   ['nico_r', 26, 'Vuelta en bici hasta el mirador', null, [], {plan: 1}],
+  ['abril', 19, '¿Qué hago con el domingo?', null, [], {opciones: ['Sofá', 'Monte', 'Limpiar, qué remedio'], votos: [5, 3, 1], tono: 4}],
   ['abril', 12, 'Le compré una cama. Prefiere la ventana.', 'gato.jpg', []]
 ];
 const DIA = 864e5, hoy = () => Math.floor(Date.now() / DIA), F = (codigo, m) => { throw Object.assign(Error(m), {codigo}); };
@@ -76,7 +77,7 @@ function nuevo() {
     dentro: [1], hola: {}, guardadas: {}, voy: [], vistas: [], menos: [], sigo: ['vera', 'abril', 'nico_r'], avisame: [], silencio: [], bloqueo: [], palabras: [], nov: [{id: 1, tipo: 'sigue', de: 'lola_vv', creada: t - 18e5, vista: 0}]};
   for (const [de, min, x, archivo, coms, mas = {}] of SUBIDO) {
     const id = s.n++, creada = t - min * 6e4, cita = mas.plan ? +m : null;
-    s.pubs.push({id, de, ej: 1, tipo: !archivo ? 'texto' : archivo.endsWith('.mp4') ? 'video' : 'foto', texto: x, archivo, otras: [], desc: [''], creada, editada: 0, caduca: cita && cita + DIA / 2, cita, duda: mas.duda || 0, grupo: mas.grupo || null, solo: 0, comentan: 0, tono: archivo ? null : 1, pregunta: null});
+    s.pubs.push({id, de, ej: 1, tipo: !archivo ? 'texto' : archivo.endsWith('.mp4') ? 'video' : 'foto', texto: x, archivo, otras: [], desc: [''], creada, editada: 0, caduca: cita && cita + DIA / 2, cita, duda: mas.duda || 0, grupo: mas.grupo || null, solo: 0, comentan: 0, tono: archivo ? null : mas.tono ?? 1, pregunta: null, opciones: mas.opciones || null, votos: mas.votos || null});
     coms.forEach(([q, c], i) => s.coms.push({id: s.n++, p: id, de: q, ej: 1, texto: c, creado: creada + (i + 1) * 3e5, para: null, a: null, sirve: 0}));
   }
   return s;
@@ -97,16 +98,19 @@ const grupoDe = id => st.grupos.find(g => g.id === Number(id));
 const holasDe = p => (p.holas || []).filter(h => h.t <= Date.now() && !fuera(h.de));
 function fila(p) {
   const u = quien(p.de), mia = p.de ? 0 : 1, g = p.grupo ? grupoDe(p.grupo) : null, cs = comsDe(p.id);
-  return {id: p.id, duda: p.duda, resuelta: p.duda && cs.some(c => c.sirve) ? 1 : 0, grupo: g?.id ?? null, grupo_nombre: g ? nombreG(g) : null, llevo: g && !g.de ? 1 : 0, tipo: p.tipo, pregunta: p.pregunta, texto: dice(p), archivo: p.archivo, tono: p.tono, otras: JSON.stringify(p.otras), descripciones: JSON.stringify(p.desc),
+  const v = st.voto?.[p.id] ?? null, n = p.votos && p.votos.map((x, i) => x + (v === i ? 1 : 0));
+  return {opciones: p.opciones ? JSON.stringify(p.ej ? p.opciones.map(o => _(o)) : p.opciones) : null, voto: v, votos: p.opciones && (mia || v !== null) ? JSON.stringify({...n}) : null, fijada: st.fijada === p.id ? 1 : 0, id: p.id, duda: p.duda, resuelta: p.duda && cs.some(c => c.sirve) ? 1 : 0, grupo: g?.id ?? null, grupo_nombre: g ? nombreG(g) : null, llevo: g && !g.de ? 1 : 0, tipo: p.tipo, pregunta: p.pregunta, texto: dice(p), archivo: p.archivo, tono: p.tono, otras: JSON.stringify(p.otras), descripciones: JSON.stringify(p.desc),
     creada: p.creada, editada: p.editada, caduca: p.caduca, cita: p.cita, voy: st.voy.includes(p.id) ? 1 : 0, van: mia && p.cita !== null ? 0 : null, solo: p.solo, puedo: 1, comentan: mia ? p.comentan : null, nombre: u.nombre, cara: u.foto, mia, holas: mia ? holasDe(p).length : null, saludada: p.id in st.hola ? 1 : 0, guardada: p.id in st.guardadas ? 1 : 0, comentarios: cs.length};
 }
 const nombreG = g => g.ej ? _(g.nombre) : g.nombre;
 const filaG = g => ({id: g.id, nombre: nombreG(g), texto: dice(g), mio: g.de ? 0 : 1, dentro: st.dentro.includes(g.id) ? 1 : 0, echado: 0, gente: g.gente + (st.dentro.includes(g.id) ? 1 : 0)});
 const tapada = t => { const l = llana(t); return st.palabras.some(w => l.includes(llana(w))); };
+const todoDe = p => dice(p) + ' ' + (p.opciones || []).map(o => p.ej ? _(o) : o).join(' ');
+const meSiguen = () => ['abril', 'lola_vv', 'vera'].filter(n => !fuera(n) && !st.noMeSigue?.includes(n));
 const orden = () => [...st.pubs].sort((a, b) => b.id - a.id).filter(ve);
 function lista({antes, de = 0, nuevas, persona, pregunta, grupo}) {
   const f = orden().filter(p => (!antes || p.id < antes) && (pregunta === undefined || p.pregunta === pregunta) && (grupo === undefined || p.grupo === grupo) && (persona !== undefined ? p.de === persona
-    : (grupo !== undefined || p.grupo === null || !p.de || st.dentro.includes(p.grupo)) && !st.silencio.includes(p.de) && !st.menos.includes(p.id) && (!p.de || !tapada(dice(p))) && (!de || !p.de || st.sigo.includes(p.de) || (de === 2 && p.grupo !== null)) && (!nuevas || !st.vistas.includes(p.id))));
+    : (grupo !== undefined || p.grupo === null || !p.de || st.dentro.includes(p.grupo)) && !st.silencio.includes(p.de) && !st.menos.includes(p.id) && (!p.de || !tapada(todoDe(p))) && (de === 3 ? !!p.de && st.sigo.includes(p.de) && meSiguen().includes(p.de) : !de || !p.de || st.sigo.includes(p.de) || (de === 2 && p.grupo !== null)) && (!nuevas || !st.vistas.includes(p.id))));
   return {publicaciones: f.slice(0, 10).map(fila), mas: f.length > 10, ...(nuevas && !f.length && {hay: lista({de}).publicaciones.length > 0})};
 }
 // El mismo orden que en la app: solo cuenta lo que haces tú, y cada publicación dice por qué sale.
@@ -132,7 +136,7 @@ const novs = () => st.nov.filter(n => yaEs(n) && !fuera(n.de));
 const sinVer = () => new Set(novs().filter(n => !n.vista).map(n => n.tipo === 'hola' ? 'h' + n.publicacion : n.id)).size;
 const ficha = () => ({nombre: st.nombre, foto: st.foto, frase: st.frase, oficio: st.oficio, encontrar: st.encontrar, busca: st.busca, enlace: st.enlace, admin: false, codigo: true, doble: false, calma: st.calma, urgentes: 0, novedades: sinVer(), ...(!st.presentado && {primera: true})});
 const saca = (l, x) => { const i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }, anade = (l, x) => { if (!l.includes(x)) l.push(x); };
-const borra = async p => { st.pubs.splice(st.pubs.indexOf(p), 1); st.coms = st.coms.filter(c => c.p !== p.id); st.nov = st.nov.filter(n => n.publicacion !== p.id); delete st.guardadas[p.id]; for (const a of [p.archivo, ...p.otras]) if (a && !p.ej) await quita(a); };
+const borra = async p => { st.pubs.splice(st.pubs.indexOf(p), 1); st.coms = st.coms.filter(c => c.p !== p.id); st.nov = st.nov.filter(n => n.publicacion !== p.id); delete st.guardadas[p.id]; if (st.fijada === p.id) st.fijada = null; for (const a of [p.archivo, ...p.otras]) if (a && !p.ej) await quita(a); };
 const datosG = (d, id) => { const nombre = linea(texto(d.nombre, 40, 'Ponle un nombre al grupo.'), 40), t = texto(d.texto, 200, 'Escribe de qué va el grupo.'); if (llana(nombre).trim().length < 3) F(400, 'El nombre necesita al menos 3 letras.'); if (st.grupos.some(g => g.id !== id && llana(nombreG(g)) === llana(nombre))) F(409, 'Ya hay un grupo con ese nombre.'); return {nombre, texto: t}; };
 const grupoMio = id => { const g = grupoDe(id) || F(404, 'Ese grupo ya no está.'); return g.de ? F(403, 'Solo puede hacerlo quien lleva el grupo.') : g; };
 
@@ -150,7 +154,7 @@ const R = {
   'DELETE palabras': ({id}) => { st.palabras = st.palabras.filter(x => llana(x) !== llana(id)); },
   'PUT avisame': ({id}) => anade(st.avisame, alguien(id)), 'DELETE avisame': ({id}) => saca(st.avisame, alguien(id)),
   'GET inicio': ({q}) => {
-    const antes = Number(q.get('antes')), de = q.get('de'), l = lista({antes, de: de === 'mios' ? 2 : de === 'seguidos' ? 1 : 0, nuevas: q.get('ver') === 'nuevas'});
+    const antes = Number(q.get('antes')), de = q.get('de'), l = lista({antes, de: de === 'mios' ? 2 : de === 'seguidos' ? 1 : de === 'amigos' ? 3 : 0, nuevas: q.get('ver') === 'nuevas'});
     return {...l, ...(de === 'mios' && !l.mas && {otras: descubrir([], 0).mas, sinGente: !st.sigo.length && !st.dentro.length}), ...(!antes && {hoy: {dia: hoy(), hay: lista({pregunta: hoy()}).publicaciones.length > 0}})};
   },
   'GET descubre': ({q}) => descubrir((q.get('fuera') || '').split(',').map(Number)),
@@ -174,11 +178,15 @@ const R = {
   'PUT quien': ({id, d}) => { const p = mia(id); if (d.solo && p.grupo) F(400, 'Está en un grupo: lo ve cualquiera que lo abra.'); p.solo = d.solo ? 1 : 0; p.comentan = Number(d.comentan) || 0; return {solo: p.solo, comentan: p.comentan}; },
   'PUT describir': ({id, d}) => { const p = mia(id); if (!Array.isArray(d.descripciones) || d.descripciones.length !== 1 + p.otras.length) F(400, MAL); p.desc = d.descripciones.map(x => linea(x, 300)); return {descripciones: JSON.stringify(p.desc)}; },
   'GET persona': ({id, q}) => {
-    if (id.toLowerCase() === st.nombre.toLowerCase()) return {...quien(0), busca: st.busca, enlace: st.enlace, ayudado: 0, sigo: false, bloqueada: false, silenciada: false, avisame: false, ...lista({antes: Number(q.get('antes')), persona: 0})};
-    const n = alguien(id), no = fuera(n), u = gente(n); return {...u, ...(no && {foto: null, oficio: ''}), busca: no ? 0 : G[n][2], enlace: '', ayudado: 0, sigo: st.sigo.includes(n), bloqueada: no, silenciada: st.silencio.includes(n), avisame: st.avisame.includes(n), ...lista({antes: Number(q.get('antes')), persona: n})};
+    if (id.toLowerCase() === st.nombre.toLowerCase()) return {...quien(0), busca: st.busca, enlace: st.enlace, ayudado: 0, sigo: false, bloqueada: false, silenciada: false, avisame: false, fijada: orden().filter(p => !p.de && p.id === st.fijada).map(fila)[0] || null, ...lista({antes: Number(q.get('antes')), persona: 0})};
+    const n = alguien(id), no = fuera(n), u = gente(n); return {...u, ...(no && {foto: null, oficio: ''}), busca: no ? 0 : G[n][2], enlace: '', ayudado: 0, sigo: st.sigo.includes(n), bloqueada: no, silenciada: st.silencio.includes(n), avisame: st.avisame.includes(n), fijada: null, ...lista({antes: Number(q.get('antes')), persona: n})};
   },
   'GET buscar': ({q}) => { const t = (q.get('q') || '').trim().replace(/^@/, '').toLowerCase(), l = llana(t).trimEnd(); return {personas: t ? Object.keys(G).filter(n => !fuera(n) && (n.startsWith(t) || (l && G[n][0] && llana(_(G[n][0])).includes(l)))).map(gente) : []}; },
-  'GET seguidos': () => ({personas: [...st.sigo].sort().map(gente)}), 'GET seguidores': () => ({personas: ['lola_vv', 'vera'].filter(n => !fuera(n) && !st.noMeSigue?.includes(n)).map(gente)}),
+  'GET encuentra': ({q}) => { const l = llana((q.get('q') || '').slice(0, 40)).trim(), cjk = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, antes = Number(q.get('antes')); if (l.length < 2 && !cjk.test(l)) return {publicaciones: [], mas: false};
+    const f = orden().filter(p => (!antes || p.id < antes) && (p.grupo === null || !p.de || st.dentro.includes(p.grupo)) && !st.silencio.includes(p.de) && (!p.de || !tapada(todoDe(p))) && l.split(' ').every(w => llana(todoDe(p)).includes(cjk.test(w) ? w : ' ' + w))); return {publicaciones: f.slice(0, 10).map(fila), mas: f.length > 10}; },
+  'PUT voto': ({id, d}) => { const p = pub(id); if (!p.de || !p.opciones || !Number.isInteger(d.opcion) || !p.opciones[d.opcion]) F(400, MAL); (st.voto ||= {})[p.id] = d.opcion; return fila(p); }, 'DELETE voto': ({id}) => { if (st.voto) delete st.voto[id]; },
+  'PUT fijar': ({id}) => { st.fijada = mia(id).id; }, 'DELETE fijar': ({id}) => { if (st.fijada === Number(id)) st.fijada = null; },
+  'GET seguidos': () => ({personas: [...st.sigo].sort().map(gente)}), 'GET seguidores': () => ({personas: meSiguen().map(gente)}),
   'DELETE seguidor': ({id}) => anade(st.noMeSigue ||= [], alguien(id)),
   'PUT seguir': ({id}) => { const n = alguien(id); if (fuera(n)) F(404, 'No puedes seguir a esa cuenta.'); anade(st.sigo, n); }, 'DELETE seguir': ({id}) => saca(st.sigo, alguien(id)),
   'GET novedades': () => {
@@ -208,9 +216,11 @@ const R = {
     if (duda && !t) F(400, 'Escribe qué necesitas.'); if (cita !== null && !t) F(400, 'Escribe qué plan es y dónde.'); if (cita !== null && !Number.isSafeInteger(cita)) F(400, MAL);
     if (cita !== null && cita < Date.now()) F(400, 'Ese momento ya ha pasado. Elige otro.'); if (cita !== null && cita > Date.now() + 366 * DIA) F(400, 'Elige un momento de aquí a un año.');
     if (grupo !== null && !st.dentro.includes(grupo)) F(403, 'Entra en el grupo para publicar en él.');
+    const ops = cab['x-opciones'] === undefined ? null : JSON.parse(decodeURIComponent(cab['x-opciones'])).map(o => linea(texto(o, 40, 'Rellena todas las respuestas o quita la que sobre.'), 40));
+    if (ops && (ops.length < 2 || ops.length > 4 || cita !== null || pregunta !== null || duda)) F(400, MAL); if (ops && new Set(ops.map(o => o.toLowerCase())).size < ops.length) F(400, 'Hay dos respuestas iguales.'); if (ops && !t) F(400, 'Escribe qué quieres preguntar.');
     const archivos = []; let desde = 0;
     if (tipo === 'video') archivos.push(await mete(b)); else if (tipo === 'foto') for (const l of cab['x-partes']?.split(',').map(Number) || [b.size]) { archivos.push(await mete(b.slice(desde, desde + l, 'image/jpeg'))); desde += l; }
-    const id = st.n++, ahora = Date.now(), p = {id, de: 0, tipo, texto: t, archivo: archivos[0] || null, otras: archivos.slice(1), desc: archivos.length ? archivos.map(() => '') : [''], creada: ahora, editada: 0, caduca: cita !== null ? cita + DIA / 2 : dura ? ahora + dura * DIA : null, cita, duda, grupo, solo: num('x-ven') || 0, comentan: num('x-comentan') || 0, tono: tipo === 'texto' ? num('x-tono') ?? 1 : null, pregunta};
+    const id = st.n++, ahora = Date.now(), p = {id, de: 0, tipo, texto: t, archivo: archivos[0] || null, otras: archivos.slice(1), desc: archivos.length ? archivos.map(() => '') : [''], creada: ahora, editada: 0, caduca: cita !== null ? cita + DIA / 2 : dura ? ahora + dura * DIA : null, cita, duda, grupo, solo: num('x-ven') || 0, comentan: num('x-comentan') || 0, tono: tipo === 'texto' ? num('x-tono') ?? 1 : null, pregunta, opciones: ops, votos: ops && ops.map(() => 0)};
     // Dos personas de ejemplo saludan lo primero que publicas, para que se vea cómo llega un hola.
     if (!p.solo && !st.saludado) { st.saludado = true; p.holas = [{de: 'vera', trazo: MANO, t: ahora + 6e3}, {de: 'lola_vv', t: ahora + 8e3}]; for (const h of p.holas) st.nov.push({id: st.n++, tipo: 'hola', de: h.de, publicacion: id, trazo: h.trazo, creada: h.t, vista: 0}); setTimeout(() => mirarNovedades(), 9e3); }
     st.pubs.push(p); return {id};
@@ -240,14 +250,16 @@ return {pide, Envio, medio, datos, cero};
 // Al entrar por primera vez se dice qué es esto, y se elige un nombre.
 function presentar() {
   const c = el('input', {maxLength: 20, 'aria-label': _('Nombre'), placeholder: _('Nombre'), autocapitalize: 'none', autocomplete: 'off', spellcheck: false}), err = el('p', {clase: 'error'}); err.setAttribute('role', 'alert');
-  abrir(el('h2', {}, _('Estás probando Hola')), el('p', {clase: 'texto'}, _('La gente y las publicaciones son de ejemplo. Lo que hagas se guarda solo en este navegador y no lo ve nadie más.')), el('form', {clase: 'pide', onsubmit: async e => {
+  abrir(el('div', {clase: 'saluda t0'}, el('img', {src: 'hola.svg', alt: ''})), el('h2', {}, _('Estás probando Hola')), el('p', {clase: 'texto'}, _('La gente y las publicaciones son de ejemplo. Lo que hagas se guarda solo en este navegador y no lo ve nadie más.')), el('form', {clase: 'pide', onsubmit: async e => {
     e.preventDefault(); if (!c.value.trim()) return hoja.close();
     try { yo.nombre = (await api('PUT', 'nombre', {nombre: c.value})).nombre; pintarNovedades(); hoja.close(); } catch (x) { err.textContent = x.message; }
   }}, c, err, el('button', {clase: 'lleno'}, _('Empezar'))));
 }
 const $ = (s, r = document) => r.querySelector(s);
 const inicio = $('#lista'), perfil = $('#perfil'), hoja = $('#hoja');
-let yo = null, vista = 'inicio', persona = null, elegido = null, tocaNota, de = 'todos', olvidada = false;
+// Inicio se abre en la pestaña que elegiste la última vez en este aparato.
+const pestana = () => { let d; try { d = localStorage.getItem('pestana'); } catch {} return ['todos', 'seguidos', 'amigos'].includes(d) ? d : 'todos'; };
+let yo = null, vista = 'inicio', persona = null, elegido = null, tocaNota, de = pestana(), olvidada = false;
 
 function el(etiqueta, props = {}, ...hijos) {
   const e = document.createElement(etiqueta);
@@ -278,6 +290,8 @@ const ICONOS = {
   enlace: ['M9.6 14.4l4.8-4.8M11.2 7l1.6-1.6a4.1 4.1 0 0 1 5.8 5.8L17 12.8M12.8 17l-1.6 1.6a4.1 4.1 0 0 1-5.8-5.8L7 11.2'],
   gente: ['M3.5 19.5v-1a5.5 5.5 0 0 1 11 0v1M16 13.2a5 5 0 0 1 4.5 5v1.3M15.8 4.8a3.4 3.4 0 0 1 0 6.4', [9, 8, 3]],
   ayuda: ['M8.2 8.8a3.9 3.9 0 1 1 5.8 3.4c-1.3.8-2 1.5-2 2.9', [12, 19.2, 1.8]],
+  encuesta: ['M4.5 6.5h15M4.5 12h8M4.5 17.5h12', [18, 12, 1.9]],
+  fijar: ['M8.5 4.5h7M10 4.5l-.5 5L6.5 14h11l-3-4.5-.5-5M12 14v6'],
   volver: ['M14.5 5 7.5 12l7 7'],
   seguir: ['M9.5 5l7 7-7 7'],
   cerrar: ['M6.5 6.5l11 11M17.5 6.5l-11 11']
@@ -355,9 +369,9 @@ const falta = t => { const m = Math.max(1, Math.ceil((t - Date.now()) / 6e4)); r
 
 /* Acceso */
 function fuera() {
-  if (yo) { history.replaceState(null, '', './'); vista = 'inicio'; persona = null; de = 'todos'; }
+  if (yo) { history.replaceState(null, '', './'); vista = 'inicio'; persona = null; de = pestana(); }
   yo = null; vistas.clear(); clearTimeout(tocaVistas); guardado = null; contesto = null; enGrupo = null; ayuda(false); hoy = null; if (hoja.open) hoja.close();
-  inicio.replaceChildren(); perfil.replaceChildren(); for (const v of ['v-buscar', 'v-novedades', 'v-ajustes', 'lado']) $('#' + v).replaceChildren(); quitarArchivo(); $('#fsubir').reset(); planear(false); $('#cerca').hidden = $('#nuevo').hidden = true; $('#cerca').replaceChildren();
+  inicio.replaceChildren(); perfil.replaceChildren(); for (const v of ['v-buscar', 'v-novedades', 'v-ajustes', 'lado']) $('#' + v).replaceChildren(); quitarArchivo(); $('#fsubir').reset(); planear(false); encuestar(false); $('#cerca').hidden = $('#nuevo').hidden = true; $('#cerca').replaceChildren();
   $('#app').hidden = true; $('#acceso').hidden = false; $('#alta').replaceChildren(); pantalla('bienvenida'); document.title = 'Hola';
 }
 // Una sola pantalla a la vez: bienvenida, alta o entrar.
@@ -393,7 +407,7 @@ function paso(n, titulo, ayuda, campos, accion, hacer, otra) {
   const f = el('form', {noValidate: true, onsubmit: async e => {
     e.preventDefault(); if (b.disabled) return; err.textContent = ''; b.disabled = true; if (otra) otra.disabled = true;
     try { await hacer(); } catch (x) { err.textContent = x.message; } finally { b.disabled = false; if (otra) otra.disabled = false; }
-  }}, el('p', {clase: 'cuenta'}, _('{0} de {1}', n, 5)), h, ayuda && el('p', {id: 'ayuda', clase: 'texto'}, ayuda), ...campos, err, el('div', {clase: 'fin'}, b, otra));
+  }}, el('p', {clase: 'cuenta'}, el('span', {clase: 'oculto'}, _('{0} de {1}', n, 5)), ...Array.from({length: 5}, (_x, i) => el('i', {clase: i < n ? 'ya-esta' : ''}))), h, ayuda && el('p', {id: 'ayuda', clase: 'texto'}, ayuda), ...campos, err, el('div', {clase: 'fin'}, b, otra));
   f.setAttribute('aria-labelledby', 'titulo'); f.setAttribute('aria-describedby', 'ayuda');
   f.oninput = () => err.textContent = '';
   $('#alta').replaceChildren(f); pantalla('alta'); ((n < 3 && $('input', f)) || h).focus();
@@ -443,8 +457,8 @@ async function altaSeguir() {
 $('#crear').onclick = () => alta();
 
 /* Caras */
-// Un solo color, y solo si quien publica lo elige. Lo demás, neutro.
-const tonoDe = p => p.tono === 0 ? 0 : 1;
+// Rosa o negro, y solo si quien publica lo elige. Lo demás, neutro.
+const tonoDe = p => p.tono === 0 ? 0 : p.tono === 4 ? 4 : 1;
 const cara = (nombre, foto, clase = '') => foto ? el('img', {clase: 'cara ' + clase, src: motor.medio(foto), alt: '', loading: 'lazy'}) : el('span', {clase: `cara t1 ${clase}`, 'aria-hidden': 'true'}, nombre[0].toUpperCase());
 const ficha = p => el('span', {clase: 'ficha'}, cara(p.nombre, p.foto), el('span', {}, el('b', {}, p.nombre), (p.oficio || p.frase) && el('small', {}, p.oficio || p.frase)));
 const BUSCA = ['', _('Busca trabajo'), _('Busca gente para algo'), _('Acepta encargos')];
@@ -489,7 +503,7 @@ function compartir(p, letra = 'p') {
 function pintarNovedades() {
   // Con un aviso al día, el número espera a las ocho. Los cambios de planes, no.
   const n = yo.calma && new Date().getHours() < 20 ? yo.urgentes : yo.novedades, b = $('#novedades'); $('.cuantos', b)?.remove(); if (n) b.append(el('span', {clase: 'cuantos', 'aria-hidden': 'true'}, n > 99 ? '99' : n));
-  b.setAttribute('aria-label', n ? _('Novedades, {0} sin ver', n) : _('Novedades')); $('nav [data-ir=perfil]').replaceChildren(cara(yo.nombre, yo.foto), el('span', {}, _('Tú')));
+  b.setAttribute('aria-label', n ? _('Novedades, {0} sin ver', n) : _('Novedades')); $('#escribe .quien').replaceChildren(cara(yo.nombre, yo.foto)); $('nav [data-ir=perfil]').replaceChildren(cara(yo.nombre, yo.foto), el('span', {}, _('Tú')));
 }
 async function mirarNovedades() { if (!yo || document.hidden) return; try { const r = await api('GET', 'yo'); if (!r.nombre) return fuera(); if (yo) { yo.novedades = r.novedades; yo.urgentes = r.urgentes; pintarNovedades(); mirarPlanes(); alMinuto(); } await refrescar(); } catch {} }
 setInterval(mirarNovedades, 6e4); document.addEventListener('visibilitychange', mirarNovedades);
@@ -575,10 +589,11 @@ function publicacion(p) {
     if (p.mia) saludo.hidden = !p.holas; else saludo.setAttribute('aria-pressed', !!p.saludada);
     // Sin permiso para comentar, solo se pueden leer los que haya.
     const dice = p.comentarios === 1 ? _('1 comentario') : _('{0} comentarios', p.comentarios); com.replaceChildren(icono('comentar'), p.comentarios ? String(p.comentarios) : ''); com.title = p.puedo ? _('Comentar') : _('Comentarios'); com.setAttribute('aria-label', !p.puedo ? dice : p.comentarios ? _('Comentar') + ', ' + dice : _('Comentar')); com.hidden = !p.puedo && !p.comentarios;
-    marca.replaceChildren(icono('ayuda'), p.resuelta ? _('Resuelta') : _('Pide ayuda')); marca.classList.toggle('hecha', !!p.resuelta);
+    marca.replaceChildren(icono('ayuda'), p.resuelta ? _('Resuelta') : _('Pide ayuda')); marca.classList.toggle('hecha', !!p.resuelta); votar?.pinta();
     para.textContent = p.solo ? (p.mia ? _('Para la gente que sigues') : _('Para la gente que sigue')) : ''; pintaPlan();
   };
   const plan = p.cita && el('div', {clase: 'plan'}, icono('plan'), el('b', {}, cuando(p.cita)), el('span', {}));
+  const votar = p.opciones && encuesta(p);
   let antes = '';
   const pintaPlan = () => {
     if (!plan) return;
@@ -618,7 +633,7 @@ function publicacion(p) {
     !!p.grupo && !(vista === 'grupo' && persona === String(p.grupo)) && el('button', {type: 'button', clase: 'pregunta en-grupo', onclick: () => ir('grupo', String(p.grupo))}, icono('gente'), p.grupo_nombre), marca, !!p.porque && boton(razon(p), () => porQue(p), 'pregunta porque'),
     p.tipo === 'texto' ? el('div', {clase: `dicho t${tonoDe(p)}` + (n > 280 ? ' largo' : n > 90 ? ' medio-largo' : ''), onclick: dos}, el('p', {}, ...rico(p.texto)))
       : el('div', {clase: `medio t${tonoDe(p)}`, onclick: p.tipo === 'foto' ? dos : null}, ...(p.tipo === 'foto' ? imagenes(p) : video(src, descripcionesDe(p)[0]))),
-    plan,
+    votar?.caja, plan,
     el('div', {clase: 'pie'},
       el('div', {clase: 'acciones'}, saludo, com, cinta),
       p.tipo !== 'texto' && leyenda, larga && boton(_('Ver entero'), () => ir('una', p.id), 'entero'),
@@ -627,6 +642,20 @@ function publicacion(p) {
   return a;
 }
 // Lo de gente que no sigues dice siempre por qué está ahí.
+// Una encuesta se contesta de un toque. El resultado sale al votar, y nadie ve qué ha votado cada persona.
+function encuesta(p) {
+  const ops = JSON.parse(p.opciones), pie = el('small', {}), caja = el('div', {clase: 'encuesta'}); let ocupado = false; caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', _('Encuesta'));
+  const filas = ops.map((o, i) => { const f = el('button', {type: 'button', onclick: intenta(async () => {
+    if (ocupado) return; ocupado = true; const quita = p.voto === i;
+    try { const r = quita ? (await api('DELETE', 'voto/' + p.id), {voto: null, votos: null}) : await api('PUT', 'voto/' + p.id, {opcion: i}); p.voto = r.voto; p.votos = r.votos; igualar(p); pinta(); } finally { ocupado = false; }
+  })}, el('i'), el('span', {}, o), el('b')); f.disabled = !!p.mia; return f; });
+  const pinta = () => {
+    const v = p.votos && JSON.parse(p.votos), total = v ? Object.values(v).reduce((a, b) => a + b, 0) : 0, max = v ? Math.max(0, ...Object.values(v)) : 0; caja.classList.toggle('vista', !!v);
+    filas.forEach((f, i) => { const n = v?.[i] || 0, c = total ? Math.round(n / total * 100) : 0; f.style.setProperty('--c', c / 100); f.classList.toggle('gana', !!n && n === max); $('b', f).textContent = v ? c + ' %' : ''; if (!p.mia) f.setAttribute('aria-pressed', p.voto === i); });
+    pie.textContent = v ? (total === 1 ? _('1 voto') : _('{0} votos', total)) + '. ' + _('Nadie ve qué ha votado cada persona.') : _('Verás el resultado al votar. Nadie ve qué votas.');
+  };
+  pinta(); caja.append(...filas, pie); return {caja, pinta};
+}
 const razon = ({nombre, porque: {tipo, dato}}) => tipo === 'autor' ? _('Te interesó algo de {0}', nombre) : tipo === 'grupo' ? _('Estáis en el grupo {0}', dato) : tipo === 'oficio' ? _('Tiene que ver con lo que haces: «{0}»', dato) : tipo === 'palabra' ? _('Te interesó algo con «{0}»', dato) : _('Es de hace poco');
 const porQue = p => abrir(el('h2', {}, _('Por qué lo ves')), el('p', {}, razon(p)), el('p', {clase: 'texto'}, _('Lo elegimos con lo que haces tú: a qué dices hola, qué comentas, qué guardas, a qué te dedicas y en qué grupos estás. No cuenta cuántos holas tiene.')),
   boton(_('Menos así'), intenta(async () => { await api('PUT', 'menos/' + p.id); hoja.close(); quitar(`.pub[data-id="${p.id}"]`); nota(_('Hecho. Verás menos así')); })),
@@ -634,7 +663,7 @@ const porQue = p => abrir(el('h2', {}, _('Por qué lo ves')), el('p', {}, razon(
   boton(_('Cómo elegimos lo que ves'), comoElegimos), cerrar());
 const comoElegimos = () => abrir(el('h2', {}, _('Cómo elegimos lo que ves')), el('p', {clase: 'texto'}, _('Primero sale lo nuevo de la gente que sigues y de tus grupos, por orden de hora. Cuando se acaba, te lo decimos.')),
   el('p', {clase: 'texto'}, _('Después, si quieres, ves a gente que no sigues. Va antes lo que se parece a lo que te ha gustado, a lo que haces y a tus grupos. Si dices «Menos así», sale menos.')),
-  el('p', {clase: 'texto'}, _('En «Siguiendo» solo sale la gente que sigues.')),
+  el('p', {clase: 'texto'}, _('En «Siguiendo» solo sale la gente que sigues.') + ' ' + _('En «Amigos», solo la gente con la que os seguís los dos.')),
   boton(_('Olvidar mis «Menos así»'), intenta(async () => { await api('DELETE', 'menos'); hoja.close(); vaciar(); nota(_('Hecho')); })), cerrar());
 // La misma publicación puede estar en Inicio y abierta aparte.
 // Con la app abierta pasan las horas: fechas al día, y fuera lo que ya se ha borrado.
@@ -651,7 +680,7 @@ const tusPlanes = intenta(async () => {
   const {planes} = await api('GET', 'planes');
   abrir(el('h2', {}, _('Tus planes')), el('p', {clase: 'texto'}, planes.length ? _('Los que propones y a los que vas.') : _('Cuando propongas un plan o digas «Voy», lo verás aquí.')), el('div', {id: 'hilo'}, ...planes.map(p => el('button', {type: 'button', clase: 'cita', onclick: () => ir('una', String(p.id))}, el('b', {}, cuando(p.cita)), el('span', {}, p.texto)))), cerrar());
 });
-function igualar(p) { for (const a of document.querySelectorAll(`.pub[data-id="${p.id}"]`)) { Object.assign(a.datos, {saludada: p.saludada, guardada: p.guardada, voy: p.voy, comentarios: p.comentarios, resuelta: p.resuelta, ...(p.mia && {solo: p.solo, comentan: p.comentan, descripciones: p.descripciones})}); a.pinta(); } }
+function igualar(p) { for (const a of document.querySelectorAll(`.pub[data-id="${p.id}"]`)) { Object.assign(a.datos, {saludada: p.saludada, guardada: p.guardada, voy: p.voy, voto: p.voto, votos: p.votos, comentarios: p.comentarios, resuelta: p.resuelta, ...(p.mia && {solo: p.solo, comentan: p.comentan, descripciones: p.descripciones})}); a.pinta(); } }
 function asoma(a, t) { $('.asoma', a)?.remove(); const s = t ? el('div', {clase: 'asoma mano'}, dibujado(t)) : el('img', {clase: 'asoma', src: 'hola.svg', alt: ''}); $('.medio,.dicho', a).append(s); setTimeout(() => s.remove(), t ? 2600 : 900); }
 const saludos = intenta(async p => {
   const {personas} = await api('GET', 'holas/' + p.id), aMano = personas.filter(x => x.trazo), resto = personas.filter(x => !x.trazo);
@@ -723,7 +752,7 @@ async function traerInicio(v) {
   catch (e) { if (v === vuelta && yo) inicio.replaceChildren(vacio('corte', _('No se ha podido cargar'), el('p', {}, e.message), boton(_('Probar otra vez'), () => { inicio.replaceChildren(); cargarInicio(); }, 'lleno'))); return; }
   if (v !== vuelta) return;
   inicio.replaceChildren(); $('#nuevo').hidden = true; puestas.clear(); sitio = 0; if (vista === 'inicio') subeA(0);
-  if (!r.publicaciones.length && !r.hay && (de === 'seguidos' || sinGente)) return inicio.append(de === 'seguidos' ? vacio('gente', _('Aquí verás a quien sigas'), boton(_('Buscar personas'), () => ir('buscar'), 'lleno')) : vacio('nada', _('Todavía no hay nada'), el('p', {}, _('Sube tú lo primero.')), boton(_('Subir'), () => ir('subir'), 'lleno')));
+  if (!r.publicaciones.length && !r.hay && (de !== 'todos' || sinGente)) return inicio.append(de === 'amigos' ? vacio('gente', _('Aquí verás a tus amigos'), el('p', {}, _('Son la gente con la que os seguís los dos.')), boton(_('Buscar personas'), () => ir('buscar'), 'lleno')) : de === 'seguidos' ? vacio('gente', _('Aquí verás a quien sigas'), boton(_('Buscar personas'), () => ir('buscar'), 'lleno')) : vacio('nada', _('Todavía no hay nada'), el('p', {}, _('Sube tú lo primero.')), boton(_('Subir'), () => ir('subir'), 'lleno')));
   if (fase === 'antes') inicio.append(alDia());
   poner(r, v);
 }
@@ -738,7 +767,7 @@ const pagina = antes => fase === 'otras' ? 'descubre?fuera=' + [...puestas].slic
 let hoy = null, contesto = null, enGrupo = null, pideAyuda = false;
 const responderA = dia => { contesto = dia; ir('subir'); $('#fsubir textarea').focus(); };
 const tarjetaHoy = () => hoy && el('div', {clase: 'hoy t1'}, el('h2', {}, _('La pregunta de hoy')), el('p', {}, preguntaDe(hoy.dia)), el('div', {}, boton(_('Responder'), () => responderA(hoy.dia), 'oscuro'), !!hoy.hay && boton(_('Ver respuestas'), () => ir('pregunta', String(hoy.dia)))));
-const alDia = sigue => el('div', {clase: 'aldia'}, el('h1', {}, _('Estás al día')), el('p', {}, de === 'seguidos' || sigue ? _('Has visto todo lo nuevo de quien sigues.') : _('Has visto todo lo nuevo. Puedes dejar el móvil tranquilo.')), sigue && boton(_('Ver gente que no sigues'), e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; sigue(b); }, 'lleno otras'), tarjetaHoy());
+const alDia = sigue => el('div', {clase: 'aldia'}, el('h1', {}, _('Estás al día')), el('p', {}, de === 'amigos' ? _('Has visto todo lo nuevo de tus amigos.') : de === 'seguidos' || sigue ? _('Has visto todo lo nuevo de quien sigues.') : _('Has visto todo lo nuevo. Puedes dejar el móvil tranquilo.')), sigue && boton(_('Ver gente que no sigues'), e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; sigue(b); }, 'lleno otras'), tarjetaHoy());
 function poner(r, v) {
   const nuevas = r.publicaciones.filter(p => !puestas.has(p.id)); nuevas.forEach(p => { puestas.add(p.id); tope = Math.max(tope, p.id); });
   const antes = r.mas && r.publicaciones.length ? r.publicaciones.at(-1).id : 0, primera = fase === 'antes' && nuevas.length && !$('.ya.vistas', inicio);
@@ -787,7 +816,7 @@ async function cargarGrupo(id) {
     document.title = g.nombre;
     const entra = boton(_('Entrar en el grupo'), intenta(async () => { entra.disabled = true; try { await api('PUT', 'miembro/' + id); vaciar(); if (sigue()) cargarGrupo(id); } finally { entra.disabled = false; } }), 'lleno');
     const salir = () => { const hacer = async () => { await api('DELETE', 'miembro/' + id); vaciar(); if (g.mio) ir('buscar'); else if (sigue()) cargarGrupo(id); nota(_('Has salido del grupo')); }; confirmar(g.mio ? g.gente > 1 ? _('¿Salir? Lo llevará quien más tiempo lleva dentro.') : _('¿Salir? Como no hay nadie más, el grupo se borra.') : _('¿Salir del grupo?'), _('Salir del grupo'), hacer); };
-    cab.replaceChildren(atras, el('div', {clase: 'quien-es'}, sello(g), el('div', {}, el('h1', {}, g.nombre), el('p', {}, personasDe(g.gente)))), el('p', {}, ...rico(g.texto)),
+    cab.className = 'tapa t4'; cab.replaceChildren(atras, el('div', {clase: 'quien-es' + (g.nombre.length > 12 ? ' largo' : '')}, sello(g), el('div', {}, el('h1', {}, g.nombre), el('p', {}, personasDe(g.gente)))), el('p', {}, ...rico(g.texto)),
       el('div', {clase: 'botones'}, g.dentro ? boton(_('Publicar aquí'), () => { enGrupo = g.id; ir('subir'); $('#fsubir textarea').focus(); }, 'lleno') : g.echado ? el('p', {clase: 'texto'}, _('Quien lleva el grupo no te deja entrar.')) : entra, boton(_('Más'), () => abrir(
         !!g.dentro && boton(_('Quién está'), () => quienHay(g)), !!g.mio && boton(_('Editar el grupo'), () => fichaGrupo(g)), 
         !g.mio && boton(_('Avisar de un problema'), () => motivos(async t => { await api('POST', 'avisar-grupo/' + id, {motivo: t}); hoja.close(); vaciar(); ir('buscar'); nota(_('Gracias. Te diremos qué decidimos')); })),
@@ -809,12 +838,12 @@ async function cargarPerfil(nombre) {
   const mio = r.nombre === yo.nombre; if (mio) for (const k of ['foto', 'frase', 'oficio', 'busca', 'enlace']) yo[k] = r[k];
   const seguir = boton('', intenta(async () => {
     seguir.disabled = true;
-    try { await api(r.sigo ? 'DELETE' : 'PUT', 'seguir/' + encodeURIComponent(r.nombre)); r.sigo = !r.sigo; pinta(); pintarLado(true); if (de === 'seguidos') inicio.replaceChildren(); } finally { seguir.disabled = false; }
+    try { await api(r.sigo ? 'DELETE' : 'PUT', 'seguir/' + encodeURIComponent(r.nombre)); r.sigo = !r.sigo; pinta(); pintarLado(true); if (de !== 'todos') inicio.replaceChildren(); } finally { seguir.disabled = false; }
   }));
   const pinta = () => { seguir.textContent = r.sigo ? _('Siguiendo') : _('Seguir'); seguir.className = r.sigo ? 'borde' : 'lleno'; seguir.setAttribute('aria-pressed', r.sigo); }; pinta();
   const desbloquear = boton(_('Desbloquear'), intenta(async () => { await api('DELETE', 'bloqueo/' + encodeURIComponent(r.nombre)); vaciar(); await cargarPerfil(nombre); }), 'lleno');
   const web = r.enlace && URL.canParse?.(r.enlace) !== false && new URL(r.enlace);
-  const caja = el('div'); perfil.replaceChildren(caja); caja.append(el('header', {}, el('div', {clase: 'quien-es'}, cara(r.nombre, r.foto, 'grande'), el('div', {}, el('h1', {}, r.nombre), r.oficio && el('p', {}, r.oficio))), r.frase && el('p', {}, ...rico(r.frase)),
+  const caja = el('div'); perfil.replaceChildren(caja); caja.append(el('header', {clase: 'tapa t0'}, el('div', {clase: 'quien-es' + (r.nombre.length > 9 ? ' largo' : '')}, cara(r.nombre, r.foto, 'grande'), el('div', {}, el('h1', {}, r.nombre), r.oficio && el('p', {}, r.oficio))), r.frase && el('p', {}, ...rico(r.frase)),
     !!r.ayudado && el('p', {clase: 'ayuda hecha'}, icono('ayuda'), r.ayudado === 1 ? _('Ha ayudado a 1 persona') : _('Ha ayudado a {0} personas', r.ayudado)),
     !!(r.busca || web) && el('p', {clase: 'datos'}, !!r.busca && el('span', {}, BUSCA[r.busca]), web && fueraDe(web.href, icono('enlace'), (web.host.replace(/^www\./, '') + web.pathname).replace(/\/$/, ''))),
     el('div', {clase: 'botones'}, ...(mio ? [boton(_('Editar'), editar, 'borde'), boton(_('Cuenta'), () => ir('ajustes'))] : r.bloqueada ? [desbloquear] : [seguir, boton(_('Más'), () => abrir(
@@ -828,21 +857,22 @@ async function cargarPerfil(nombre) {
         r.silenciada = !callada;
       })), boton(_('Bloquear a {0}', r.nombre), () => bloquear(r.nombre)), cerrar()))]))));
   if (mio) pintarNovedades();
-  const rejilla = el('div', {clase: 'rejilla'}); if (r.publicaciones.length) caja.append(rejilla);
+  const rejilla = el('div', {clase: 'rejilla'}), fija = r.fijada; if (r.publicaciones.length || fija) caja.append(rejilla);
+  if (fija) { const f = ficheta(fija); f.classList.add('fija'); f.append(el('strong', {}, icono('fijar'), _('Fijada'))); rejilla.append(f); }
   const mas = s => {
-    rejilla.append(...s.publicaciones.map(ficheta));
+    rejilla.append(...s.publicaciones.filter(p => p.id !== fija?.id).map(ficheta));
     if (!s.mas) return;
     const b = boton(_('Ver más'), intenta(async () => { b.disabled = true; try { const t = await api('GET', `persona/${encodeURIComponent(nombre)}?antes=${s.publicaciones.at(-1).id}`); b.remove(); mas(t); } finally { b.disabled = false; } }), 'mas');
     caja.append(b);
   };
-  r.publicaciones.length ? mas(r) : caja.append(el('div', {clase: 'hueca'}, !r.bloqueada && dibujo('nada'), el('p', {clase: 'texto'}, r.bloqueada ? _('Has bloqueado a esta persona.') : mio ? _('Aún no has subido nada.') : _('Aún no ha subido nada.'))));
+  r.publicaciones.length ? mas(r) : !fija && caja.append(el('div', {clase: 'hueca'}, !r.bloqueada && dibujo('nada'), el('p', {clase: 'texto'}, r.bloqueada ? _('Has bloqueado a esta persona.') : mio ? _('Aún no has subido nada.') : _('Aún no ha subido nada.'))));
   subeA(0);
 }
 
 function ficheta(p) {
   const src = motor.medio(p.archivo), b = el('button', {type: 'button', clase: p.tipo === 'texto' ? `t${tonoDe(p)}` : '', onclick: () => ir('una', String(p.id))},
     p.tipo === 'texto' ? el('span', {}, p.texto) : p.tipo === 'foto' ? el('img', {src, alt: '', loading: 'lazy', decoding: 'async'}) : el('video', {src: src + '#t=0.1', preload: 'metadata', muted: true, playsInline: true, tabIndex: -1}),
-    p.tipo === 'video' ? el('small', {}, icono('ver')) : p.tipo === 'foto' && fotosDe(p).length > 1 && el('small', {}, icono('varias')));
+    p.tipo === 'video' ? el('small', {}, icono('ver')) : p.tipo === 'foto' && fotosDe(p).length > 1 && el('small', {}, icono('varias')), !!p.opciones && el('small', {}, icono('encuesta')));
   const dice = descripcionesDe(p)[0];
   b.setAttribute('aria-label', ({texto: '', foto: fotosDe(p).length > 1 ? _('{0} fotos', fotosDe(p).length) + '. ' : _('Foto') + '. ', video: _('Vídeo') + '. '})[p.tipo] + (dice || p.texto || hace(p.creada))); return b;
 }
@@ -939,7 +969,8 @@ function opciones(p) {
   const borrar = () => confirmar(_('¿Borrar esta publicación?'), _('Borrar'), async () => { await api('DELETE', 'publicacion/' + p.id); mirarPlanes(); quitar(`.pub[data-id="${p.id}"]`); nota(_('Borrada')); if (vista === 'una') ir('perfil'); });
   const delGrupo = () => confirmar(_('¿Quitar del grupo? Se queda en el perfil.'), _('Quitar'), async () => { const g = String(p.grupo); await api('DELETE', 'en-grupo/' + p.id); vaciar(); nota(_('Hecho')); if (vista === 'grupo' && persona === g) cargarGrupo(g); else if (vista === 'una') cargarUna(persona); });
   const enlace = false;
-  if (p.mia) return abrir(boton(_('Corregir el texto'), () => corregir(p)), p.tipo !== 'texto' && boton(p.tipo === 'video' ? _('Describir el vídeo') : fotosDe(p).length > 1 ? _('Describir las fotos') : _('Describir la foto'), () => describir(fotosDe(p).map((a, i) => ({src: motor.medio(a), texto: descripcionesDe(p)[i] || '', video: p.tipo === 'video'})), async ds => {
+  const fijar = intenta(async () => { const s = p.fijada; await enHoja(() => api(s ? 'DELETE' : 'PUT', 'fijar/' + p.id), () => { for (const a of document.querySelectorAll('.pub')) a.datos.fijada = 0; p.fijada = s ? 0 : 1; for (const a of document.querySelectorAll(`.pub[data-id="${p.id}"]`)) a.datos.fijada = p.fijada; nota(s ? _('Ya no está arriba en tu perfil') : _('Es lo primero que se ve en tu perfil')); }); });
+  if (p.mia) return abrir(boton(p.fijada ? _('Quitar de arriba en tu perfil') : _('Fijar arriba en tu perfil'), fijar), boton(_('Corregir el texto'), () => corregir(p)), p.tipo !== 'texto' && boton(p.tipo === 'video' ? _('Describir el vídeo') : fotosDe(p).length > 1 ? _('Describir las fotos') : _('Describir la foto'), () => describir(fotosDe(p).map((a, i) => ({src: motor.medio(a), texto: descripcionesDe(p)[i] || '', video: p.tipo === 'video'})), async ds => {
     p.descripciones = (await api('PUT', 'describir/' + p.id, {descripciones: ds})).descripciones; igualar(p); fotosNuevas(p); nota(_('Guardado'));
   })), boton(_('Quién lo ve y lo comenta'), () => quienVe(p)), !!p.grupo && boton(_('Quitar del grupo'), delGrupo), enlace, boton(_('Borrar'), borrar, 'peligro'), cerrar());
   abrir(!!p.puedo && boton(_('Escribe hola a mano'), () => aMano(p, document.querySelector(`#${PANTALLAS[vista]} .pub[data-id="${p.id}"]`))), enlace, boton(_('Avisar de un problema'), () => {
@@ -956,11 +987,14 @@ function motivos(hacer) {
 }
 const nombres = (lista, si) => lista.length ? lista.map(p => el('button', {type: 'button', onclick: () => ir('perfil', p.nombre)}, ficha(p))) : [el('p', {clase: 'texto'}, si)];
 async function buscar() {
-  const main = $('#v-buscar'), quien = yo.nombre, c = el('input', {type: 'search', maxLength: 40, 'aria-label': _('Nombre o a qué se dedica'), placeholder: _('Nombre o a qué se dedica'), autocapitalize: 'none', autocomplete: 'off', spellcheck: false});
+  const main = $('#v-buscar'), quien = yo.nombre, c = el('input', {type: 'search', maxLength: 40, 'aria-label': _('Personas, grupos o publicaciones'), placeholder: _('Personas, grupos o publicaciones'), autocapitalize: 'none', autocomplete: 'off', spellcheck: false});
   const gente = el('div', {clase: 'gente-lista', hidden: true}), mira = el('div', {}, espera('lista')); let toca, n = 0; gente.setAttribute('aria-live', 'polite');
   c.oninput = () => { clearTimeout(toca); toca = setTimeout(intenta(async () => {
-    const v = ++n, t = c.value.trim(), [r, gr] = t ? await Promise.all([api('GET', 'buscar?q=' + encodeURIComponent(t)), api('GET', 'grupos?q=' + encodeURIComponent(t))]) : []; if (v !== n) return;
-    gente.hidden = !t; mira.hidden = !!t; gente.replaceChildren(...(t ? r.personas.length || !gr.grupos.length ? nombres(r.personas, _('No hay nadie así.')) : [] : []), ...(t && gr.grupos.length ? [el('h2', {}, _('Grupos')), ...gr.grupos.slice(0, 20).map(filaGrupo)] : []));
+    const v = ++n, t = c.value.trim(), e = encodeURIComponent(t), [r, gr, pu] = t ? await Promise.all([api('GET', 'buscar?q=' + e), api('GET', 'grupos?q=' + e), api('GET', 'encuentra?q=' + e)]) : []; if (v !== n) return;
+    gente.hidden = !t; mira.hidden = !!t; if (!t) return gente.replaceChildren();
+    const halla = el('div', {clase: 'rejilla'}), mete = x => { halla.append(...x.publicaciones.map(ficheta)); if (!x.mas) return; const b = boton(_('Ver más'), intenta(async () => { b.disabled = true; try { const y = await api('GET', `encuentra?q=${e}&antes=${x.publicaciones.at(-1).id}`); b.remove(); if (v === n) mete(y); } finally { b.disabled = false; } }), 'mas borde'); gente.append(b); };
+    gente.replaceChildren(...(r.personas.length ? [el('h2', {}, _('Personas')), ...nombres(r.personas)] : []), ...(gr.grupos.length ? [el('h2', {}, _('Grupos')), ...gr.grupos.slice(0, 20).map(filaGrupo)] : []), ...(pu.publicaciones.length ? [el('h2', {}, _('Publicaciones')), halla] : []));
+    if (pu.publicaciones.length) mete(pu); else if (!gente.children.length) gente.append(el('p', {clase: 'texto'}, _('No hay nada con «{0}».', t)));
   }), 250); };
   main.replaceChildren(el('h1', {}, _('Buscar')), el('label', {clase: 'lupa'}, icono('buscar'), c), gente, mira);
   if (matchMedia('(pointer: fine)').matches) c.focus({preventScroll: true});
@@ -980,12 +1014,17 @@ async function buscar() {
 const ancha = matchMedia('(min-width: 1240px)');
 async function pintarLado(otra) {
   const l = $('#lado'), quien = yo?.nombre; if (!quien || !ancha.matches || l.children.length && !otra) return;
-  const {personas} = await api('GET', 'sugerencias').catch(() => ({personas: []})); if (yo?.nombre !== quien) return;
-  l.replaceChildren(...(personas.length ? [el('h2', {}, _('Han subido algo hace poco')), ...nombres(personas.slice(0, 5))] : []), '');
+  const [{personas}, {grupos}] = await Promise.all([api('GET', 'sugerencias').catch(() => ({personas: []})), api('GET', 'grupos').catch(() => ({grupos: []}))]); if (yo?.nombre !== quien) return;
+  const dia = Math.floor(Date.now() / 864e5), mios = grupos.filter(g => g.dentro).slice(0, 3);
+  l.replaceChildren(el('div', {clase: 'hoy t0'}, el('h2', {}, _('La pregunta de hoy')), el('p', {}, preguntaDe(dia)), el('div', {}, boton(_('Responder'), () => responderA(dia), 'oscuro'), boton(_('Ver respuestas'), () => ir('pregunta', String(dia))))),
+    ...(personas.length ? [el('h2', {}, _('Gente que no sigues')), ...personas.slice(0, 4).map(p => {
+      const b = boton(_('Seguir'), intenta(async () => { b.disabled = true; try { const s = b.getAttribute('aria-pressed') === 'true'; await api(s ? 'DELETE' : 'PUT', 'seguir/' + encodeURIComponent(p.nombre)); b.setAttribute('aria-pressed', !s); b.textContent = s ? _('Seguir') : _('Siguiendo'); } finally { b.disabled = false; } }), 'borde');
+      b.setAttribute('aria-label', _('Seguir a {0}', p.nombre)); b.setAttribute('aria-pressed', false); return el('div', {clase: 'alguien'}, el('button', {type: 'button', clase: 'quien', onclick: () => ir('perfil', p.nombre)}, ficha(p)), b);
+    })] : []), ...(mios.length ? [el('h2', {}, _('Tus grupos')), ...mios.map(filaGrupo)] : []), '');
 }
 ancha.addEventListener('change', () => pintarLado());
 
-document.querySelectorAll('#arriba [data-de]').forEach(b => b.onclick = () => { de = b.dataset.de; cargarInicio().catch(e => nota(e.message)); inicio.focus({preventScroll: true}); });
+document.querySelectorAll('#arriba [data-de]').forEach(b => b.onclick = () => { de = b.dataset.de; try { localStorage.setItem('pestana', de); } catch {} cargarInicio().catch(e => nota(e.message)); inicio.focus({preventScroll: true}); });
 async function novedades() {
   const main = $('#v-novedades'), quien = yo.nombre; main.replaceChildren(el('h1', {}, _('Novedades')), espera('lista'));
   let r; try { r = await api('GET', 'novedades'); } catch (e) { if (yo?.nombre === quien) main.replaceChildren(vacio('corte', _('No se ha podido cargar'), el('p', {}, e.message), boton(_('Probar otra vez'), novedades, 'lleno'))); return; }
@@ -1168,7 +1207,7 @@ function porque(p, decision) {
 async function revisar() {
   const {avisos} = await api('GET', 'avisos'), hilo = el('div', {id: 'hilo'});
   for (const p of avisos) {
-    const src = motor.medio(p.archivo), d = el('div', {}, el('p', {}, el('b', {}, p.nombre), `, ${_({comentario: 'comentario', persona: 'perfil', trazo: 'dibujo', grupo: 'grupo'}[p.cosa] || 'publicación')}. ${_('Avisos')}: ${p.total}. ${p.motivos.split(', ').map(m => _(m)).join(', ')}`), el('p', {}, p.texto, !!p.editada && el('small', {clase: 'texto'}, ' ' + _('Editada'))), p.antes && el('p', {}, el('b', {}, _('Cuando avisaron decía:') + ' '), p.antes),
+    const src = motor.medio(p.archivo), d = el('div', {}, el('p', {}, el('b', {}, p.nombre), `, ${_({comentario: 'comentario', persona: 'perfil', trazo: 'dibujo', grupo: 'grupo'}[p.cosa] || 'publicación')}. ${_('Avisos')}: ${p.total}. ${p.motivos.split(', ').map(m => _(m)).join(', ')}`), el('p', {}, p.texto, !!p.editada && el('small', {clase: 'texto'}, ' ' + _('Editada'))), p.opciones && el('p', {}, el('b', {}, _('Respuestas') + ': '), JSON.parse(p.opciones).join(' / ')), p.antes && el('p', {}, el('b', {}, _('Cuando avisaron decía:') + ' '), p.antes),
       descripcionesDe(p).some(Boolean) && el('p', {}, el('b', {}, _('Descripción:') + ' '), descripcionesDe(p).filter(Boolean).join(' / ')),
       !!p.descripciones_antes?.length && el('p', {}, el('b', {}, _('Cuando avisaron la descripción decía:') + ' '), p.descripciones_antes.join(' / ')),
       p.trazo && el('div', {clase: 'lamina t1'}, dibujado(p.trazo, true)), p.tipo !== 'texto' && el('div', {clase: 'medio'}, ...(p.tipo === 'foto' ? imagenes(p, _('Foto avisada')) : video(src, '', false))),
@@ -1182,7 +1221,7 @@ async function revisar() {
 
 /* Subir */
 // Lo que se deja a medias se queda en este móvil hasta publicarlo o salir de la cuenta.
-const borrador = t => { try { t ? localStorage.setItem('borrador', JSON.stringify({de: yo.nombre, t, dia: contesto, grupo: enGrupo, ayuda: pideAyuda, dura: $('#fsubir').dura.value, cita: $('#plan').hidden ? '' : $('#fsubir').cita.value, ven: $('#fsubir').ven.value, comentan: $('#fsubir').comentan.value})) : localStorage.removeItem('borrador'); } catch {} };
+const borrador = t => { try { t ? localStorage.setItem('borrador', JSON.stringify({de: yo.nombre, t, dia: contesto, grupo: enGrupo, ayuda: pideAyuda, opciones: $('#encuesta').hidden ? null : opcionesPuestas(), dura: $('#fsubir').dura.value, cita: $('#plan').hidden ? '' : $('#fsubir').cita.value, ven: $('#fsubir').ven.value, comentan: $('#fsubir').comentan.value})) : localStorage.removeItem('borrador'); } catch {} };
 const pendiente = () => { try { const b = JSON.parse(localStorage.getItem('borrador')); return b?.de === yo.nombre ? b : null; } catch { return null; } };
 // También se guarda para quién era: algo pensado para poca gente no puede volver como «Todos».
 const DURA = [_('Siempre'), _('Una semana'), _('Un día')], DIAS = [0, 7, 1];
@@ -1190,9 +1229,21 @@ for (const [n, dice, o] of [['ven', _('Lo ven'), VEN], ['comentan', _('Comentan'
 // Un plan es una publicación con día y hora. De entrada, solo para la gente que sigues.
 const local = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 function planear(si, valor) {
-  const f = $('#fsubir'); $('#plan').hidden = !si; if (si || contesto != null) ayuda(false); $('#planear').hidden = si || contesto != null; $('#ayudar').hidden = si || contesto != null; f.dura.closest('label').hidden = si; f.cita.required = si;
+  const f = $('#fsubir'); $('#plan').hidden = !si; if (si || contesto != null) ayuda(false); if (si || contesto != null) encuestar(false); extras(); if (!$('#encuesta').hidden) return void (f.cita.value = ''); f.dura.closest('label').hidden = si; f.cita.required = si;
   f.texto.placeholder = si ? _('Qué plan es y dónde') : contesto == null ? preguntaDe(Math.floor(Date.now() / 864e5)) : _('Escribe algo'); if (!si) return void (f.cita.value = '');
   f.cita.min = local(Date.now()); f.cita.max = local(Date.now() + 366 * 864e5); if (valor) f.cita.value = valor; else { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0); f.cita.value = local(+d); f.ven.value = 1; }
+}
+// Plan, ayuda y encuesta: una cosa cada vez.
+function extras() { const lleno = contesto != null || !$('#plan').hidden || !$('#encuesta').hidden; for (const x of ['planear', 'ayudar', 'encuestar']) if ($('#' + x)) $('#' + x).hidden = lleno; }
+const opcionesPuestas = () => [...document.querySelectorAll('#encuesta input')].map(i => i.value.trim());
+function encuestar(si, valores = ['', '']) {
+  const c = $('#encuesta'), estaba = !c.hidden; c.hidden = !si; if (si) { ayuda(false); if (!$('#plan').hidden) planear(false); } else if (!estaba) return;
+  $('#fsubir').texto.placeholder = si ? _('¿Qué quieres preguntar?') : contesto == null ? preguntaDe(Math.floor(Date.now() / 864e5)) : _('Escribe algo');
+  const guarda = () => borrador($('#fsubir').texto.value), pinta = v => {
+    const mas = boton(_('Añadir otra'), () => { pinta([...opcionesPuestas(), '']); [...c.querySelectorAll('input')].at(-1).focus(); }, 'borde'); mas.hidden = v.length >= 4;
+    c.replaceChildren(el('div', {clase: 'fila'}, el('b', {}, _('Respuestas')), botonIcono('cerrar', _('Quitar la encuesta'), () => { encuestar(false); guarda(); $('#encuestar').focus(); })),
+      ...v.map((x, i) => { const n = el('input', {value: x, maxLength: 40, autocomplete: 'off', 'aria-label': _('Respuesta {0}', i + 1), placeholder: _('Respuesta {0}', i + 1), oninput: guarda}); return el('div', {clase: 'fila'}, n, v.length > 2 && botonIcono('cerrar', _('Quitar la respuesta {0}', i + 1), () => { pinta(opcionesPuestas().filter((z, j) => j !== i)); guarda(); })); }), mas);
+  }; if (si) pinta(valores); else c.replaceChildren(); extras();
 }
 // Dónde sale: para todos o en uno de tus grupos.
 const donde = elegir(_('Dónde'), 0, []); donde.hidden = true; $('select', donde).name = 'grupo'; $('#quien').prepend(donde);
@@ -1206,16 +1257,16 @@ async function traerGrupos() {
 // Pedir ayuda: quien pregunta marca qué respuesta le ha servido.
 function ayuda(si) { pideAyuda = si; const b = $('#ayudar'); if (!b) return; b.setAttribute('aria-pressed', si); $('#fsubir').texto.placeholder = si ? _('¿Qué necesitas?') : contesto == null ? preguntaDe(Math.floor(Date.now() / 864e5)) : _('Escribe algo'); }
 $('#quien').append(el('button', {type: 'button', id: 'ayudar', 'aria-pressed': 'false', onclick: () => { ayuda(!pideAyuda); borrador($('#fsubir').texto.value); }}, icono('ayuda'), el('span', {}, el('b', {}, _('Pedir ayuda')), el('small', {}, _('Podrás marcar la respuesta que te sirva')))));
-$('#quien').append(el('button', {type: 'button', id: 'planear', onclick: () => { planear(true); borrador($('#fsubir').texto.value); $('#fsubir').cita.focus(); }}, icono('plan'), _('Proponer un plan')),
+$('#quien').append(el('button', {type: 'button', id: 'encuestar', onclick: () => { encuestar(true); borrador($('#fsubir').texto.value); $('#encuesta input').focus(); }}, icono('encuesta'), _('Hacer una encuesta')), el('button', {type: 'button', id: 'planear', onclick: () => { planear(true); borrador($('#fsubir').texto.value); $('#fsubir').cita.focus(); }}, icono('plan'), _('Proponer un plan')),
   el('div', {id: 'plan', hidden: true}, el('div', {clase: 'elige'}, el('label', {}, el('span', {}, _('Cuándo')), el('input', {type: 'datetime-local', name: 'cita', onchange: () => borrador($('#fsubir').texto.value)})), botonIcono('cerrar', _('Quitar el plan'), () => { planear(false); borrador($('#fsubir').texto.value); $('#planear').focus(); })), el('p', {clase: 'texto'}, _('Queda en un sitio con gente y no escribas tu dirección si lo ven todos. Se borra doce horas después.'))));
 $('#fsubir').texto.oninput = e => { borrador(e.target.value); vestir(); };
 // Un texto se escribe ya como se va a ver.
 let color = 1;
 function vestir() {
-  const f = $('#fsubir'), n = [...f.texto.value].length; f.className = elegido ? '' : `pintado t${color}` + (n > 280 ? ' largo' : n > 90 ? ' medio-largo' : '');
-  $('#colores').hidden = !!elegido; document.querySelectorAll('#colores button').forEach((b, i) => b.setAttribute('aria-pressed', 1 - i === color));
+  const f = $('#fsubir'), n = [...f.texto.value].length; $('.lienzo', f).className = 'lienzo t' + (elegido ? 1 : color); f.className = elegido ? '' : 'pintado' + (n > 280 ? ' largo' : n > 90 ? ' medio-largo' : '');
+  $('#colores').hidden = !!elegido; document.querySelectorAll('#colores button').forEach((b, i) => b.setAttribute('aria-pressed', Number(b.dataset.tono) === color));
 }
-$('#colores').append(...[[1, _('Gris')], [0, _('Rosa')]].map(([i, t]) => { const b = boton('', () => { color = i; vestir(); }, 't' + i); b.setAttribute('aria-label', t); return b; }));
+$('#colores').append(...[[1, _('Gris')], [0, _('Rosa')], [4, _('Negro')]].map(([i, t]) => { const b = boton('', () => { color = i; vestir(); }, 't' + i); b.setAttribute('aria-label', t); b.dataset.tono = i; return b; }));
 // Una idea distinta cada día, para no empezar con la hoja en blanco.
 const IDEAS = [_('¿Qué ves desde donde estás?'), _('Algo que te haya hecho gracia hoy'), _('¿Qué has comido?'), _('Lo más viejo que tienes cerca'), _('Algo que has aprendido esta semana'), _('Un sitio al que volverías'), _('Lo que estás escuchando'), _('Algo que se te da mal'), _('El mejor rato de hoy'), _('Una cosa que has arreglado'), _('¿Con quién te has cruzado hoy?'), _('Algo que casi nadie sabe de tu barrio'), _('Lo que llevas en los bolsillos'), _('Una pregunta que te ronda')], preguntaDe = dia => IDEAS[dia % IDEAS.length];
 function pintarPregunta() {
@@ -1284,19 +1335,21 @@ $('#fsubir').onsubmit = e => {
   e.preventDefault();
   const f = e.target, b = $('.lleno', f), err = $('.error', f), texto = f.texto.value.trim();
   if (!texto && !elegido) return void (err.textContent = _('Escribe algo o elige una foto o un vídeo.'));
-  const quien = yo.nombre, fotos = elegido?.fotos, mini = [...document.querySelectorAll('#previa button, #quien select, #quien input, #quien button')], dice = (fotos || (elegido ? [elegido] : [])).map(f => f.dice || '');
+  const respuestas = $('#encuesta').hidden ? null : opcionesPuestas();
+  if (respuestas && !texto) return void (err.textContent = _('Escribe qué quieres preguntar.')); if (respuestas?.some(r => !r)) return void (err.textContent = _('Rellena todas las respuestas o quita la que sobre.'));
+  const quien = yo.nombre, fotos = elegido?.fotos, mini = [...document.querySelectorAll('#previa button, #quien select, #quien input, #quien button, #encuesta input, #encuesta button')], dice = (fotos || (elegido ? [elegido] : [])).map(f => f.dice || '');
   err.textContent = ''; b.disabled = $('#elegir').disabled = true; mini.forEach(m => m.disabled = true); b.textContent = _('Subiendo');
   const x = new motor.Envio();
   x.open('POST', '/api/publicar'); x.setRequestHeader('X-App', '1'); x.setRequestHeader('X-Tipo', elegido?.tipo || 'texto'); x.setRequestHeader('X-Texto', encodeURIComponent(texto));
   if (!elegido) x.setRequestHeader('X-Tono', color); if (fotos?.length > 1) x.setRequestHeader('X-Partes', fotos.map(f => f.datos.size).join());
-  if (contesto != null) x.setRequestHeader('X-Pregunta', contesto); const era = contesto; x.setRequestHeader('X-Dura', DIAS[f.dura.value]); if (!$('#plan').hidden) x.setRequestHeader('X-Cita', +new Date(f.cita.value)); x.setRequestHeader('X-Ven', enGrupo ? 0 : f.ven.value); if (enGrupo) x.setRequestHeader('X-Grupo', enGrupo); if (pideAyuda) x.setRequestHeader('X-Duda', 1); const enEl = enGrupo; x.setRequestHeader('X-Comentan', f.comentan.value);
+  if (contesto != null) x.setRequestHeader('X-Pregunta', contesto); const era = contesto; x.setRequestHeader('X-Dura', DIAS[f.dura.value]); if (!$('#plan').hidden) x.setRequestHeader('X-Cita', +new Date(f.cita.value)); x.setRequestHeader('X-Ven', enGrupo ? 0 : f.ven.value); if (enGrupo) x.setRequestHeader('X-Grupo', enGrupo); if (pideAyuda) x.setRequestHeader('X-Duda', 1); if (respuestas) x.setRequestHeader('X-Opciones', encodeURIComponent(JSON.stringify(respuestas))); const enEl = enGrupo; x.setRequestHeader('X-Comentan', f.comentan.value);
   x.upload.onprogress = p => { if (p.lengthComputable && p.total > 1048576) b.textContent = Math.round(p.loaded / p.total * 100) + ' %'; };
   x.onloadend = async () => {
     let falta = false;
     if (x.status === 200 && dice.some(Boolean) && yo?.nombre === quien) try { await api('PUT', 'describir/' + JSON.parse(x.responseText).id, {descripciones: dice}); } catch { falta = true; }
     b.disabled = $('#elegir').disabled = false; mini.forEach(m => m.disabled = false); b.textContent = _('Publicar');
     if (yo?.nombre !== quien) return;
-    if (x.status === 200) { f.reset(); borrador(''); quitarArchivo(); contesto = null; enGrupo = null; ayuda(false); planear(false); mirarPlanes(); inicio.replaceChildren(); if (enEl) ir('grupo', String(enEl)); else if (era != null) ir('pregunta', String(era)); else ir('inicio'); return nota(falta ? _('Publicado, pero sin la descripción. Añádela en «Más»') : _('Publicado')); }
+    if (x.status === 200) { f.reset(); borrador(''); quitarArchivo(); contesto = null; enGrupo = null; ayuda(false); encuestar(false); planear(false); mirarPlanes(); inicio.replaceChildren(); if (enEl) ir('grupo', String(enEl)); else if (era != null) ir('pregunta', String(era)); else ir('inicio'); return nota(falta ? _('Publicado, pero sin la descripción. Añádela en «Más»') : _('Publicado')); }
     if (x.status === 401) return fuera();
     let m; try { m = JSON.parse(x.responseText).error; } catch {}
     err.textContent = _s(m) || _('No se ha podido subir. Prueba otra vez.');
@@ -1328,7 +1381,7 @@ function ir(v, nombre = null, historia = 'nueva') {
   document.querySelectorAll('nav button').forEach(b => b.dataset.ir === (v === 'ajustes' ? 'perfil' : v) && mio ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.title = v === 'perfil' ? nombre || yo.nombre : {subir: _('Subir'), buscar: _('Buscar'), novedades: _('Novedades'), ajustes: _('Cuenta'), una: _('Publicación'), grupo: _('Grupo'), pregunta: v === 'pregunta' && preguntaDe(nombre)}[v] || 'Hola';
   if (v === 'inicio') { if (repetida || !inicio.children.length) cargarInicio().catch(e => nota(e.message)); else { subeA(sitio); refrescar().catch(() => {}); } inicio.focus({preventScroll: true}); }
-  if (v === 'subir' && !$('#fsubir').texto.value) { const b = pendiente(), f = $('#fsubir'); if (b) { if (contesto == null && b.dia >= Math.floor(Date.now() / 864e5) - 1) contesto = b.dia; f.texto.value = b.t; f.ven.value = b.ven || 0; f.comentan.value = b.comentan || 0; f.dura.value = b.dura || 0; enGrupo ??= b.grupo || null; ayuda(!!b.ayuda && contesto == null); planear(!!b.cita && contesto == null, b.cita); } }
+  if (v === 'subir' && !$('#fsubir').texto.value) { const b = pendiente(), f = $('#fsubir'); if (b) { if (contesto == null && b.dia >= Math.floor(Date.now() / 864e5) - 1) contesto = b.dia; f.texto.value = b.t; f.ven.value = b.ven || 0; f.comentan.value = b.comentan || 0; f.dura.value = b.dura || 0; enGrupo ??= b.grupo || null; ayuda(!!b.ayuda && contesto == null); planear(!!b.cita && contesto == null, b.cita); if (b.opciones?.length > 1 && contesto == null) encuestar(true, b.opciones.slice(0, 4)); } }
   if (v === 'subir') { vestir(); traerGrupos(); }
   if (v === 'buscar') { if (historia === 'vuelta' && $('#v-buscar').children.length) subeA(altos.buscar || 0); else buscar(); }
   if (v === 'novedades') novedades();
@@ -1346,6 +1399,7 @@ let sitio = 0;
 // Se mueve la página entera, como en cualquier web. La app recuerda dónde estabas en cada pantalla.
 history.scrollRestoration = 'manual';
 addEventListener('scroll', () => { if (vista === 'inicio' && inicio.clientHeight) sitio = scrollY; }, {passive: true});
+$('#escribe').onclick = () => { ir('subir'); $('#fsubir textarea').focus(); };
 $('#nuevo').onclick = () => { cargarInicio().catch(e => nota(e.message)); inicio.focus({preventScroll: true}); };
 document.querySelectorAll('nav [data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir));
 const suave = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';

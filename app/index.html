@@ -16,13 +16,12 @@
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="manifest" href="hola.webmanifest">
-<link rel="stylesheet" href="estilo.css?v=3e600929">
+<link rel="stylesheet" href="estilo.css?v=3bb6edc5">
 </head>
 <body>
 <main id="acceso" hidden>
-  <div id="cartel" aria-hidden="true"><img src="hola.svg" alt=""></div>
+  <div id="cartel"><img src="hola.svg" alt="Hola"><h1 class="lema"><span>No eres un producto</span> <span>Eres parte</span></h1></div>
   <section id="bienvenida">
-    <h1><img src="hola.svg" alt="Hola"></h1>
     <div>
       <p>Fotos, vídeos y cosas que cuenta la gente.</p>
       <p class="distinta">Primero, la gente que sigues. Después, si quieres, gente nueva que te puede gustar.</p>
@@ -34,7 +33,7 @@
   </section>
   <section id="alta" hidden></section>
   <form id="facceso" hidden>
-    <h1>Entrar</h1>
+    <h1 class="grande">Entrar</h1>
     <label>Nombre<input name="nombre" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" required></label>
     <label id="lcodigo" hidden>Código de recuperación<input name="codigo" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="60"></label>
     <label><span id="tclave">Contraseña</span><input name="clave" type="password" autocomplete="current-password" maxlength="200" required></label>
@@ -56,11 +55,12 @@
     <button data-ir="perfil" aria-label="Tú" title="Tú"></button>
   </nav>
   <main id="inicio">
-    <div id="arriba"><img class="logo" src="hola.svg" alt=""><button data-de="todos">Todos</button><button data-de="seguidos">Siguiendo</button></div>
+    <div id="arriba"><img class="logo" src="hola.svg" alt=""><div><button data-de="todos">Todos</button><button data-de="seguidos">Siguiendo</button><button data-de="amigos">Amigos</button></div></div>
+    <button type="button" id="escribe"><span class="quien"></span><span>Escribe algo</span></button>
     <button type="button" id="cerca" hidden></button>
     <button type="button" id="nuevo" hidden>Ver lo nuevo</button>
     <div id="lista" tabindex="-1" aria-label="Publicaciones" role="region"></div>
-    <aside id="lado" aria-label="Personas"></aside>
+    <aside id="lado" aria-label="Más cosas"></aside>
   </main>
   <main id="subir" hidden>
     <form id="fsubir">
@@ -71,6 +71,7 @@
       <div id="previa"></div>
       <div id="colores" role="group" aria-label="Color"></div>
       </div>
+      <div id="encuesta" hidden></div>
       <div id="quien"></div>
       <input id="archivo" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple class="oculto" tabindex="-1" aria-label="Fotos o vídeo">
       <p class="error" role="alert"></p>
@@ -85,6 +86,6 @@
 <dialog id="hoja"></dialog>
 <p id="suelta" aria-hidden="true">Suelta aquí la foto o el vídeo</p>
 <p id="nota" role="status" popover="manual"></p>
-<script src="idioma.js?v=b6cff2c4"></script>
+<script src="idioma.js?v=098e8a1c"></script>
 </body>
 </html>
