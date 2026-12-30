@@ -562,7 +562,7 @@ document.addEventListener('error', e => e.target.closest?.('.medio')?.classList.
 function ajustar(e, w, h) {
   const m = e.closest('.medio'), entre = (a, x, b) => Math.min(b, Math.max(a, x)); if (!m || !w || !h) return;
   const tira = $('.tira', m), una = tira ? $('img', tira) : e;
-  if (e === una) m.style.setProperty('--r', (tira ? entre(.8, w / h, 1.6) : entre(.5, w / h, 2.4)).toFixed(3));
+  if (e === una) for (const x of [m, m.closest('.pub')]) x?.style.setProperty('--r', (tira ? entre(.8, w / h, 1.6) : entre(.5, w / h, 2.4)).toFixed(3));
   const encaja = x => { const a = x.naturalWidth || x.videoWidth, b = x.naturalHeight || x.videoHeight, r = a / b / parseFloat(m.style.getPropertyValue('--r') || 1); if (b) x.classList.toggle('llena', r > .85 && r < 1.18); };
   tira ? tira.querySelectorAll('img').forEach(encaja) : encaja(e); m.classList.add('lista');
 }
@@ -675,10 +675,10 @@ function flechas(p) {
 }
 // Arriba del todo en Inicio, el que va primero.
 function tarjetaDia(d) {
-  const p = d.publicaciones[0], mio = d.mio == null && boton(p ? _('Escribir el mío') : _('Decir el primero'), () => escribirDia(d.dia), 'oscuro');
-  return el('section', {clase: 'deldia t4'}, el('h2', {}, _('El hola del día')),
+  const p = d.publicaciones[0], mio = d.mio == null && (p ? botonIcono('subir', _('Escribir el mío'), escribirDia, 'oscuro') : boton(_('Decir el primero'), escribirDia, 'oscuro'));
+  return el('section', {clase: 'deldia t4'}, el('div', {clase: 'fila-dia'}, el('h2', {}, p ? el('button', {type: 'button', title: _('Ver todos'), onclick: () => ir('dia', String(d.dia))}, _('El hola del día'), icono('seguir')) : _('El hola del día')), !!p && mio),
     ...(p ? [el('button', {type: 'button', clase: 'va-primero' + ([...p.texto].length > 90 ? ' largo' : ''), onclick: () => ir('una', p.id)}, p.texto), el('div', {clase: 'quien-va'}, el('button', {type: 'button', onclick: () => ir('perfil', p.nombre)}, cara(p.nombre, p.cara), p.nombre), flechas(p))] : [el('p', {}, _('Hoy todavía no lo ha dicho nadie.'))]),
-    el('div', {clase: 'fila-dia'}, mio, !!p && boton(_('Ver todos'), () => ir('dia', String(d.dia)))));
+    !p && mio);
 }
 let aMedias = '';
 function escribirDia() {
@@ -1068,13 +1068,13 @@ async function buscar() {
   const falla = e => { if (yo?.nombre === quien) mira.replaceChildren(vacio('corte', _('No se ha podido cargar'), el('p', {}, e.message), boton(_('Probar otra vez'), buscar, 'lleno'))); };
   try {
     const [s, r, {grupos}] = await Promise.all([api('GET', 'sugerencias'), traer('inicio?de=todos'), api('GET', 'grupos')]); if (yo?.nombre !== quien) return;
-    const rejilla = el('div', {clase: 'rejilla'}), mas = x => {
+    const rejilla = el('div', {clase: 'rejilla mosaico'}), mas = x => {
       rejilla.append(...x.publicaciones.map(ficheta)); if (!x.mas) return;
       const b = boton(_('Ver más'), intenta(async () => { b.disabled = true; try { const y = await traer('inicio?de=todos&antes=' + x.publicaciones.at(-1).id); b.remove(); mas(y); } finally { b.disabled = false; } }), 'mas borde'); mira.append(b);
     };
     const lista = el('div', {clase: 'gente-lista grupos'}, ...grupos.slice(0, 4).map(filaGrupo)); if (!grupos.length) lista.append(el('p', {clase: 'texto'}, _('Un grupo junta a la gente a la que le interesa lo mismo. Todavía no hay ninguno.')));
     if (grupos.length > 4) { const b = boton(_('Ver todos los grupos'), () => { b.replaceWith(...grupos.slice(4).map(filaGrupo)); lista.children[4].focus(); }, 'entero-g'); lista.append(b); }
-    mira.replaceChildren(el('div', {clase: 'cab-grupos'}, el('h2', {}, _('Grupos')), boton(_('Crear un grupo'), () => fichaGrupo())), lista, ...(s.personas.length ? [el('h2', {}, _('Han subido algo hace poco')), el('div', {clase: 'caras'}, ...s.personas.map(p => el('button', {type: 'button', onclick: () => ir('perfil', p.nombre)}, cara(p.nombre, p.foto), el('span', {}, p.nombre))))] : []), ...(r.publicaciones.length ? [el('h2', {}, _('Lo último')), rejilla] : [vacio('nada', _('Todavía no hay nada'), boton(_('Subir'), () => ir('subir'), 'lleno'))])); mas(r);
+    mira.replaceChildren(...(s.personas.length ? [el('h2', {clase: 'oculto'}, _('Han subido algo hace poco')), el('div', {clase: 'caras'}, ...s.personas.map(p => el('button', {type: 'button', onclick: () => ir('perfil', p.nombre)}, cara(p.nombre, p.foto), el('span', {}, p.nombre))))] : []), el('div', {clase: 'cab-grupos'}, el('h2', {}, _('Grupos')), boton(_('Crear un grupo'), () => fichaGrupo())), lista, ...(r.publicaciones.length ? [el('h2', {clase: 'oculto'}, _('Lo último')), rejilla] : [vacio('nada', _('Todavía no hay nada'), boton(_('Subir'), () => ir('subir'), 'lleno'))])); mas(r); rejilla.querySelector('button:has(img,video)')?.classList.add('primera');
   } catch (e) { falla(e); }
 }
 // En pantallas anchas, al lado del feed.
@@ -1092,6 +1092,7 @@ async function pintarLado(otra) {
 ancha.addEventListener('change', () => pintarLado());
 
 document.querySelectorAll('#arriba [data-de]').forEach(b => b.onclick = () => { de = b.dataset.de; try { localStorage.setItem('pestana', de); } catch {} cargarInicio().catch(e => nota(e.message)); inicio.focus({preventScroll: true}); });
+const SIGNOS = {hola: 'hola', comentario: 'comentar', menciona: 'comentar', publica: 'foto', voy: 'plan', cambia: 'plan', cancela: 'plan', sirve: 'ayuda'};
 async function novedades() {
   const main = $('#v-novedades'), quien = yo.nombre; main.replaceChildren(el('h1', {}, _('Novedades')), espera('lista'));
   let r; try { r = await api('GET', 'novedades'); } catch (e) { if (yo?.nombre === quien) main.replaceChildren(vacio('corte', _('No se ha podido cargar'), el('p', {}, e.message), boton(_('Probar otra vez'), novedades, 'lleno'))); return; }
@@ -1103,7 +1104,7 @@ async function novedades() {
       : n.privado ? '{0} te ha escrito solo a ti: {1}' : n.respuesta ? '{0} te ha respondido: {1}' : '{0} ha comentado: {1}';
     const que = n.tipo === 'cancela' ? [_('Se ha quitado un plan al que ibas: {0}', cuando(Number(n.texto)))] : n.tipo === 'quitada' ? [_('Tu publicación ya no está en el grupo {0}. Sigue en tu perfil.', n.texto)] : n.tipo === 'fuera' ? [_('Ya no estás en el grupo {0}.', n.texto)] : n.tipo === 'hereda' ? [_('Ahora llevas tú el grupo {0}.', n.texto)] : n.nombre && n.tipo !== 'decision' ? _n(frase, el('b', {}, n.nombre), n.tipo === 'comentario' ? n.texto : otros) : [_s(n.texto)];
     const ver = n.tipo === 'sigue' ? () => ir('perfil', n.nombre) : n.publicacion ? () => { hablar = n.tipo === 'comentario' || n.tipo === 'sirve'; ir('una', String(n.publicacion)); } : null;
-    return el(ver ? 'button' : 'div', {clase: 'nov' + (n.vista ? '' : ' sinver'), ...(ver && {type: 'button', onclick: ver})}, n.nombre ? cara(n.nombre, n.foto) : cara('hola', null), el('span', {}, ...que), n.trazo && el('span', {clase: 'mini-mano t1'}, dibujado(n.trazo)), el('small', {}, hace(n.creada)));
+    return el(ver ? 'button' : 'div', {clase: 'nov' + (n.vista ? '' : ' sinver'), ...(ver && {type: 'button', onclick: ver})}, el('span', {clase: 'con-signo'}, n.nombre ? cara(n.nombre, n.foto) : cara('hola', null), el('span', {clase: 'signo'}, icono(SIGNOS[n.tipo] || 'gente'))), el('span', {}, ...que), n.trazo && el('span', {clase: 'mini-mano t1'}, dibujado(n.trazo)), el('small', {}, hace(n.creada)));
   }), nuevas = filas.filter((f, i) => !r.novedades[i].vista), antes = filas.filter((f, i) => r.novedades[i].vista);
   main.replaceChildren(el('h1', {}, _('Novedades')), ...(filas.length ? [nuevas.length && el('h2', {}, _('Nuevas')), ...nuevas, nuevas.length && antes.length && el('h2', {}, _('Anteriores')), ...antes].filter(Boolean) : [vacio('gente', _('Nada por ahora'), el('p', {}, _('Aquí verás quién te saluda, te comenta o te sigue.')))]));
 }
