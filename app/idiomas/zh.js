@@ -593,6 +593,25 @@ TEXTOS = {
  "No eres un producto": "你不是产品",
  "Eres parte": "你是其中一员",
  "Amigos": "朋友",
- "Más cosas": "更多"
+ "Más cosas": "更多",
+ "El hola del día": "今日 Hola",
+ "Que suba": "往上顶",
+ "Que baje": "往下压",
+ "Puntos: {0}": "得分：{0}",
+ "Escribir el mío": "写我的",
+ "Decir el primero": "来说第一个",
+ "Hoy todavía no lo ha dicho nadie.": "今天还没有人说。",
+ "Ver todos": "查看全部",
+ "Lo que le dirías hoy a todo el mundo": "今天你想对所有人说什么",
+ "Uno por persona. El que más gusta sale el primero, y mañana se empieza de cero.": "每人一条。最受欢迎的排第一，明天重新开始。",
+ "Quedan {0}.": "还剩 {0}。",
+ "Los que más gustan": "最受欢迎",
+ "Los últimos": "最新",
+ "Ese día no escribió nadie.": "那天没有人写。",
+ "Ver el día anterior": "查看前一天",
+ "El hola del día va aparte: mandan las flechas y, si están igualados, cuánta gente lo comenta.": "今日 Hola 单独排序：由箭头决定，持平时看有多少人评论。",
+ "Hoy ya has dicho el tuyo. Mañana puedes decir otro.": "你今天已经说过了，明天可以再说一条。",
+ "Ese día ya ha acabado.": "那一天已经结束了。",
+ "Ya lo han votado, así que no se puede cambiar. Puedes borrarlo.": "已经有人投票，不能再修改，但可以删除。"
 };
-Object.assign(TEXTOS, {"Le compré una cama. Prefiere la ventana.":"给它买了张床。它更喜欢窗台。","Hoy me ha saludado un señor por la calle. Le he dicho hola. No nos conocíamos. Muy bien los dos.":"今天街上有位先生跟我打招呼。我也说了声你好。我们并不认识。两个人都很棒。","Se llama Pipa, tiene diez semanas y ese juguete ya no existe.":"她叫皮帕，十周大，那个玩具已经不在了。","Consejo de esta noche: si la peli dura más de dos horas, haz el doble.":"今晚的建议：电影超过两小时，就做双份。","Me han regalado una bici con los frenos flojos. ¿La arreglo yo?":"别人送我一辆刹车很松的自行车。我能自己修吗？","Sí. Gira el tensor de la maneta media vuelta y prueba.":"可以。把刹车把上的调节钮拧半圈再试试。","Pásate el martes y lo miramos.":"星期二过来，我们一起看看。","Vuelta en bici hasta el mirador":"骑车去观景台","Usar Hola":"使用 Hola","Estás probando Hola":"你正在试用 Hola","La gente y las publicaciones son de ejemplo. Lo que hagas se guarda solo en este navegador y no lo ve nadie más.":"这里的人和帖子都是示例。你的操作只保存在这个浏览器里，其他人看不到。","Empezar de cero":"重新开始","Se borrará lo que has hecho en esta prueba.":"你在试用中做过的一切都会被删除。","Volver a la web":"返回网站","En esta prueba el aviso no le llega a nadie.":"试用版中的举报不会发送给任何人。","Todavía no. Hola aún no está abierta al público, pero puedes usarla de prueba en el navegador. Lo que hagas se queda en él.":"还不行。Hola 尚未对公众开放，但你可以在浏览器里试用。你的操作只留在浏览器中。","Cuarenta minutos quieta para esto. Lo repetiría mañana.":"为了这张照片一动不动站了四十分钟。明天还想再来一次。","Tres años sin una flor y esta semana le han salido once.":"三年没开过一朵花，这周一下开了十一朵。","Los cuatro de los martes. El de la derecha no se fía de ti.":"周二四人组。右边那只不信任你。","La amarilla es mía. La otra también.":"黄色那辆是我的。另一辆也是。","He ordenado la mesa para estudiar. Ya no me queda tiempo para estudiar.":"为了学习把桌子收拾好了。现在没时间学习了。","Anoche no se oía nada y dio igual.":"昨晚什么都听不清，但也无所谓。","Arreglar, prestar y salir a rodar sin prisa.":"修车、借车，慢慢骑。","Yo tampoco me fío de él.":"我也不信任它。","¿Qué le has hecho?":"你对它做了什么？","Olvidarme de él.":"把它忘了。","Jardinera":"园丁","Mecánico de bicis":"自行车技师","¿Qué hago con el domingo?":"星期天做什么？","Sofá":"躺沙发","Monte":"爬山","Limpiar, qué remedio":"打扫，没办法"});
+Object.assign(TEXTOS, {"Le compré una cama. Prefiere la ventana.":"给它买了张床。它更喜欢窗台。","Hoy me ha saludado un señor por la calle. Le he dicho hola. No nos conocíamos. Muy bien los dos.":"今天街上有位先生跟我打招呼。我也说了声你好。我们并不认识。两个人都很棒。","Se llama Pipa, tiene diez semanas y ese juguete ya no existe.":"她叫皮帕，十周大，那个玩具已经不在了。","Consejo de esta noche: si la peli dura más de dos horas, haz el doble.":"今晚的建议：电影超过两小时，就做双份。","Me han regalado una bici con los frenos flojos. ¿La arreglo yo?":"别人送我一辆刹车很松的自行车。我能自己修吗？","Sí. Gira el tensor de la maneta media vuelta y prueba.":"可以。把刹车把上的调节钮拧半圈再试试。","Pásate el martes y lo miramos.":"星期二过来，我们一起看看。","Vuelta en bici hasta el mirador":"骑车去观景台","Usar Hola":"使用 Hola","Estás probando Hola":"你正在试用 Hola","La gente y las publicaciones son de ejemplo. Lo que hagas se guarda solo en este navegador y no lo ve nadie más.":"这里的人和帖子都是示例。你的操作只保存在这个浏览器里，其他人看不到。","Empezar de cero":"重新开始","Se borrará lo que has hecho en esta prueba.":"你在试用中做过的一切都会被删除。","Volver a la web":"返回网站","En esta prueba el aviso no le llega a nadie.":"试用版中的举报不会发送给任何人。","Todavía no. Hola aún no está abierta al público, pero puedes usarla de prueba en el navegador. Lo que hagas se queda en él.":"还不行。Hola 尚未对公众开放，但你可以在浏览器里试用。你的操作只留在浏览器中。","Cuarenta minutos quieta para esto. Lo repetiría mañana.":"为了这张照片一动不动站了四十分钟。明天还想再来一次。","Tres años sin una flor y esta semana le han salido once.":"三年没开过一朵花，这周一下开了十一朵。","Los cuatro de los martes. El de la derecha no se fía de ti.":"周二四人组。右边那只不信任你。","La amarilla es mía. La otra también.":"黄色那辆是我的。另一辆也是。","He ordenado la mesa para estudiar. Ya no me queda tiempo para estudiar.":"为了学习把桌子收拾好了。现在没时间学习了。","Anoche no se oía nada y dio igual.":"昨晚什么都听不清，但也无所谓。","Arreglar, prestar y salir a rodar sin prisa.":"修车、借车，慢慢骑。","Yo tampoco me fío de él.":"我也不信任它。","¿Qué le has hecho?":"你对它做了什么？","Olvidarme de él.":"把它忘了。","Jardinera":"园丁","Mecánico de bicis":"自行车技师","¿Qué hago con el domingo?":"星期天做什么？","Sofá":"躺沙发","Monte":"爬山","Limpiar, qué remedio":"打扫，没办法","Un perro me ha traído un palo más grande que él. Respeto.":"一只狗给我叼来一根比它还大的棍子。佩服。","Si chirría, no está roto. Está pidiendo aceite.":"吱吱响不代表坏了，是在要油。","He estudiado con el móvil dentro del horno. Apagado, mamá.":"把手机放进烤箱里学习。没开火，妈。","¿Y ha funcionado?":"管用吗？","Salgo del turno de noche. Buenos días a quien entra y buenas noches a mí.":"刚下夜班。上班的人早安，我晚安。"});

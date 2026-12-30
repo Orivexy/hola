@@ -52,6 +52,10 @@ const SUBIDO = [
   ['teo', 33, 'Me han regalado una bici con los frenos flojos. ¿La arreglo yo?', null, [['nico_r', 'Sí. Gira el tensor de la maneta media vuelta y prueba.'], ['bruno', 'Pásate el martes y lo miramos.']], {duda: 1, grupo: 1}],
   ['nico_r', 26, 'Vuelta en bici hasta el mirador', null, [], {plan: 1}],
   ['abril', 19, '¿Qué hago con el domingo?', null, [], {opciones: ['Sofá', 'Monte', 'Limpiar, qué remedio'], votos: [5, 3, 1], tono: 4}],
+  ['bruno', 70, 'Un perro me ha traído un palo más grande que él. Respeto.', null, [], {dia: 4}],
+  ['nico_r', 130, 'Si chirría, no está roto. Está pidiendo aceite.', null, [], {dia: 9}],
+  ['teo', 200, 'He estudiado con el móvil dentro del horno. Apagado, mamá.', null, [['marta.g', '¿Y ha funcionado?']], {dia: 14}],
+  ['marta.g', 260, 'Salgo del turno de noche. Buenos días a quien entra y buenas noches a mí.', null, [], {dia: 7}],
   ['abril', 12, 'Le compré una cama. Prefiere la ventana.', 'gato.jpg', []]
 ];
 const DIA = 864e5, hoy = () => Math.floor(Date.now() / DIA), F = (codigo, m) => { throw Object.assign(Error(m), {codigo}); };
@@ -77,7 +81,7 @@ function nuevo() {
     dentro: [1], hola: {}, guardadas: {}, voy: [], vistas: [], menos: [], sigo: ['vera', 'abril', 'nico_r'], avisame: [], silencio: [], bloqueo: [], palabras: [], nov: [{id: 1, tipo: 'sigue', de: 'lola_vv', creada: t - 18e5, vista: 0}]};
   for (const [de, min, x, archivo, coms, mas = {}] of SUBIDO) {
     const id = s.n++, creada = t - min * 6e4, cita = mas.plan ? +m : null;
-    s.pubs.push({id, de, ej: 1, tipo: !archivo ? 'texto' : archivo.endsWith('.mp4') ? 'video' : 'foto', texto: x, archivo, otras: [], desc: [''], creada, editada: 0, caduca: cita && cita + DIA / 2, cita, duda: mas.duda || 0, grupo: mas.grupo || null, solo: 0, comentan: 0, tono: archivo ? null : mas.tono ?? 1, pregunta: null, opciones: mas.opciones || null, votos: mas.votos || null});
+    s.pubs.push({id, de, ej: 1, tipo: !archivo ? 'texto' : archivo.endsWith('.mp4') ? 'video' : 'foto', texto: x, archivo, otras: [], desc: [''], creada, editada: 0, caduca: cita && cita + DIA / 2, cita, duda: mas.duda || 0, grupo: mas.grupo || null, solo: 0, comentan: 0, tono: archivo ? null : mas.tono ?? 1, pregunta: null, dia: mas.dia ? 1 : null, sube: mas.dia || 0, min, opciones: mas.opciones || null, votos: mas.votos || null});
     coms.forEach(([q, c], i) => s.coms.push({id: s.n++, p: id, de: q, ej: 1, texto: c, creado: creada + (i + 1) * 3e5, para: null, a: null, sirve: 0}));
   }
   return s;
@@ -96,11 +100,15 @@ const ve = p => !fuera(p.de) && (p.caduca === null || p.caduca > Date.now());
 const comsDe = id => st.coms.filter(c => c.p === id && !fuera(c.de) && yaEs(c));
 const grupoDe = id => st.grupos.find(g => g.id === Number(id));
 const holasDe = p => (p.holas || []).filter(h => h.t <= Date.now() && !fuera(h.de));
+// Los de ejemplo son siempre de hoy; los tuyos, del día en que los escribes.
+const diaDe = p => p.dia == null ? null : p.ej ? hoy() : p.dia, miFlecha = p => st.flecha?.[p.id + ':' + diaDe(p)] ?? null;
+const flechasDe = p => ({puntos: diaDe(p) === null ? null : Math.max(0, (p.sube || 0) + (miFlecha(p) || 0)), flecha: miFlecha(p)});
+const delDia = p => { if (!p.de) F(400, 'Es tuya.'); if (diaDe(p) === null) F(400, MAL); if (diaDe(p) !== hoy()) F(409, 'Ese día ya ha acabado.'); return p; };
 function fila(p) {
   const u = quien(p.de), mia = p.de ? 0 : 1, g = p.grupo ? grupoDe(p.grupo) : null, cs = comsDe(p.id);
   const v = st.voto?.[p.id] ?? null, n = p.votos && p.votos.map((x, i) => x + (v === i ? 1 : 0));
-  return {opciones: p.opciones ? JSON.stringify(p.ej ? p.opciones.map(o => _(o)) : p.opciones) : null, voto: v, votos: p.opciones && (mia || v !== null) ? JSON.stringify({...n}) : null, fijada: st.fijada === p.id ? 1 : 0, id: p.id, duda: p.duda, resuelta: p.duda && cs.some(c => c.sirve) ? 1 : 0, grupo: g?.id ?? null, grupo_nombre: g ? nombreG(g) : null, llevo: g && !g.de ? 1 : 0, tipo: p.tipo, pregunta: p.pregunta, texto: dice(p), archivo: p.archivo, tono: p.tono, otras: JSON.stringify(p.otras), descripciones: JSON.stringify(p.desc),
-    creada: p.creada, editada: p.editada, caduca: p.caduca, cita: p.cita, voy: st.voy.includes(p.id) ? 1 : 0, van: mia && p.cita !== null ? 0 : null, solo: p.solo, puedo: 1, comentan: mia ? p.comentan : null, nombre: u.nombre, cara: u.foto, mia, holas: mia ? holasDe(p).length : null, saludada: p.id in st.hola ? 1 : 0, guardada: p.id in st.guardadas ? 1 : 0, comentarios: cs.length};
+  return {dia: diaDe(p), ...flechasDe(p), opciones: p.opciones ? JSON.stringify(p.ej ? p.opciones.map(o => _(o)) : p.opciones) : null, voto: v, votos: p.opciones && (mia || v !== null) ? JSON.stringify({...n}) : null, fijada: st.fijada === p.id ? 1 : 0, id: p.id, duda: p.duda, resuelta: p.duda && cs.some(c => c.sirve) ? 1 : 0, grupo: g?.id ?? null, grupo_nombre: g ? nombreG(g) : null, llevo: g && !g.de ? 1 : 0, tipo: p.tipo, pregunta: p.pregunta, texto: dice(p), archivo: p.archivo, tono: p.tono, otras: JSON.stringify(p.otras), descripciones: JSON.stringify(p.desc),
+    creada: p.ej && p.dia ? Date.now() - p.min * 6e4 : p.creada, editada: p.editada, caduca: p.caduca, cita: p.cita, voy: st.voy.includes(p.id) ? 1 : 0, van: mia && p.cita !== null ? 0 : null, solo: p.solo, puedo: 1, comentan: mia ? p.comentan : null, nombre: u.nombre, cara: u.foto, mia, holas: mia ? holasDe(p).length : null, saludada: p.id in st.hola ? 1 : 0, guardada: p.id in st.guardadas ? 1 : 0, comentarios: cs.length};
 }
 const nombreG = g => g.ej ? _(g.nombre) : g.nombre;
 const filaG = g => ({id: g.id, nombre: nombreG(g), texto: dice(g), mio: g.de ? 0 : 1, dentro: st.dentro.includes(g.id) ? 1 : 0, echado: 0, gente: g.gente + (st.dentro.includes(g.id) ? 1 : 0)});
@@ -109,13 +117,13 @@ const todoDe = p => dice(p) + ' ' + (p.opciones || []).map(o => p.ej ? _(o) : o)
 const meSiguen = () => ['abril', 'lola_vv', 'vera'].filter(n => !fuera(n) && !st.noMeSigue?.includes(n));
 const orden = () => [...st.pubs].sort((a, b) => b.id - a.id).filter(ve);
 function lista({antes, de = 0, nuevas, persona, pregunta, grupo}) {
-  const f = orden().filter(p => (!antes || p.id < antes) && (pregunta === undefined || p.pregunta === pregunta) && (grupo === undefined || p.grupo === grupo) && (persona !== undefined ? p.de === persona
+  const f = orden().filter(p => (!antes || p.id < antes) && (p.dia == null || persona !== undefined) && (pregunta === undefined || p.pregunta === pregunta) && (grupo === undefined || p.grupo === grupo) && (persona !== undefined ? p.de === persona
     : (grupo !== undefined || p.grupo === null || !p.de || st.dentro.includes(p.grupo)) && !st.silencio.includes(p.de) && !st.menos.includes(p.id) && (!p.de || !tapada(todoDe(p))) && (de === 3 ? !!p.de && st.sigo.includes(p.de) && meSiguen().includes(p.de) : !de || !p.de || st.sigo.includes(p.de) || (de === 2 && p.grupo !== null)) && (!nuevas || !st.vistas.includes(p.id))));
   return {publicaciones: f.slice(0, 10).map(fila), mas: f.length > 10, ...(nuevas && !f.length && {hay: lista({de}).publicaciones.length > 0})};
 }
 // El mismo orden que en la app: solo cuenta lo que haces tú, y cada publicación dice por qué sale.
 function descubrir(quitar = [], cuantas = 10) {
-  const hay = orden().filter(p => p.de && p.grupo === null && !quitar.includes(p.id) && !st.sigo.includes(p.de) && !st.silencio.includes(p.de) && !st.vistas.includes(p.id) && !st.menos.includes(p.id) && !tapada(dice(p)));
+  const hay = orden().filter(p => p.de && p.grupo === null && p.dia == null && !quitar.includes(p.id) && !st.sigo.includes(p.de) && !st.silencio.includes(p.de) && !st.vistas.includes(p.id) && !st.menos.includes(p.id) && !tapada(dice(p)));
   if (!hay.length || !cuantas) return {publicaciones: [], mas: hay.length > 0};
   const autor = new Map(), gusto = new Map(), suma = (m, k, n) => m.set(k, (m.get(k) || 0) + n), aprende = (p, n) => { suma(autor, p.de, n); for (const w of palabrasDe(dice(p)).keys()) suma(gusto, w, n); };
   for (const p of st.pubs) if (p.de) { const n = (p.id in st.hola) + 2 * st.coms.some(c => c.p === p.id && !c.de) + 2 * (p.id in st.guardadas) + 2 * st.voy.includes(p.id) - 3 * st.menos.includes(p.id); if (n) aprende(p, n); }
@@ -159,6 +167,14 @@ const R = {
   },
   'GET descubre': ({q}) => descubrir((q.get('fuera') || '').split(',').map(Number)),
   'PUT menos': ({id}) => { const p = pub(id); if (!p.de) F(400, MAL); anade(st.menos, p.id); }, 'DELETE menos': () => { st.menos = []; },
+  'GET dia': ({id, q}) => {
+    const dia = id === 'hoy' ? hoy() : Number(id), desde = Number(q.get('desde')) || 0, de = d => orden().filter(p => diaDe(p) === d && !st.silencio.includes(p.de) && (!p.de || !tapada(dice(p)))), l = de(dia), pesa = p => (p.sube || 0) + (miFlecha(p) || 0) + Math.min((p.sube || 0) + (miFlecha(p) === 1), new Set(comsDe(p.id).filter(c => c.de !== p.de).map(c => c.de)).size) / 2; if (!(dia <= hoy())) F(404, 'No existe.');
+    if (q.get('orden') === 'nuevos') l.sort((a, b) => (a.ej ? a.min : 0) - (b.ej ? b.min : 0)); else l.sort((a, b) => pesa(b) - pesa(a) || b.id - a.id);
+    return {dia, hoy: dia === hoy(), mio: st.pubs.find(p => !p.de && p.dia === dia)?.id ?? null, ayer: de(dia - 1).length > 0, publicaciones: l.slice(desde, desde + 20).map(fila), mas: l.length > desde + 20};
+  },
+  'POST dia': ({d}) => { const t = texto(d.texto, 280, 'Escribe algo.'), id = st.n++; if (st.pubs.some(p => !p.de && p.dia === hoy())) F(409, 'Hoy ya has dicho el tuyo. Mañana puedes decir otro.'); st.pubs.push({id, de: 0, tipo: 'texto', texto: t, archivo: null, otras: [], desc: [''], creada: Date.now(), editada: 0, caduca: null, cita: null, duda: 0, grupo: null, solo: 0, comentan: 0, tono: 1, pregunta: null, dia: hoy(), sube: 0, opciones: null, votos: null}); return {id, dia: hoy()}; },
+  'PUT flecha': ({id, d}) => { const p = delDia(pub(id)); if (d.v !== 1 && d.v !== -1) F(400, MAL); (st.flecha ||= {})[p.id + ':' + hoy()] = d.v; return flechasDe(p); },
+  'DELETE flecha': ({id}) => { const p = delDia(pub(id)); if (st.flecha) delete st.flecha[p.id + ':' + hoy()]; return flechasDe(p); },
   'GET pregunta': ({id, q}) => ({...lista({antes: Number(q.get('antes')), pregunta: Number(id)}), hoy: Number(id) === hoy()}),
   'PUT vistas': ({d}) => { for (const i of d.ids || []) if (st.pubs.some(p => p.id === i)) anade(st.vistas, i); },
   'GET grupos': ({q}) => { const l = llana(q.get('q') || '').trim(); return {grupos: st.grupos.filter(g => !fuera(g.de) && (!l || llana(nombreG(g)).includes(' ' + l))).map(filaG).sort((a, b) => b.dentro - a.dentro || b.gente - a.gente || b.id - a.id)}; },
@@ -173,7 +189,7 @@ const R = {
   'PUT sirve': ({id}) => { const c = st.coms.find(c => c.id === Number(id)); if (!c || !c.de || !mia(c.p).duda) F(400, MAL); c.sirve = 1; },
   'DELETE sirve': ({id}) => { const c = st.coms.find(c => c.id === Number(id)); if (c) { mia(c.p); c.sirve = 0; } },
   'GET publicacion': ({id}) => fila(pub(id)),
-  'PUT publicacion': ({id, d}) => { const p = mia(id), t = texto(d.texto, 500, p.cita !== null ? 'Escribe qué plan es y dónde.' : p.tipo === 'texto' && 'Escribe algo.'); if (t !== p.texto) { p.texto = t; p.editada = 1; } return {texto: t, editada: p.editada}; },
+  'PUT publicacion': ({id, d}) => { const p = mia(id), t = texto(d.texto, p.dia == null ? 500 : 280, p.cita !== null ? 'Escribe qué plan es y dónde.' : p.tipo === 'texto' && 'Escribe algo.'); if (t !== p.texto) { p.texto = t; p.editada = 1; } return {texto: t, editada: p.editada}; },
   'DELETE publicacion': async ({id}) => borra(mia(id)),
   'PUT quien': ({id, d}) => { const p = mia(id); if (d.solo && p.grupo) F(400, 'Está en un grupo: lo ve cualquiera que lo abra.'); p.solo = d.solo ? 1 : 0; p.comentan = Number(d.comentan) || 0; return {solo: p.solo, comentan: p.comentan}; },
   'PUT describir': ({id, d}) => { const p = mia(id); if (!Array.isArray(d.descripciones) || d.descripciones.length !== 1 + p.otras.length) F(400, MAL); p.desc = d.descripciones.map(x => linea(x, 300)); return {descripciones: JSON.stringify(p.desc)}; },
@@ -233,6 +249,8 @@ const atiende = (metodo, ruta, b, cab = {}) => cola = cola.catch(() => {}).then(
   try {
     const [camino, busca = ''] = ruta.split('?'), [que, id = ''] = camino.split('/'), f = R[metodo + ' ' + que]; if (!f) F(404, MAL);
     const guardado = await lee('st'); st = guardado || nuevo(); const antes = JSON.stringify(st);
+    // Quien ya la usaba antes de que hubiera hola del día recibe también esos ejemplos.
+    if (!st.pubs.some(p => p.ej && p.dia)) { const s = nuevo(); for (const p of s.pubs.filter(p => p.dia)) { const era = p.id; p.id = st.n++; st.pubs.push(p); for (const c of s.coms.filter(c => c.p === era)) st.coms.push({...c, id: st.n++, p: p.id}); } }
     const r = await f({id: decodeURIComponent(id), q: new URLSearchParams(busca), d: typeof b === 'string' ? JSON.parse(b) : {}, b, cab}), j = JSON.stringify(r && typeof r === 'object' && !Array.isArray(r) ? r : {});
     if (!guardado || JSON.stringify(st) !== antes) await pon('st', st); return [200, j];
   } catch (e) { return [e.codigo || 500, JSON.stringify({error: e.codigo ? e.message : undefined})]; }
@@ -290,6 +308,7 @@ const ICONOS = {
   enlace: ['M9.6 14.4l4.8-4.8M11.2 7l1.6-1.6a4.1 4.1 0 0 1 5.8 5.8L17 12.8M12.8 17l-1.6 1.6a4.1 4.1 0 0 1-5.8-5.8L7 11.2'],
   gente: ['M3.5 19.5v-1a5.5 5.5 0 0 1 11 0v1M16 13.2a5 5 0 0 1 4.5 5v1.3M15.8 4.8a3.4 3.4 0 0 1 0 6.4', [9, 8, 3]],
   ayuda: ['M8.2 8.8a3.9 3.9 0 1 1 5.8 3.4c-1.3.8-2 1.5-2 2.9', [12, 19.2, 1.8]],
+  arriba: ['M12 19.5V6M6.2 11 12 5l5.8 6'], abajo: ['M12 4.5V18M6.2 13 12 19l5.8-6'],
   encuesta: ['M4.5 6.5h15M4.5 12h8M4.5 17.5h12', [18, 12, 1.9]],
   fijar: ['M8.5 4.5h7M10 4.5l-.5 5L6.5 14h11l-3-4.5-.5-5M12 14v6'],
   volver: ['M14.5 5 7.5 12l7 7'],
@@ -485,7 +504,7 @@ function editor(todo) {
 function dentro() {
   $('#acceso').hidden = true; $('#app').hidden = false; $('#alta').replaceChildren(); document.body.classList.remove('rosa'); pintarNovedades(); pintarLado(); mirarPlanes();
   const d = new URLSearchParams(location.search);
-  if (/^\d+$/.test(d.get('p') || '')) ir('una', d.get('p'), 'cambia'); else if (d.get('u')) ir('perfil', d.get('u'), 'cambia'); else if (/^\d{1,6}$/.test(d.get('d') || '')) ir('pregunta', d.get('d'), 'cambia'); else if (/^\d+$/.test(d.get('g') || '')) ir('grupo', d.get('g'), 'cambia'); else ir('inicio', null, 'cambia');
+  if (/^\d+$/.test(d.get('p') || '')) ir('una', d.get('p'), 'cambia'); else if (d.get('u')) ir('perfil', d.get('u'), 'cambia'); else if (/^\d{1,6}$/.test(d.get('d') || '')) ir('pregunta', d.get('d'), 'cambia'); else if (/^\d{1,6}$/.test(d.get('h') || '')) ir('dia', d.get('h'), 'cambia'); else if (/^\d+$/.test(d.get('g') || '')) ir('grupo', d.get('g'), 'cambia'); else ir('inicio', null, 'cambia');
 }
 function guardarCodigo(c) {
   delete yo.rescate; yo.codigo = true;
@@ -593,7 +612,7 @@ function publicacion(p) {
     para.textContent = p.solo ? (p.mia ? _('Para la gente que sigues') : _('Para la gente que sigue')) : ''; pintaPlan();
   };
   const plan = p.cita && el('div', {clase: 'plan'}, icono('plan'), el('b', {}, cuando(p.cita)), el('span', {}));
-  const votar = p.opciones && encuesta(p);
+  const votar = p.opciones && encuesta(p), delDia = p.dia != null;
   let antes = '';
   const pintaPlan = () => {
     if (!plan) return;
@@ -623,23 +642,69 @@ function publicacion(p) {
   }
   // Dos toques sobre la foto o el texto también dicen hola. Nunca lo quitan.
   let toque = 0;
-  const dos = p.mia ? null : e => { const t = e.timeStamp; if (t - toque < 320) { toque = 0; if (p.saludada) asoma(a); else saludar(); } else toque = t; };
+  const dos = p.mia || delDia ? null : e => { const t = e.timeStamp; if (t - toque < 320) { toque = 0; if (p.saludada) asoma(a); else saludar(); } else toque = t; };
   pinta();
   // En Inicio los textos de muchas líneas salen recortados; enteros, al abrirlos.
   const larga = p.texto.split('\n').length > (p.tipo === 'texto' ? 12 : 6);
   const a = el('article', {clase: larga ? 'pub recorta' : 'pub'},
     el('div', {clase: 'autor'}, el('button', {type: 'button', onclick: () => ir('perfil', p.nombre)}, cara(p.nombre, p.cara), p.nombre), hace(p.creada), edit, para, botonIcono('mas', _('Más'), () => opciones(p), 'opc')),
+    delDia && vista !== 'dia' && boton(_('El hola del día'), () => ir('dia', String(p.dia)), 'pregunta'),
     p.pregunta != null && !(vista === 'pregunta' && persona === String(p.pregunta)) && boton(preguntaDe(p.pregunta), () => ir('pregunta', String(p.pregunta)), 'pregunta'),
     !!p.grupo && !(vista === 'grupo' && persona === String(p.grupo)) && el('button', {type: 'button', clase: 'pregunta en-grupo', onclick: () => ir('grupo', String(p.grupo))}, icono('gente'), p.grupo_nombre), marca, !!p.porque && boton(razon(p), () => porQue(p), 'pregunta porque'),
     p.tipo === 'texto' ? el('div', {clase: `dicho t${tonoDe(p)}` + (n > 280 ? ' largo' : n > 90 ? ' medio-largo' : ''), onclick: dos}, el('p', {}, ...rico(p.texto)))
       : el('div', {clase: `medio t${tonoDe(p)}`, onclick: p.tipo === 'foto' ? dos : null}, ...(p.tipo === 'foto' ? imagenes(p) : video(src, descripcionesDe(p)[0]))),
     votar?.caja, plan,
     el('div', {clase: 'pie'},
-      el('div', {clase: 'acciones'}, saludo, com, cinta),
+      el('div', {clase: 'acciones'}, delDia ? flechas(p) : saludo, com, cinta),
       p.tipo !== 'texto' && leyenda, larga && boton(_('Ver entero'), () => ir('una', p.id), 'entero'),
       !!p.caduca && !p.cita && el('p', {clase: 'caduca'}, _('Se borra en {0}', falta(p.caduca)))));
   a.dataset.id = p.id; a.dataset.de = p.nombre; a.datos = p; a.pinta = pinta; a.pintaPlan = pintaPlan; mirada.observe(a);
   return a;
+}
+// El hola del día se sube o se baja con flechas. Nadie ve qué ha votado cada persona.
+const diaDeHoy = () => Math.floor(Date.now() / 864e5); let votando = false;
+function flechas(p) {
+  const n = el('b', {}), caja = el('div', {clase: 'flechas'}), pasado = p.dia !== diaDeHoy(); caja.setAttribute('role', 'group');
+  const da = (v, icono, dice) => { const b = botonIcono(icono, dice, intenta(async () => {
+    if (votando) return; votando = true;
+    try { const r = p.flecha === v ? await api('DELETE', 'flecha/' + p.id) : await api('PUT', 'flecha/' + p.id, {v}); document.querySelectorAll(`.flechas[data-f="${p.id}"]`).forEach(x => x.pon(r)); } finally { votando = false; }
+  })); b.disabled = !!p.mia || pasado; return b; };
+  const sube = da(1, 'arriba', _('Que suba')), baja = da(-1, 'abajo', _('Que baje'));
+  caja.pon = r => { p.puntos = r.puntos; p.flecha = r.flecha; n.textContent = p.puntos; caja.setAttribute('aria-label', _('Puntos: {0}', p.puntos)); sube.setAttribute('aria-pressed', p.flecha === 1); baja.setAttribute('aria-pressed', p.flecha === -1); };
+  caja.dataset.f = p.id; caja.append(sube, n, baja); caja.pon(p); return caja;
+}
+// Arriba del todo en Inicio, el que va primero.
+function tarjetaDia(d) {
+  const p = d.publicaciones[0], mio = d.mio == null && boton(p ? _('Escribir el mío') : _('Decir el primero'), () => escribirDia(d.dia), 'oscuro');
+  return el('section', {clase: 'deldia t4'}, el('h2', {}, _('El hola del día')),
+    ...(p ? [el('button', {type: 'button', clase: 'va-primero' + ([...p.texto].length > 90 ? ' largo' : ''), onclick: () => ir('una', p.id)}, p.texto), el('div', {clase: 'quien-va'}, el('button', {type: 'button', onclick: () => ir('perfil', p.nombre)}, cara(p.nombre, p.cara), p.nombre), flechas(p))] : [el('p', {}, _('Hoy todavía no lo ha dicho nadie.'))]),
+    el('div', {clase: 'fila-dia'}, mio, !!p && boton(_('Ver todos'), () => ir('dia', String(d.dia)))));
+}
+let aMedias = '';
+function escribirDia() {
+  const c = el('textarea', {maxLength: 280, rows: 4, value: aMedias, 'aria-label': _('El hola del día'), placeholder: _('Lo que le dirías hoy a todo el mundo')}), cuenta = el('small', {}), err = el('p', {clase: 'error'}), b = el('button', {clase: 'lleno'}, _('Publicar')); err.setAttribute('role', 'alert');
+  const mira = () => { aMedias = c.value; cuenta.textContent = 280 - [...c.value].length; }; c.oninput = mira; mira();
+  const f = el('form', {clase: 'escribe-dia', onsubmit: async e => { e.preventDefault(); if (b.disabled) return; const quien = yo.nombre; b.disabled = true; err.textContent = '';
+    try { const r = await api('POST', 'dia', {texto: c.value}); if (yo?.nombre !== quien) return; aMedias = ''; inicio.replaceChildren(); ir('dia', String(r.dia)); nota(_('Publicado')); } catch (e) { err.textContent = e.message; b.disabled = false; } }}, c, el('div', {clase: 'fila'}, cuenta, b), err);
+  abrir(el('h2', {}, _('El hola del día')), el('p', {clase: 'texto'}, _('Uno por persona. El que más gusta sale el primero, y mañana se empieza de cero.')), f, cerrar()); c.focus();
+}
+async function cargarDia(dia, orden = 'votados') {
+  const n = Number(dia), hoyEs = n === diaDeHoy(), caja = el('div', {clase: 'respuestas lista-dia'}, espera('feed')), sigue = () => vista === 'dia' && persona === dia && caja.isConnected, vistos = new Set(); let van = 0;
+  const elige = (o, t) => el('button', {type: 'button', 'aria-pressed': o === orden, onclick: () => { if (o !== orden) cargarDia(dia, o).then(() => $('.orden [aria-pressed=true]', perfil)?.focus({preventScroll: true})); }}, t), arriba = el('div', {clase: 'cab-dia'});
+  const cab = el('header', {}, volver ? botonIcono('volver', _('Volver'), () => history.back(), 'atras') : boton(_('Ver todo'), () => ir('inicio')), el('h1', {}, _('El hola del día')));
+  perfil.replaceChildren(cab, arriba, caja); $('button', cab).focus({preventScroll: true});
+  const pide = async () => {
+    const r = await traer(`dia/${n}?orden=${orden}&desde=${van}`); if (!sigue()) return; const lista = r.publicaciones.filter(p => !vistos.has(p.id));
+    if (!van) {
+      arriba.replaceChildren(el('p', {clase: 'texto'}, hoyEs ? _('Uno por persona. El que más gusta sale el primero, y mañana se empieza de cero.') + ' ' + _('Quedan {0}.', falta((n + 1) * 864e5)) : new Date(n * 864e5).toLocaleDateString(IDIOMA, {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'})),
+        ...(hoyEs && r.mio == null ? [boton(r.publicaciones.length ? _('Escribir el mío') : _('Decir el primero'), escribirDia, 'lleno')] : []), ...(r.publicaciones.length > 1 ? [el('div', {clase: 'orden'}, elige('votados', _('Los que más gustan')), elige('nuevos', _('Los últimos')))] : []));
+      caja.className = 'respuestas lista-dia ' + orden; caja.replaceChildren(...(r.publicaciones.length ? [] : [el('p', {clase: 'texto'}, hoyEs ? _('Hoy todavía no lo ha dicho nadie.') : _('Ese día no escribió nadie.'))]));
+    }
+    van += r.publicaciones.length; lista.forEach(p => vistos.add(p.id)); caja.append(...lista.map(publicacion));
+    if (r.mas) { const b = boton(_('Ver más'), intenta(async () => { b.disabled = true; try { await pide(); b.remove(); } finally { b.disabled = false; } }), 'mas'); caja.append(b); }
+    else if (r.ayer) caja.append(boton(_('Ver el día anterior'), () => ir('dia', String(n - 1)), 'mas'));
+  };
+  try { await pide(); } catch (e) { if (sigue()) caja.replaceChildren(el('p', {clase: 'texto'}, e.message), boton(_('Probar otra vez'), () => cargarDia(dia, orden), 'borde')); }
 }
 // Lo de gente que no sigues dice siempre por qué está ahí.
 // Una encuesta se contesta de un toque. El resultado sale al votar, y nadie ve qué ha votado cada persona.
@@ -664,6 +729,7 @@ const porQue = p => abrir(el('h2', {}, _('Por qué lo ves')), el('p', {}, razon(
 const comoElegimos = () => abrir(el('h2', {}, _('Cómo elegimos lo que ves')), el('p', {clase: 'texto'}, _('Primero sale lo nuevo de la gente que sigues y de tus grupos, por orden de hora. Cuando se acaba, te lo decimos.')),
   el('p', {clase: 'texto'}, _('Después, si quieres, ves a gente que no sigues. Va antes lo que se parece a lo que te ha gustado, a lo que haces y a tus grupos. Si dices «Menos así», sale menos.')),
   el('p', {clase: 'texto'}, _('En «Siguiendo» solo sale la gente que sigues.') + ' ' + _('En «Amigos», solo la gente con la que os seguís los dos.')),
+  el('p', {clase: 'texto'}, _('El hola del día va aparte: mandan las flechas y, si están igualados, cuánta gente lo comenta.')),
   boton(_('Olvidar mis «Menos así»'), intenta(async () => { await api('DELETE', 'menos'); hoja.close(); vaciar(); nota(_('Hecho')); })), cerrar());
 // La misma publicación puede estar en Inicio y abierta aparte.
 // Con la app abierta pasan las horas: fechas al día, y fuera lo que ya se ha borrado.
@@ -742,9 +808,9 @@ async function cargarInicio() {
 async function traerInicio(v) {
   document.querySelectorAll('#arriba [data-de]').forEach(b => b.setAttribute('aria-pressed', b.dataset.de === de));
   if (!inicio.children.length) inicio.append(espera('feed'));
-  fase = 'nuevas'; let r;
+  fase = 'nuevas'; let r, dia = null;
   try {
-    await enviarVistas(); r = await traer(pagina());
+    await enviarVistas(); [r, dia] = await Promise.all([traer(pagina()), de === 'todos' ? traer('dia/hoy').catch(() => null) : null]);
     // Quien aún no sigue a nadie empieza por la gente que no sigue.
     sinGente = de === 'todos' && !!r.sinGente;
     if (sinGente && !r.publicaciones.length) { fase = 'otras'; r = await traer('descubre'); if (!r.publicaciones.length) { fase = 'antes'; r = await traer('inicio?de=todos'); } }
@@ -752,6 +818,7 @@ async function traerInicio(v) {
   catch (e) { if (v === vuelta && yo) inicio.replaceChildren(vacio('corte', _('No se ha podido cargar'), el('p', {}, e.message), boton(_('Probar otra vez'), () => { inicio.replaceChildren(); cargarInicio(); }, 'lleno'))); return; }
   if (v !== vuelta) return;
   inicio.replaceChildren(); $('#nuevo').hidden = true; puestas.clear(); sitio = 0; if (vista === 'inicio') subeA(0);
+  if (dia) inicio.append(tarjetaDia(dia));
   if (!r.publicaciones.length && !r.hay && (de !== 'todos' || sinGente)) return inicio.append(de === 'amigos' ? vacio('gente', _('Aquí verás a tus amigos'), el('p', {}, _('Son la gente con la que os seguís los dos.')), boton(_('Buscar personas'), () => ir('buscar'), 'lleno')) : de === 'seguidos' ? vacio('gente', _('Aquí verás a quien sigas'), boton(_('Buscar personas'), () => ir('buscar'), 'lleno')) : vacio('nada', _('Todavía no hay nada'), el('p', {}, _('Sube tú lo primero.')), boton(_('Subir'), () => ir('subir'), 'lleno')));
   if (fase === 'antes') inicio.append(alDia());
   poner(r, v);
@@ -973,7 +1040,7 @@ function opciones(p) {
   if (p.mia) return abrir(boton(p.fijada ? _('Quitar de arriba en tu perfil') : _('Fijar arriba en tu perfil'), fijar), boton(_('Corregir el texto'), () => corregir(p)), p.tipo !== 'texto' && boton(p.tipo === 'video' ? _('Describir el vídeo') : fotosDe(p).length > 1 ? _('Describir las fotos') : _('Describir la foto'), () => describir(fotosDe(p).map((a, i) => ({src: motor.medio(a), texto: descripcionesDe(p)[i] || '', video: p.tipo === 'video'})), async ds => {
     p.descripciones = (await api('PUT', 'describir/' + p.id, {descripciones: ds})).descripciones; igualar(p); fotosNuevas(p); nota(_('Guardado'));
   })), boton(_('Quién lo ve y lo comenta'), () => quienVe(p)), !!p.grupo && boton(_('Quitar del grupo'), delGrupo), enlace, boton(_('Borrar'), borrar, 'peligro'), cerrar());
-  abrir(!!p.puedo && boton(_('Escribe hola a mano'), () => aMano(p, document.querySelector(`#${PANTALLAS[vista]} .pub[data-id="${p.id}"]`))), enlace, boton(_('Avisar de un problema'), () => {
+  abrir(!!p.puedo && p.dia == null && boton(_('Escribe hola a mano'), () => aMano(p, document.querySelector(`#${PANTALLAS[vista]} .pub[data-id="${p.id}"]`))), enlace, boton(_('Avisar de un problema'), () => {
     motivos(async t => { await api('POST', 'avisar/' + p.id, {motivo: t}); hoja.close(); quitar(`.pub[data-id="${p.id}"]`); if (vista === 'una') ir('inicio'); nota(_('Gracias. Te diremos qué decidimos')); });
   }), !!p.llevo && boton(_('Quitar del grupo'), delGrupo), boton(_('Silenciar a {0}', p.nombre), intenta(() => silenciar(p.nombre))), boton(_('Bloquear a {0}', p.nombre), () => bloquear(p.nombre)), cerrar());
 }
@@ -1360,26 +1427,26 @@ $('#fsubir').onsubmit = e => {
 /* Navegación */
 let guardado = null, volver = false;
 hoja.addEventListener('close', () => { if (yo && vista === 'ajustes' && $('#v-ajustes').dataset.estado !== estado()) { const m = $('#v-ajustes'), y = scrollY; cuenta(); subeA(y); $('header button', m).focus({preventScroll: true}); } });
-const PANTALLAS = {inicio: 'inicio', buscar: 'v-buscar', subir: 'subir', novedades: 'v-novedades', perfil: 'perfil', una: 'perfil', pregunta: 'perfil', grupo: 'perfil', ajustes: 'v-ajustes'}, altos = {};
+const PANTALLAS = {inicio: 'inicio', buscar: 'v-buscar', subir: 'subir', novedades: 'v-novedades', perfil: 'perfil', una: 'perfil', pregunta: 'perfil', dia: 'perfil', grupo: 'perfil', ajustes: 'v-ajustes'}, altos = {};
 function ir(v, nombre = null, historia = 'nueva') {
   if (v === 'perfil' && nombre?.toLowerCase() === yo.nombre.toLowerCase()) nombre = yo.nombre;
   if (hoja.open) hoja.close();
   const repetida = v === 'inicio' && vista === 'inicio' && historia === 'nueva' && !$('#inicio').hidden;
-  if (!(v === vista && nombre === persona && historia === 'nueva')) volver = historia === 'vuelta' ? !!history.state?.volver : ['una', 'pregunta', 'grupo'].includes(v) && historia === 'nueva';
-  const url = v === 'una' ? './?p=' + nombre : v === 'pregunta' ? './?d=' + nombre : v === 'grupo' ? './?g=' + nombre : v === 'perfil' && nombre && nombre !== yo.nombre ? './?u=' + encodeURIComponent(nombre) : './';
+  if (!(v === vista && nombre === persona && historia === 'nueva')) volver = historia === 'vuelta' ? !!history.state?.volver : ['una', 'pregunta', 'dia', 'grupo'].includes(v) && historia === 'nueva';
+  const url = v === 'una' ? './?p=' + nombre : v === 'pregunta' ? './?d=' + nombre : v === 'dia' ? './?h=' + nombre : v === 'grupo' ? './?g=' + nombre : v === 'perfil' && nombre && nombre !== yo.nombre ? './?u=' + encodeURIComponent(nombre) : './';
   if (historia === 'cambia') history.replaceState({v, nombre, volver}, '', url); else if (historia === 'nueva' && !(v === vista && nombre === persona)) history.pushState({v, nombre, volver}, '', url);
   // Al abrir algo desde un perfil, un grupo o una pregunta se guarda tal cual, para volver al mismo sitio.
-  if (['perfil', 'grupo', 'pregunta'].includes(vista) && v === 'una' && historia === 'nueva') guardado = {vista, nombre: persona, cajas: [...perfil.childNodes], foco: document.activeElement, alto: scrollY};
+  if (['perfil', 'grupo', 'pregunta', 'dia'].includes(vista) && v === 'una' && historia === 'nueva') guardado = {vista, nombre: persona, cajas: [...perfil.childNodes], foco: document.activeElement, alto: scrollY};
   else if (!(v === guardado?.vista && historia === 'vuelta' && guardado.nombre === nombre)) guardado = null;
   const sale = $('#' + PANTALLAS[vista]); if (!sale.hidden) { altos[vista] = scrollY; if (vista === 'inicio') sitio = scrollY; }
   const deAjustes = vista === 'ajustes'; vista = v; persona = nombre;
   document.querySelectorAll('video').forEach(x => x.pause());
   for (const m of Object.values(PANTALLAS)) $('#' + m).hidden = m !== PANTALLAS[v];
   if (!repetida) subeA(0);
-  perfil.classList.toggle('una', ['una', 'pregunta', 'grupo'].includes(v));
-  const mio = !['una', 'pregunta', 'grupo'].includes(v) && (v !== 'perfil' || !nombre || nombre === yo.nombre);
+  perfil.classList.toggle('una', ['una', 'pregunta', 'dia', 'grupo'].includes(v));
+  const mio = !['una', 'pregunta', 'dia', 'grupo'].includes(v) && (v !== 'perfil' || !nombre || nombre === yo.nombre);
   document.querySelectorAll('nav button').forEach(b => b.dataset.ir === (v === 'ajustes' ? 'perfil' : v) && mio ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  document.title = v === 'perfil' ? nombre || yo.nombre : {subir: _('Subir'), buscar: _('Buscar'), novedades: _('Novedades'), ajustes: _('Cuenta'), una: _('Publicación'), grupo: _('Grupo'), pregunta: v === 'pregunta' && preguntaDe(nombre)}[v] || 'Hola';
+  document.title = v === 'perfil' ? nombre || yo.nombre : {subir: _('Subir'), buscar: _('Buscar'), novedades: _('Novedades'), ajustes: _('Cuenta'), una: _('Publicación'), grupo: _('Grupo'), dia: _('El hola del día'), pregunta: v === 'pregunta' && preguntaDe(nombre)}[v] || 'Hola';
   if (v === 'inicio') { if (repetida || !inicio.children.length) cargarInicio().catch(e => nota(e.message)); else { subeA(sitio); refrescar().catch(() => {}); } inicio.focus({preventScroll: true}); }
   if (v === 'subir' && !$('#fsubir').texto.value) { const b = pendiente(), f = $('#fsubir'); if (b) { if (contesto == null && b.dia >= Math.floor(Date.now() / 864e5) - 1) contesto = b.dia; f.texto.value = b.t; f.ven.value = b.ven || 0; f.comentan.value = b.comentan || 0; f.dura.value = b.dura || 0; enGrupo ??= b.grupo || null; ayuda(!!b.ayuda && contesto == null); planear(!!b.cita && contesto == null, b.cita); if (b.opciones?.length > 1 && contesto == null) encuestar(true, b.opciones.slice(0, 4)); } }
   if (v === 'subir') { vestir(); traerGrupos(); }
@@ -1392,6 +1459,7 @@ function ir(v, nombre = null, historia = 'nueva') {
   else if (v === 'perfil') { perfil.replaceChildren(espera('perfil')); cargarPerfil(nombre || yo.nombre).catch(e => { nota(e.message); perfil.replaceChildren(el('p', {clase: 'texto'}, e.message)); }); }
   if (v === 'una') { perfil.replaceChildren(); cargarUna(nombre); }
   else if (v === 'pregunta') cargarPregunta(nombre);
+  else if (v === 'dia') cargarDia(nombre);
   else if (v === 'grupo') cargarGrupo(nombre);
 }
 addEventListener('popstate', e => { if (yo) ir(e.state?.v || 'inicio', e.state?.nombre ?? null, 'vuelta'); });

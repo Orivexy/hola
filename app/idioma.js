@@ -28,5 +28,5 @@ function traducir(raiz) {
 }
 document.documentElement.lang = IDIOMA; document.documentElement.dir = IDIOMA === 'ar' ? 'rtl' : 'ltr';
 const cargar = (src, luego, falla = luego) => { const s = document.createElement('script'); s.src = src; s.onload = luego; s.onerror = falla; document.body.append(s); };
-const empezar = () => { traducir(document.body); cargar('app.js?v=06805c28'); };
-if (IDIOMA === 'es') empezar(); else cargar(`idiomas/${IDIOMA}.js?v=3538a7ee`, empezar);
+const empezar = () => { traducir(document.body); cargar('app.js?v=e4672951'); };
+if (IDIOMA === 'es') empezar(); else cargar(`idiomas/${IDIOMA}.js?v=5339cc84`, empezar);
