@@ -103,3 +103,15 @@ if (!quieto && 'IntersectionObserver' in window) {
   piezas.forEach((d, i) => d.style.transform = `translateX(${salto(i)}px)`);
   const ordena = () => piezas.forEach((d, i) => { const de = d.style.transform; d.style.transform = ''; d.animate([{transform: de}, {transform: 'none'}], {duration: 1100, delay: 450 + i * 80, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'backwards'}); });
 }
+
+// Los saludos: el que tocas se dice en grande.
+$$('.coro').forEach(c => { const g = $('.grito', c), bs = $$('button', c); bs.forEach(b => b.onclick = () => {
+  bs.forEach(x => x.setAttribute('aria-pressed', x === b)); g.textContent = b.textContent; g.lang = b.lang;
+  if (!quieto) g.animate([{transform: 'scale(.86) rotate(-3deg)'}, {transform: 'scale(1.04) rotate(1deg)', offset: .55}, {transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.23,1,.32,1)'});
+}); });
+
+// Los minutos de cada día, en días enteros al año.
+if ($('#minutos')) {
+  const m = $('#minutos'), ps = $$('.puntos i'), pon = () => { const n = Math.round(m.value * 365 / 1440); $('#min').textContent = m.value; $('#dias').textContent = n; ps.forEach((p, i) => p.classList.toggle('si', i < n)); m.style.setProperty('--va', (m.value - m.min) / (m.max - m.min)); };
+  m.oninput = pon; pon();
+}
