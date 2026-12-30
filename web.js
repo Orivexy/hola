@@ -62,6 +62,10 @@ if ($('.duda')) {
   bs.forEach(b => b.onclick = () => { const si = b.getAttribute('aria-pressed') !== 'true'; bs.forEach(x => x.setAttribute('aria-pressed', x === b && si)); e.textContent = si ? e.dataset.dice : pide; });
 }
 
+// Lo que te da: apuntarse a un plan y elegir cuánto se queda algo.
+$$('.voy').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+$$('.dura').forEach(d => { const bs = $$('button', d), v = $('.resto', d), pon = b => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); v.className = 'resto n' + b.dataset.n; }; bs.forEach(b => b.onclick = () => pon(b)); });
+
 // El vídeo solo se mueve cuando se ve, y se puede parar.
 if ($('video')) {
   const video = $('video'), para = $('.para'); let parado = quieto;
@@ -96,13 +100,13 @@ if (dudas.length) {
 }
 
 if (!quieto && 'IntersectionObserver' in window) {
-  const grupos = ['.puerta', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', '.mano .dice>*,.papel', '.sabe .dice>*,.duda', 'footer>h2,footer>p,.letras span', '.baraja'];
+  const grupos = ['.puerta', '.da h2,.escena', '.decides h2:not(.oculto),.banda>p:first-child,.banda button', '.cuenta>*,.cuenta li', '.intro,.grados li', '.orden h2,.orden li,.fin', '.ficha,.redonda', '.dudas h2', '.estado>*', '.siguiente>*', '.prueba .dice>*,.caja', '.mano .dice>*,.papel', '.sabe .dice>*,.duda', 'footer>h2,footer>p,.letras span', '.baraja'];
   const o = new IntersectionObserver(v => v.filter(x => x.isIntersecting).forEach((x, i) => { x.target.style.setProperty('--d', Math.min(i, 6) * .07 + 's'); x.target.classList.add('ya'); o.unobserve(x.target); setTimeout(() => x.target.classList.remove('entra', 'ya'), 1500); }), {rootMargin: '0px'});
   for (const g of grupos) $$(g).forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('entra'); o.observe(e); } });
 
   // Cosas que cuentan algo una sola vez, cuando se ven enteras.
   const u = new IntersectionObserver(v => v.filter(x => x.isIntersecting).forEach(x => { u.unobserve(x.target); x.target.classList.add('visto'); if (x.target.matches('.baraja')) ordena(x.target); }), {threshold: .6});
-  $$('.gordo,.tachado,.duerme,.letras span,.baraja').forEach(e => u.observe(e));
+  $$('.tachado,.duerme,.letras span,.baraja,.acaba,.abanico,.halla').forEach(e => u.observe(e));
 
   // Cuatro publicaciones desordenadas se colocan por hora.
   const caja = $('.baraja'), piezas = caja ? [...caja.children] : [];
